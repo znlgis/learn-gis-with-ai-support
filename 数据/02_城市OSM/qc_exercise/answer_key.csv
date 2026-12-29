@@ -1,0 +1,23 @@
+﻿park_id,name,is_valid,shapely_reason,injected_defect
+P01,凤凰山公园,False,Self-intersection[104.079416576372 30.740840691725],self_intersection_bowtie
+P02,百仁城市文化公园,False,Hole lies outside shell[104.984674087757 31.6937288091343],hole_outside_shell
+P03,成都露天音乐公园,False,Ring Self-intersection[104.0731349 30.7330461],duplicate_vertex_spike
+P04,,True,Valid Geometry,missing_name
+P05,沙河东篱翠湖公园,True,Valid Geometry,negative_area
+P06,塔子山公园,True,Valid Geometry,
+P07,东湖公园,True,Valid Geometry,
+P08,金沙遗址博物馆,True,Valid Geometry,
+P09,沙河公园,True,Valid Geometry,
+P10,沙河源公园,True,Valid Geometry,
+P11,升仙湖公园,True,Valid Geometry,
+P12,成都市青少年宫九里堤校区,True,Valid Geometry,
+P13,杜甫草堂,True,Valid Geometry,
+P14,东郊记忆,True,Valid Geometry,
+P15,新金牛公园,True,Valid Geometry,
+P16,锦江体育公园,True,Valid Geometry,
+P17,望江楼公园,True,Valid Geometry,
+P18,分贝音乐公园,True,Valid Geometry,
+P19,新桥公园,True,Valid Geometry,
+P20,临水雅苑-临水·潮集,True,Valid Geometry,
+P21,人民公园,True,Valid Geometry,
+P22,塔子山公园,True,Valid Geometry,duplicate_osm_id

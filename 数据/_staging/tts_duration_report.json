@@ -1,0 +1,6525 @@
+{
+  "generated_at": "2026-12-28 13:27:25",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "+0%",
+  "duration_min_s": 1500.0,
+  "duration_target_s": 1560.0,
+  "method": "edge-tts 逐镜合成 + ffprobe 实测，口播净时长=各镜累加（不含镜头间停顿）",
+  "measured_count": 50,
+  "pass_count": 50,
+  "failed_eps": [],
+  "total_duration_s": 93288.93,
+  "min_duration_s": 1730.0,
+  "max_duration_s": 1999.95,
+  "min_chars": 8820,
+  "max_chars": 9147,
+  "total_narration_chars": 448869,
+  "episodes": {
+    "1-01": {
+      "ep": "1-01",
+      "file": "视频文案/第一季/1-01_GIS到底学什么.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8989,
+      "narration_sha256": "b0d67f472a012296dcf54ababd527d71accb0bf8d0b1486091dd6f9d45ffab0c",
+      "shot_count": 17,
+      "measured_at": "2026-12-28 13:27:15",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：352 个公园面，不等于 352 个公园",
+          "chars": 484,
+          "duration_s": 94.44,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：从一张地图到一条学习路线",
+          "chars": 499,
+          "duration_s": 100.9,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "GIS 五要素：为什么只学软件按钮永远学不会",
+          "chars": 422,
+          "duration_s": 86.98,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "数据生命周期：真实项目从哪一步开始",
+          "chars": 446,
+          "duration_s": 93.34,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "口径课：成都到底有多少公园，为什么答案能差好几倍",
+          "chars": 536,
+          "duration_s": 106.3,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "打开 Natural Earth：第一份世界底图里有什么",
+          "chars": 498,
+          "duration_s": 92.71,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "打开成都 OSM：六个图层一条一条数给你看",
+          "chars": 685,
+          "duration_s": 126.91,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "三个词：图层、要素、字段，一次说透",
+          "chars": 581,
+          "duration_s": 113.35,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "CRS 与局部坐标陷阱：为什么数字看着正常，图却飞了",
+          "chars": 556,
+          "duration_s": 116.54,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "Python 复核：352 个面里，到底有多少有名字",
+          "chars": 465,
+          "duration_s": 89.62,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "为什么 352 不是全市公园总数：报告里该怎么写",
+          "chars": 476,
+          "duration_s": 95.06,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "学习地图：两年 50 集，今天先给你一张能用的",
+          "chars": 511,
+          "duration_s": 103.08,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "AI 的三个角色与三条边界",
+          "chars": 574,
+          "duration_s": 120.29,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "AI 翻车现场：把 352 个面当成成都 352 个公园",
+          "chars": 622,
+          "duration_s": 124.82,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "真实工作台演示：地图能显示，就代表坐标没问题吗",
+          "chars": 668,
+          "duration_s": 130.3,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "加餐自测：把一句“奶茶店选址”翻译成四栏任务",
+          "chars": 599,
+          "duration_s": 126.5,
+          "cached": true
+        },
+        {
+          "index": 17,
+          "title": "作业、回顾与下期预告",
+          "chars": 633,
+          "duration_s": 125.04,
+          "cached": true
+        }
+      ],
+      "duration_s": 1846.18,
+      "est_with_pauses_s": 1858.98,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "1-02": {
+      "ep": "1-02",
+      "file": "视频文案/第一季/1-02_坐标系与投影.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8860,
+      "narration_sha256": "7778ac2c7082cfb4c34c7523d80989c03dc78a949511eaf0e14b6ee82e85631b",
+      "shot_count": 15,
+      "measured_at": "2026-12-28 13:27:13",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：同一栋楼，三组数字",
+          "chars": 483,
+          "duration_s": 102.12,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "地理坐标与大地基准：经纬度背后还有基准",
+          "chars": 615,
+          "duration_s": 126.29,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "NGS 控制点：681 个点组成的天然验算器",
+          "chars": 629,
+          "duration_s": 116.93,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "投影：把地球摊平，代价是什么",
+          "chars": 643,
+          "duration_s": 136.61,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "轴序与单位：0.01 度到底有多大",
+          "chars": 633,
+          "duration_s": 130.49,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "实操一：读 CRS，标签和数值都要看",
+          "chars": 693,
+          "duration_s": 128.95,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "实操二：用 NGS 复现 easting 与 northing",
+          "chars": 641,
+          "duration_s": 119.78,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "实操三：成都中心点转换与“错误示范”",
+          "chars": 574,
+          "duration_s": 120.62,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "反例 Columbus：标签是 4326，不等于经纬度",
+          "chars": 700,
+          "duration_s": 141.94,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "四类“歪”：基准、投影、加密偏移、轴序单位",
+          "chars": 638,
+          "duration_s": 130.97,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "CGCS2000 与 GCJ-02 怎么处理 + 五步口诀",
+          "chars": 624,
+          "duration_s": 128.95,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "EPSG 速查与 WKT：同名投影也有不同基准",
+          "chars": 556,
+          "duration_s": 107.18,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "现场演练：一份 POI 表的四步排查与高程提醒",
+          "chars": 635,
+          "duration_s": 129.67,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "AI 翻车现场：把 EPSG:4326 当成米",
+          "chars": 588,
+          "duration_s": 118.06,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "作业、复盘与下期预告",
+          "chars": 595,
+          "duration_s": 124.18,
+          "cached": true
+        }
+      ],
+      "duration_s": 1862.74,
+      "est_with_pauses_s": 1873.94,
+      "pass": true,
+      "elapsed_s": 2.7
+    },
+    "1-03": {
+      "ep": "1-03",
+      "file": "视频文案/第一季/1-03_矢量数据质检.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8820,
+      "narration_sha256": "7ea59695d9d7cf4ebc7e5fe8c66c1ebf90932cd1748d859ff049b33369066233",
+      "shot_count": 15,
+      "measured_at": "2026-12-28 13:27:21",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：凤凰山公园的“蝴蝶结”",
+          "chars": 523,
+          "duration_s": 105.05,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "矢量基础：点线面、外环、孔洞与有效条件",
+          "chars": 480,
+          "duration_s": 96.86,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "关键认知：valid 是几何规则，不是业务规则",
+          "chars": 567,
+          "duration_s": 115.7,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "五步法前两步：完整性与几何有效性",
+          "chars": 610,
+          "duration_s": 110.62,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "五步法后三步：属性、重复、CRS 与范围",
+          "chars": 648,
+          "duration_s": 134.35,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "实操开场：打开 dirty 与 clean，先看基本面",
+          "chars": 655,
+          "duration_s": 123.1,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "现场抓 3 个坏几何：19 有效、3 无效",
+          "chars": 576,
+          "duration_s": 118.66,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "现场抓 3 个属性与重复缺陷：P04、P05、P22",
+          "chars": 576,
+          "duration_s": 117.43,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "修复：make_valid 前后对比",
+          "chars": 660,
+          "duration_s": 125.98,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "修复几何 ≠ 修复业务：复验与业务判定",
+          "chars": 572,
+          "duration_s": 118.2,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "AI 翻车现场：它说“已全部修复，可交付”",
+          "chars": 618,
+          "duration_s": 129.02,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "质检报告写给谁看，样本不能外推",
+          "chars": 674,
+          "duration_s": 136.51,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "为什么无效几何会让后续分析失败 + 精度与终检",
+          "chars": 722,
+          "duration_s": 144.5,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "现场小测与致命问题清单",
+          "chars": 576,
+          "duration_s": 120.79,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "作业、复盘与下期预告",
+          "chars": 618,
+          "duration_s": 122.06,
+          "cached": true
+        }
+      ],
+      "duration_s": 1818.83,
+      "est_with_pauses_s": 1830.03,
+      "pass": true,
+      "elapsed_s": 2.9
+    },
+    "1-04": {
+      "ep": "1-04",
+      "file": "视频文案/第一季/1-04_栅格与NDVI.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 9125,
+      "narration_sha256": "6e1e0e96f0d701ea4c36d07d2087eecc42357924221dc549de6c4af3a09f53e5",
+      "shot_count": 15,
+      "measured_at": "2026-12-28 13:26:56",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：影像为什么一打开全黑或全白",
+          "chars": 534,
+          "duration_s": 112.9,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "栅格基础：像元、10 米分辨率与面积换算",
+          "chars": 632,
+          "duration_s": 134.64,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "波段与堆栈：六个波段分别代表什么",
+          "chars": 612,
+          "duration_s": 125.38,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "两个元数据陷阱：NoData 与缩放系数",
+          "chars": 640,
+          "duration_s": 127.39,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "实操一：gdalinfo 读堆栈与尺寸范围",
+          "chars": 679,
+          "duration_s": 131.45,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "波段统计与 SCL 直方图：低云场景为什么还要去云",
+          "chars": 594,
+          "duration_s": 124.73,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "实操二：gdal_calc 算 NDVI，类型与 NoData 都要设",
+          "chars": 635,
+          "duration_s": 120.53,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "读结果：均值 0.4186，但均值不等于植被覆盖度",
+          "chars": 712,
+          "duration_s": 145.87,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "NoData 的三类坑与正确顺序",
+          "chars": 640,
+          "duration_s": 125.59,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "SCL 云掩膜：有效像元 1,971,748，均值升到 0.4337",
+          "chars": 634,
+          "duration_s": 133.9,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "对比年度 NDVI：网格不同，先统一范围与口径",
+          "chars": 671,
+          "duration_s": 140.28,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "重采样与投影：分辨率不是清晰度魔法",
+          "chars": 602,
+          "duration_s": 124.2,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "AI 翻车现场：把 DN 当反射率，还忘了 NoData",
+          "chars": 554,
+          "duration_s": 110.52,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "加餐：同一景四种算法 + NDVI 的局限与可追溯",
+          "chars": 590,
+          "duration_s": 118.8,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "现场自检、三词区分与作业复盘",
+          "chars": 727,
+          "duration_s": 147.74,
+          "cached": true
+        }
+      ],
+      "duration_s": 1923.92,
+      "est_with_pauses_s": 1935.12,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "1-05": {
+      "ep": "1-05",
+      "file": "视频文案/第一季/1-05_专题制图与误导地图.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8984,
+      "narration_sha256": "bf7621f79f093b6c74815c51865a08928692e197edf3f4a2c0b716f26598fc5b",
+      "shot_count": 17,
+      "measured_at": "2026-12-28 13:26:50",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：同一份数据，两张图讲出两个故事",
+          "chars": 521,
+          "duration_s": 111.62,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：三件事与四样收获",
+          "chars": 517,
+          "duration_s": 106.7,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "地图解剖：专题图六要素与一次改写",
+          "chars": 527,
+          "duration_s": 110.35,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "分级四法：同一种数据，四种切法",
+          "chars": 491,
+          "duration_s": 105.65,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "色带与颜色感知：颜色不是装饰",
+          "chars": 498,
+          "duration_s": 109.63,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "打开数据：口径、单位、范围先于配色",
+          "chars": 563,
+          "duration_s": 115.54,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "等间隔分级：132/1/1/1 的教训",
+          "chars": 499,
+          "duration_s": 105.62,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "分位数分级：34/33/34/34",
+          "chars": 532,
+          "duration_s": 115.9,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "自定义阈值：41/45/36/11/2",
+          "chars": 512,
+          "duration_s": 110.5,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "三图并排：没有唯一正确的分级",
+          "chars": 505,
+          "duration_s": 107.33,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "图例判断题与一次改写",
+          "chars": 531,
+          "duration_s": 114.72,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "五类误导地图与审图五问",
+          "chars": 539,
+          "duration_s": 110.59,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "交互地图的四个新陷阱",
+          "chars": 518,
+          "duration_s": 113.57,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "审美与诚实：绝对值与排名别混用",
+          "chars": 492,
+          "duration_s": 106.97,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "AI 翻车现场：它建议用 Columbus 画“成都公园”",
+          "chars": 619,
+          "duration_s": 123.77,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "正确做法：先验位置口径，再谈配色",
+          "chars": 623,
+          "duration_s": 128.09,
+          "cached": true
+        },
+        {
+          "index": 17,
+          "title": "回顾、作业与下期预告",
+          "chars": 606,
+          "duration_s": 127.15,
+          "cached": true
+        }
+      ],
+      "duration_s": 1923.7,
+      "est_with_pauses_s": 1936.5,
+      "pass": true,
+      "elapsed_s": 2.9
+    },
+    "1-06": {
+      "ep": "1-06",
+      "file": "视频文案/第一季/1-06_PostGIS与空间SQL.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8965,
+      "narration_sha256": "0448a7c6643fded362af8e62756409d39ddf5fcc66b2058635bbf6b240baeb86",
+      "shot_count": 17,
+      "measured_at": "2026-12-28 13:26:58",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：Excel 做不到的“附近”",
+          "chars": 483,
+          "duration_s": 95.52,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线与五条规矩",
+          "chars": 535,
+          "duration_s": 96.43,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "geometry、geography 与 SRID：500 是米还是度",
+          "chars": 613,
+          "duration_s": 114.72,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "GiST 索引：给空间查询修一条快车道",
+          "chars": 539,
+          "duration_s": 102.41,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "环境与导入（需预演）：先把容器和行数准备好",
+          "chars": 593,
+          "duration_s": 109.51,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "表名后缀与三条自检：不要猜，先看",
+          "chars": 603,
+          "duration_s": 114.84,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "第 1–2 条：总量与属性过滤",
+          "chars": 457,
+          "duration_s": 95.78,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "第 3 条：范围查询与边界口径",
+          "chars": 485,
+          "duration_s": 99.74,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "第 4 条：米制邻近，华西医院 500 米内有多少 POI",
+          "chars": 538,
+          "duration_s": 111.43,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "第 5 条：最近邻地震，49.3 公里意味着什么",
+          "chars": 527,
+          "duration_s": 105.29,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "第 6、9 条：聚合统计与年计数，不把计数当趋势",
+          "chars": 493,
+          "duration_s": 105.1,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "第 7 条：缓冲区并集，246.51 与 1385.07 的差别",
+          "chars": 494,
+          "duration_s": 104.47,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "第 8 条：空间连接，每家医院 1 公里内有多少公园",
+          "chars": 595,
+          "duration_s": 123.41,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "第 10 条：GiST 与 EXPLAIN，读计划不背耗时",
+          "chars": 587,
+          "duration_s": 102.94,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "五个判断与三处常见翻车：比背 SQL 更重要的东西",
+          "chars": 514,
+          "duration_s": 103.49,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "AI 翻车现场：把度当米，把局部坐标当经纬度",
+          "chars": 635,
+          "duration_s": 121.08,
+          "cached": true
+        },
+        {
+          "index": 17,
+          "title": "回顾、作业与下期预告",
+          "chars": 629,
+          "duration_s": 118.68,
+          "cached": true
+        }
+      ],
+      "duration_s": 1824.84,
+      "est_with_pauses_s": 1837.64,
+      "pass": true,
+      "elapsed_s": 3.0
+    },
+    "1-07": {
+      "ep": "1-07",
+      "file": "视频文案/第一季/1-07_缓冲与矢量空间分析.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8994,
+      "narration_sha256": "a8f9eec54b1c30b21c02a2d9922f393ae78e74835c3cd631839facaf97ab05fc",
+      "shot_count": 17,
+      "measured_at": "2026-12-28 13:27:07",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：一条“1 公里”命令，把缓冲画到了半个地球",
+          "chars": 477,
+          "duration_s": 100.08,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线与承诺：先投影、再缓冲、用并集、加限定",
+          "chars": 486,
+          "duration_s": 104.06,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "六种空间操作：先问“要解决什么问题”",
+          "chars": 559,
+          "duration_s": 120.5,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "先修坐标系：4326 缓冲 vs 32648 缓冲",
+          "chars": 608,
+          "duration_s": 129.79,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "四道判断题与研究区定义：97.9% 能怎么说",
+          "chars": 499,
+          "duration_s": 104.81,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "现场做“1 公里公园可达性”：六项口径先写死",
+          "chars": 599,
+          "duration_s": 126.26,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "医院到最近公园：84 / 107 / 397.5 / 5096.6，别把典型当最大值",
+          "chars": 536,
+          "duration_s": 111.65,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "并集 vs 求和：246.51 与 1385.07，差在哪里",
+          "chars": 541,
+          "duration_s": 108.24,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "叠置、裁剪与 S2 范围：相交和完全落在里面",
+          "chars": 528,
+          "duration_s": 104.14,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "网络分析入门：直线很近，走路很远",
+          "chars": 492,
+          "duration_s": 102.89,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "可达性怎么写进报告：能说的结论 vs 不能说的结论",
+          "chars": 561,
+          "duration_s": 113.81,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "叠置、裁剪、融合怎么选：输出决定用途",
+          "chars": 585,
+          "duration_s": 123.7,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "AI 翻车现场：不投影直接缓冲，把求和当覆盖率",
+          "chars": 623,
+          "duration_s": 125.78,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "正确代码路径与验证五步",
+          "chars": 535,
+          "duration_s": 107.42,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "数据细节与结果怎么讲：数字必须和口径成对",
+          "chars": 466,
+          "duration_s": 98.14,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "综合自测：三句话带走",
+          "chars": 449,
+          "duration_s": 95.74,
+          "cached": true
+        },
+        {
+          "index": 17,
+          "title": "回顾、作业与下期预告",
+          "chars": 605,
+          "duration_s": 124.51,
+          "cached": true
+        }
+      ],
+      "duration_s": 1901.52,
+      "est_with_pauses_s": 1914.32,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "1-08": {
+      "ep": "1-08",
+      "file": "视频文案/第一季/1-08_DEM从坡度到流域.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 9033,
+      "narration_sha256": "fb7c6ebee1c3946fbb652b10d53d5648b462399b2898d13f6ffe3d2e64651787",
+      "shot_count": 17,
+      "measured_at": "2026-12-28 13:27:15",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：同一套方法，两份 DEM 差出一个量级",
+          "chars": 394,
+          "duration_s": 82.37,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：这一集带走四样东西",
+          "chars": 495,
+          "duration_s": 89.18,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "概念底座：DEM 是每个像元一个高程值",
+          "chars": 416,
+          "duration_s": 81.07,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "分辨率与精度：10 米像元不等于 10 米精度",
+          "chars": 450,
+          "duration_s": 88.39,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "打开都江堰 DEM：用 gdalinfo 读元数据与统计",
+          "chars": 558,
+          "duration_s": 111.77,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "打开成都 DEM 与派生层：山影的 0 不是有效值",
+          "chars": 506,
+          "duration_s": 97.68,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "高程分布与 90 个样点：抽样能不能代表整体",
+          "chars": 640,
+          "duration_s": 129.29,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "四道判断题：把四个概念掰开",
+          "chars": 386,
+          "duration_s": 82.34,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "算坡度：Horn 算法与 gdaldem 复现",
+          "chars": 633,
+          "duration_s": 119.14,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "算山体阴影：好看的立体感，不是定量坡度",
+          "chars": 586,
+          "duration_s": 111.5,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "地形因子怎么选：坡度、山影、坡向与水文",
+          "chars": 557,
+          "duration_s": 115.51,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "水文概念：一滴水怎么变成流域",
+          "chars": 506,
+          "duration_s": 103.1,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "填洼实测：24,300 个像元与 58.17 米最大填深",
+          "chars": 622,
+          "duration_s": 119.23,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "D8 汇流与边界出口：155.06 平方公里到底是什么",
+          "chars": 638,
+          "duration_s": 128.04,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "Whitebox 五步流程：正确流程、验证点与前提",
+          "chars": 626,
+          "duration_s": 118.68,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "AI 翻车现场：把重采样当精度、把填洼当修地形",
+          "chars": 804,
+          "duration_s": 153.38,
+          "cached": true
+        },
+        {
+          "index": 17,
+          "title": "作业、回顾与下期预告",
+          "chars": 771,
+          "duration_s": 152.83,
+          "cached": true
+        }
+      ],
+      "duration_s": 1883.5,
+      "est_with_pauses_s": 1896.3,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "1-09": {
+      "ep": "1-09",
+      "file": "视频文案/第一季/1-09_数据会骗人.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8981,
+      "narration_sha256": "3dc1d4b099851db4e1bd66d5dfcdf4803ec67d82f64dea7d50b02ebd7522f7d4",
+      "shot_count": 17,
+      "measured_at": "2026-12-28 13:27:21",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：一句“太顺”的结论，藏了四个跳跃",
+          "chars": 394,
+          "duration_s": 80.83,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：这一集带走四样东西",
+          "chars": 607,
+          "duration_s": 108.05,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "概念底座：空间统计在统计什么",
+          "chars": 413,
+          "duration_s": 84.31,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "3×3 网格：正自相关、负自相关与随机",
+          "chars": 432,
+          "duration_s": 86.38,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "打开 Columbus：49 个街区与坐标陷阱",
+          "chars": 520,
+          "duration_s": 99.74,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "描述统计与相关矩阵：先看分布，再谈相关",
+          "chars": 604,
+          "duration_s": 109.42,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "手写 Moran's I：不装空间统计包，从零算一遍",
+          "chars": 555,
+          "duration_s": 105.22,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "权重敏感性：把 k 改成 3 和 8 会怎样",
+          "chars": 631,
+          "duration_s": 115.13,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "MAUP：换一种分法，结论就变",
+          "chars": 589,
+          "duration_s": 116.76,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "热点与 LISA 入门：显著不等于重要",
+          "chars": 527,
+          "duration_s": 104.5,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "误差传播：90 个样点对 DEM，均值接近不等于逐点准确",
+          "chars": 663,
+          "duration_s": 136.46,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "取像元规则：为什么“零差”不是“零误差”",
+          "chars": 574,
+          "duration_s": 116.23,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "AI 翻车现场一：把局部坐标当经纬度，画出“几内亚湾的哥伦布”",
+          "chars": 537,
+          "duration_s": 109.27,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "AI 翻车现场二：不报权重就说“显著”，还把相关说成因果",
+          "chars": 645,
+          "duration_s": 120.41,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "AI 翻车现场三：用两个均值相减，宣布“DEM 误差 0.1 米”",
+          "chars": 578,
+          "duration_s": 114.91,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "把 AI 当审计对象：四项必查与三档判定",
+          "chars": 545,
+          "duration_s": 107.93,
+          "cached": true
+        },
+        {
+          "index": 17,
+          "title": "作业、收束与下期预告",
+          "chars": 845,
+          "duration_s": 152.78,
+          "cached": true
+        }
+      ],
+      "duration_s": 1868.33,
+      "est_with_pauses_s": 1881.13,
+      "pass": true,
+      "elapsed_s": 2.9
+    },
+    "1-10": {
+      "ep": "1-10",
+      "file": "视频文案/第一季/1-10_AI直接改地图.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8969,
+      "narration_sha256": "e6deaf00b1354387d58e67462a917496bf33f5b82cc6d5cb1ed8b868b9cdfa0a",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:26:53",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：两段对比，AI 一句话真能把地图改了吗",
+          "chars": 464,
+          "duration_s": 96.43,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：这一集带走四样东西",
+          "chars": 585,
+          "duration_s": 117.89,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "概念：GeoLibre、修订号与写锁",
+          "chars": 514,
+          "duration_s": 101.4,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "先看清数据：成都 OSM 四个 GeoJSON 与底图",
+          "chars": 637,
+          "duration_s": 121.13,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "状态先行：读 docRevision 与图层清单",
+          "chars": 513,
+          "duration_s": 101.81,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "自然语言变 ops：过滤、样式、图例先写清",
+          "chars": 577,
+          "duration_s": 111.34,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "第一组改图：只留大公园并改样式",
+          "chars": 508,
+          "duration_s": 102.12,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "第二组改图：高亮宽窄巷子与附近 500 米餐厅",
+          "chars": 677,
+          "duration_s": 127.3,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "第三组改图：图例、视角与渲染验收",
+          "chars": 542,
+          "duration_s": 110.54,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "翻车与边界：冲突、越权、看不见的修改",
+          "chars": 559,
+          "duration_s": 114.55,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "AI 翻车现场一：说“已保存”，其实只动了视图",
+          "chars": 519,
+          "duration_s": 103.06,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "AI 翻车现场二：阈值 1000 与单位陷阱",
+          "chars": 605,
+          "duration_s": 124.73,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "AI 翻车现场三：在 EPSG:4326 上直接 buffer 500",
+          "chars": 582,
+          "duration_s": 116.9,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "降级方案：没有工作台也能完成同样的审计",
+          "chars": 636,
+          "duration_s": 122.74,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "改图审计单：五栏验收与常见疑问",
+          "chars": 580,
+          "duration_s": 116.98,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "作业、回顾与下期预告",
+          "chars": 847,
+          "duration_s": 158.52,
+          "cached": true
+        }
+      ],
+      "duration_s": 1847.44,
+      "est_with_pauses_s": 1859.44,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "1-11": {
+      "ep": "1-11",
+      "file": "视频文案/第一季/1-11_从图层到服务.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 9038,
+      "narration_sha256": "840a0a009d9a44fa90d548f4db9e1ab7bd09de257e468f19cc92d66b60dada8c",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:27:01",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：同一份公园数据，两个 URL 两种命",
+          "chars": 539,
+          "duration_s": 111.77,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：从本地图层到一份服务清单",
+          "chars": 510,
+          "duration_s": 88.3,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "概念：OGC 三兄弟与那份叫 Capabilities 的菜单",
+          "chars": 666,
+          "duration_s": 118.51,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "发布四问与四层结构：比点按钮更重要的事",
+          "chars": 538,
+          "duration_s": 103.85,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "本机实测：先把源数据一条一条数清楚",
+          "chars": 663,
+          "duration_s": 117.38,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "本机实测：ogr2ogr 导出与 Shapefile 的三个坑",
+          "chars": 603,
+          "duration_s": 108.7,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "本机实测：SLD 样式与 XML 语法校验",
+          "chars": 555,
+          "duration_s": 102.46,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "预演演示一：起服务，按四层发布 parks",
+          "chars": 627,
+          "duration_s": 113.02,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "预演演示二：WMS GetMap 与那个经典的轴序坑",
+          "chars": 611,
+          "duration_s": 108.41,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "预演演示三：WFS 取数据，再用 Capabilities 对账",
+          "chars": 590,
+          "duration_s": 103.99,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "常见疑问：图空白、属性掉了、样式不生效，先查哪里",
+          "chars": 562,
+          "duration_s": 110.88,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "AI 翻车现场：一句“一条命令发布”，错在哪里",
+          "chars": 589,
+          "duration_s": 109.32,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "降级方案：没有 Docker，怎么把服务学扎实",
+          "chars": 712,
+          "duration_s": 129.91,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "发布审计清单：上线前把四道关走一遍",
+          "chars": 629,
+          "duration_s": 122.69,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "作业与回顾：一份能被别人复现的服务清单",
+          "chars": 603,
+          "duration_s": 112.03,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "下期预告：服务有了，放进网页要几步",
+          "chars": 561,
+          "duration_s": 113.69,
+          "cached": true
+        }
+      ],
+      "duration_s": 1774.91,
+      "est_with_pauses_s": 1786.91,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "1-12": {
+      "ep": "1-12",
+      "file": "视频文案/第一季/1-12_不会前端也能做WebGIS.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 9010,
+      "narration_sha256": "3daf1dad9f573b5281b3dbd7c331012344985c33812f0772e50f9f887b9ceff8",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:27:10",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：代码没错，双击 HTML 为什么地图是空的",
+          "chars": 543,
+          "duration_s": 101.09,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：一个 WebGIS 最小闭环的四块拼图",
+          "chars": 467,
+          "duration_s": 95.23,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "概念：四层结构、坐标顺序，以及为什么 WMS 弹窗难做",
+          "chars": 564,
+          "duration_s": 112.56,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "数据准备：三个 GeoJSON 的真实字段与覆盖范围",
+          "chars": 687,
+          "duration_s": 123.36,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "数据细节：空值、类型与 16 家明确标注急诊的医院",
+          "chars": 614,
+          "duration_s": 123.82,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "搭骨架：引入 Leaflet、给容器高度、让底图出来",
+          "chars": 628,
+          "duration_s": 112.49,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "加载公园：fetch、L.geoJSON、面积换算与弹窗",
+          "chars": 603,
+          "duration_s": 113.78,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "加载医院与道路：圆点、主干道配色与三个图层开关",
+          "chars": 645,
+          "duration_s": 115.66,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "进阶（预演）：接上 GeoServer 的 WMS 与 WFS",
+          "chars": 681,
+          "duration_s": 114.6,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "排错：四类最常见的红字，和一条排查顺序",
+          "chars": 626,
+          "duration_s": 114.98,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "AI 翻车现场：AI 生成的前端，错在哪四处",
+          "chars": 646,
+          "duration_s": 118.25,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "页面审计：什么样才算“能交付”的最小 WebGIS",
+          "chars": 558,
+          "duration_s": 111.05,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "常见疑问：离线、分享、WMS 弹窗与数据量",
+          "chars": 603,
+          "duration_s": 119.83,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "降级与兜底：GeoServer 不在，这一集照样完整",
+          "chars": 526,
+          "duration_s": 105.0,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "作业、回顾与下期预告",
+          "chars": 642,
+          "duration_s": 125.09,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "下期预告：数据一多就乱，先搭一个能交付的数据工程",
+          "chars": 457,
+          "duration_s": 89.83,
+          "cached": true
+        }
+      ],
+      "duration_s": 1796.62,
+      "est_with_pauses_s": 1808.62,
+      "pass": true,
+      "elapsed_s": 2.9
+    },
+    "1-13": {
+      "ep": "1-13",
+      "file": "视频文案/第一季/1-13_数据工程.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8871,
+      "narration_sha256": "f4ee1ac273a7257e98a6e2ef8128184b71c221e66d8f088ee809318a795346c1",
+      "shot_count": 15,
+      "measured_at": "2026-12-28 13:27:15",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：同一个数据，三种文件夹",
+          "chars": 516,
+          "duration_s": 102.62,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：从“能打开”到“能交付”",
+          "chars": 495,
+          "duration_s": 96.58,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "概念：可交付数据包的五件套",
+          "chars": 537,
+          "duration_s": 111.48,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "拆解课程数据包：真实目录、MANIFEST 与许可拼盘",
+          "chars": 670,
+          "duration_s": 127.58,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "CRS 登记与两个特殊目录：_staging 与 _unused",
+          "chars": 629,
+          "duration_s": 117.22,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "核心演示一：审计脚本，先做清单对账",
+          "chars": 553,
+          "duration_s": 108.86,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "核心演示二：SHA-256、GDAL 抽检与未登记文件",
+          "chars": 679,
+          "duration_s": 130.18,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "核心演示三：报告输出与“人为制造缺失”实验",
+          "chars": 475,
+          "duration_s": 98.66,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "格式选择：GeoPackage、GeoJSON、GeoParquet 与 Shapefile",
+          "chars": 736,
+          "duration_s": 132.67,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "抽检 CRS 与范围：Columbus 的局部坐标陷阱",
+          "chars": 727,
+          "duration_s": 140.52,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "AI 翻车现场：编造的许可与字段",
+          "chars": 850,
+          "duration_s": 153.58,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "数据交付的验收与自查：一份能交出去的数据包",
+          "chars": 586,
+          "duration_s": 121.42,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "常见疑问：大文件、版本变化、AI 起草与复用",
+          "chars": 595,
+          "duration_s": 117.07,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "作业、回顾与下期预告",
+          "chars": 705,
+          "duration_s": 143.26,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "加餐：把一次性审计变成每周例行检查",
+          "chars": 551,
+          "duration_s": 111.24,
+          "cached": true
+        }
+      ],
+      "duration_s": 1812.94,
+      "est_with_pauses_s": 1824.14,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "1-14": {
+      "ep": "1-14",
+      "file": "视频文案/第一季/1-14_DuckDB_Spatial.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8989,
+      "narration_sha256": "0e5799d17793bbac3da88c52e48915844342dcc233896207bf17ac59fc393ccc",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:27:24",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：不装 PostGIS，一条 SQL 数出 352 个公园",
+          "chars": 498,
+          "duration_s": 91.46,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：一条零运维闭环与四样带走",
+          "chars": 505,
+          "duration_s": 98.04,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "概念：DuckDB 到底是什么，和 PostGIS 什么关系",
+          "chars": 578,
+          "duration_s": 104.35,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "DuckDB vs PostGIS：不是谁替代谁",
+          "chars": 600,
+          "duration_s": 111.86,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "环境：三行准备代码，少一行就报错",
+          "chars": 560,
+          "duration_s": 110.64,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "读 GPKG：把 GeoPackage 当表来查",
+          "chars": 587,
+          "duration_s": 100.51,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "读地震：66,453 条与不完整的 2024",
+          "chars": 526,
+          "duration_s": 107.54,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "两条铁律：轴序与投影，为什么一次都不能省",
+          "chars": 594,
+          "duration_s": 117.48,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "SQL 1–2：公园统计与面积 Top3，字符串字段别乱比",
+          "chars": 653,
+          "duration_s": 114.1,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "SQL 3：宽窄巷子附近最近的医院，到底几步",
+          "chars": 475,
+          "duration_s": 97.73,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "SQL 4：1 公里内的公园，DWithin 比缓冲更清楚",
+          "chars": 549,
+          "duration_s": 105.05,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "SQL 5：全球与四川地震筛选，31 条说明什么",
+          "chars": 546,
+          "duration_s": 110.9,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "导出与交换：GPKG 读得回来，Parquet 有边界",
+          "chars": 784,
+          "duration_s": 136.8,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "PostGIS 对照：同样的题，多做了哪几步",
+          "chars": 694,
+          "duration_s": 122.9,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "AI 翻车现场：五个 SQL 错误与一个趋势误读",
+          "chars": 664,
+          "duration_s": 128.83,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "作业、回顾与下期预告",
+          "chars": 690,
+          "duration_s": 127.18,
+          "cached": true
+        }
+      ],
+      "duration_s": 1785.37,
+      "est_with_pauses_s": 1797.37,
+      "pass": true,
+      "elapsed_s": 1.4
+    },
+    "1-15": {
+      "ep": "1-15",
+      "file": "视频文案/第一季/1-15_COG与STAC.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 9126,
+      "narration_sha256": "3ed3e670495d71c480849b82145ec0a63940eca9ef9866c01305f6bda8b74681",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:26:56",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：为了一个角落，下载整景 25 MB 值吗",
+          "chars": 401,
+          "duration_s": 78.53,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：四块拼图与四样带走",
+          "chars": 554,
+          "duration_s": 101.62,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "概念一：GeoTIFF 是纸，COG 是带目录和分页的书",
+          "chars": 564,
+          "duration_s": 112.32,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "概念二：STAC 是卡片目录，TiTiler 是按需窗口",
+          "chars": 555,
+          "duration_s": 97.42,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "实测：课程堆栈本来就是 COG",
+          "chars": 725,
+          "duration_s": 136.08,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "元数据：AOI、场景与“没有预生成文件”的事实",
+          "chars": 587,
+          "duration_s": 115.1,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "生成 COG：从 B08 到 out/b08_cog.tif，参数怎么选",
+          "chars": 626,
+          "duration_s": 114.94,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "只读窗口：200×200 像元与整景统计对比",
+          "chars": 570,
+          "duration_s": 115.06,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "环境三栏：GDAL 原生、rio cogeo、TiTiler，哪些能跑",
+          "chars": 649,
+          "duration_s": 112.94,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "真实 Landsat STAC Item：一份官方目录长什么样",
+          "chars": 713,
+          "duration_s": 125.33,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "Earth Search 检索：三个 item，为什么选 48RUU",
+          "chars": 579,
+          "duration_s": 112.18,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "最小 STAC Item：手写一个，哪些字段不能少",
+          "chars": 665,
+          "duration_s": 120.79,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "云原生链路：COG → STAC → 服务与 Range 边界",
+          "chars": 700,
+          "duration_s": 123.94,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "AI 翻车现场：五个错误与五条验证",
+          "chars": 698,
+          "duration_s": 120.48,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "常见疑问与验收清单：交作业前先过这七关",
+          "chars": 573,
+          "duration_s": 108.55,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "作业、回顾与下期预告",
+          "chars": 675,
+          "duration_s": 120.7,
+          "cached": true
+        }
+      ],
+      "duration_s": 1815.98,
+      "est_with_pauses_s": 1827.98,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "1-16": {
+      "ep": "1-16",
+      "file": "视频文案/第一季/1-16_测量学与GNSS.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8962,
+      "narration_sha256": "e40ebfba4c3646dc840031e70672f66be1bbd9dba63fed968e8d890d734167e9",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:27:04",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：同一份 CSV，四种 CRS 落点全变",
+          "chars": 454,
+          "duration_s": 90.46,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：从一颗卫星到一个图层，四样带走",
+          "chars": 533,
+          "duration_s": 112.13,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "概念：基准、控制网、GNSS、RTK 串成一条链",
+          "chars": 596,
+          "duration_s": 127.94,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "RTK 三个字母，与“基准站错了全都错”",
+          "chars": 491,
+          "duration_s": 99.98,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "实测：681 个 NGS 控制点长什么样",
+          "chars": 568,
+          "duration_s": 117.0,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "实测：基准、县域与等级，一张统计表看清",
+          "chars": 576,
+          "duration_s": 121.2,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "实测：三种高程，与那 32 米的大地水准面差距",
+          "chars": 597,
+          "duration_s": 126.17,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "核心演示：AH7372 正反算，对到 0.1 毫米",
+          "chars": 639,
+          "duration_s": 128.26,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "核心演示：故意用错 CRS，点飞到了几内亚湾",
+          "chars": 587,
+          "duration_s": 117.46,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "基准之辨：NAD83、WGS84、CGCS2000 为什么不能混",
+          "chars": 546,
+          "duration_s": 113.64,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "从一个点到图层：RTK → CSV → GPKG → 落图",
+          "chars": 636,
+          "duration_s": 127.82,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "落图验收，与“两个图层不能混”",
+          "chars": 604,
+          "duration_s": 122.98,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "AI 翻车现场：地点、高程、基准、流程四连错",
+          "chars": 593,
+          "duration_s": 123.1,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "常见疑问：负高程、空值、GEOID 与美国边界",
+          "chars": 587,
+          "duration_s": 121.13,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "自测：给一段 AI 写的“RTK 到 GIS 五步法”挑错",
+          "chars": 549,
+          "duration_s": 114.74,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "作业、回顾与下期预告",
+          "chars": 767,
+          "duration_s": 157.03,
+          "cached": true
+        }
+      ],
+      "duration_s": 1921.04,
+      "est_with_pauses_s": 1933.04,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "1-17": {
+      "ep": "1-17",
+      "file": "视频文案/第一季/1-17_一张照片怎么变成地图：摄影测量基础.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8947,
+      "narration_sha256": "33d0b35f089bd5ccd762a116b6aa7346ce33aed57cb7da17f5702360618edbf5",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:27:10",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：两张相隔三秒的航片，谁在位移更大",
+          "chars": 593,
+          "duration_s": 121.75,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本集路线与边界：十八张照片能讲什么，不能承诺什么",
+          "chars": 508,
+          "duration_s": 104.42,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "相机模型：内参、外参，与三点共线",
+          "chars": 513,
+          "duration_s": 108.96,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "GSD：一个像元到底对应地面多大",
+          "chars": 574,
+          "duration_s": 114.7,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "立体像对、基线、基高比：双眼为什么能测深",
+          "chars": 501,
+          "duration_s": 106.75,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "重叠度：航向与旁向，九十五点五是怎么来的",
+          "chars": 635,
+          "duration_s": 134.38,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "实操一：读清单与哈希，数清十八张",
+          "chars": 597,
+          "duration_s": 111.41,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "实操二：读 EXIF，FC300S 与 198 米",
+          "chars": 627,
+          "duration_s": 124.27,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "实操三：算间距，均值十五点零三米与两次跳变",
+          "chars": 572,
+          "duration_s": 120.29,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "五步流水线：从照片到正射与 DSM",
+          "chars": 655,
+          "duration_s": 132.98,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "空三报告看什么：连接点、重投影误差、检查点",
+          "chars": 537,
+          "duration_s": 114.79,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "正射影像与 DSM/DTM：投影差与 DEM 的统称",
+          "chars": 603,
+          "duration_s": 121.82,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "GCP、RTK 与消费级 GPS：三档绝对定位",
+          "chars": 564,
+          "duration_s": 119.78,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "AI 翻车现场：七十七张、航高一百米、正负五厘米",
+          "chars": 706,
+          "duration_s": 140.09,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "对照 LiDAR 点云：照片重建与激光雷达是两条路线",
+          "chars": 583,
+          "duration_s": 118.15,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "总结、作业与下期预告",
+          "chars": 584,
+          "duration_s": 117.79,
+          "cached": true
+        }
+      ],
+      "duration_s": 1912.33,
+      "est_with_pauses_s": 1924.33,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "1-18": {
+      "ep": "1-18",
+      "file": "视频文案/第一季/1-18_无人机航测：从照片到正射与点云.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8961,
+      "narration_sha256": "5fe87a4293397c225baca27aeffbba8ac1ab290f32293b67d45adc3ad7a59519",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:26:50",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：十八张照片到一张正射，中间发生了什么",
+          "chars": 510,
+          "duration_s": 102.38,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "质量是设计出来的：四个决定与本期边界",
+          "chars": 507,
+          "duration_s": 106.27,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "航高与 GSD：为什么 198 米不是航高",
+          "chars": 581,
+          "duration_s": 119.69,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "航线设计六步法：从成果目标到检查点",
+          "chars": 547,
+          "duration_s": 121.34,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "重叠与覆盖：201 米、85% 与 15.03 米",
+          "chars": 571,
+          "duration_s": 115.15,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "GCP、RTK/PPK 与布设原则",
+          "chars": 586,
+          "duration_s": 124.94,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "飞行质检五项：漏拍、模糊、重叠、光照、GCP 入镜",
+          "chars": 571,
+          "duration_s": 121.7,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "实操一：PowerShell 清单质检与哈希",
+          "chars": 575,
+          "duration_s": 113.45,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "实操二：间距与高度波动检查",
+          "chars": 545,
+          "duration_s": 112.97,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "ODM 最小命令与目录结构（需预演）",
+          "chars": 670,
+          "duration_s": 120.67,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "ODM 预期输出与不依赖 ODM 的替代验证",
+          "chars": 654,
+          "duration_s": 114.19,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "ODM 管线七阶段与参数：越大越好吗",
+          "chars": 666,
+          "duration_s": 120.05,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "四类失败案例与替代方案",
+          "chars": 561,
+          "duration_s": 111.0,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "成果验收四把尺子：覆盖、清晰度、一致性、模型质量",
+          "chars": 588,
+          "duration_s": 112.97,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "AI 翻车现场：七十七张、两厘米、已生成、正负三厘米",
+          "chars": 565,
+          "duration_s": 109.42,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "总结、作业与下期预告",
+          "chars": 758,
+          "duration_s": 142.22,
+          "cached": true
+        }
+      ],
+      "duration_s": 1868.41,
+      "est_with_pauses_s": 1880.41,
+      "pass": true,
+      "elapsed_s": 2.9
+    },
+    "1-19": {
+      "ep": "1-19",
+      "file": "视频文案/第一季/1-19_LiDAR点云：从点云到DEM.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 9054,
+      "narration_sha256": "f71ee463a3a82d77cb0d517810d3ff75785c63cf65054c815f73f5b4d9abdbd3",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:26:56",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：点云不是“点多的照片”",
+          "chars": 531,
+          "duration_s": 107.95,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "地点与 CRS：这是马里兰，不是成都",
+          "chars": 604,
+          "duration_s": 120.89,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "LiDAR 原理：脉冲、回波、强度与分类码",
+          "chars": 552,
+          "duration_s": 109.54,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "回波与植被：为什么林下地面点稀疏",
+          "chars": 491,
+          "duration_s": 98.28,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "LAS/LAZ 与 PDAL：头信息、维度与 CRS",
+          "chars": 585,
+          "duration_s": 112.7,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "实操一：pdal info 看点数、范围与极值",
+          "chars": 673,
+          "duration_s": 129.48,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "三个基本指标：点密度、回波结构、高程归一化",
+          "chars": 453,
+          "duration_s": 91.68,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "实操二：转 CSV 统计分类直方图",
+          "chars": 680,
+          "duration_s": 135.14,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "实操三：两版 DEM 对比与有效像元",
+          "chars": 646,
+          "duration_s": 129.29,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "点云到 DEM：栅格化、分辨率与空洞",
+          "chars": 602,
+          "duration_s": 122.45,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "SMRF 分类与参数：为什么需预演",
+          "chars": 670,
+          "duration_s": 113.81,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "EPSG:3857 陷阱：长度、面积、坡度都会错",
+          "chars": 641,
+          "duration_s": 130.42,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "DEM 质量：精度评价与填洼平滑",
+          "chars": 492,
+          "duration_s": 100.2,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "AI 翻车现场：成都、290,073、3857 直接算、已生成 1m DEM",
+          "chars": 778,
+          "duration_s": 149.35,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "对照成都地形 DEM：不同地点、不同类型",
+          "chars": 649,
+          "duration_s": 127.22,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "总结、作业与下期预告",
+          "chars": 676,
+          "duration_s": 137.62,
+          "cached": true
+        }
+      ],
+      "duration_s": 1916.02,
+      "est_with_pauses_s": 1928.02,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "1-20": {
+      "ep": "1-20",
+      "file": "视频文案/第一季/1-20_遥感物理：波段、分辨率与辐射定标.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8982,
+      "narration_sha256": "936e07165035c114f2ac42cf2a43a685b7ba812b37b1d2497a03fbcbdc9042fa",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:27:04",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：同一块地，三个波段三个样",
+          "chars": 495,
+          "duration_s": 100.39,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "电磁波走廊：传感器为什么选这些波长窗口",
+          "chars": 535,
+          "duration_s": 110.35,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "三条光谱曲线：读懂地物的“指纹”",
+          "chars": 537,
+          "duration_s": 112.78,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "认识实物：6 波段堆栈与“原生 20 米”的 B11",
+          "chars": 580,
+          "duration_s": 112.39,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "四类分辨率：别只会说“多少米”",
+          "chars": 592,
+          "duration_s": 111.79,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "从 DN 到反射率：先排除 0，再除以一万",
+          "chars": 533,
+          "duration_s": 100.34,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "反射率结果验证：六个均值与两个口径坑",
+          "chars": 637,
+          "duration_s": 121.15,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "换一种物理量：Landsat ST_B10 的 DN→亮温",
+          "chars": 685,
+          "duration_s": 134.71,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "亮温不是 LST，夜光也不是 120 米",
+          "chars": 640,
+          "duration_s": 120.94,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "假彩色不是“调色”：谁被放进了红色通道",
+          "chars": 576,
+          "duration_s": 113.21,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "混合像元：一个 10 米像元里到底装了什么",
+          "chars": 651,
+          "duration_s": 131.26,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "小回收：两条主线，一张图串起来",
+          "chars": 577,
+          "duration_s": 111.05,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "AI 翻车现场：让 AI 算“成都地表温度”并与 NDVI 相关",
+          "chars": 699,
+          "duration_s": 134.54,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "AI 用法示范：让 AI 当“陪练”，而不是“答案机”",
+          "chars": 655,
+          "duration_s": 122.04,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "五个高频疑问，快问快答",
+          "chars": 595,
+          "duration_s": 115.9,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "总结、作业与下期预告",
+          "chars": 749,
+          "duration_s": 145.75,
+          "cached": true
+        }
+      ],
+      "duration_s": 1898.59,
+      "est_with_pauses_s": 1910.59,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "1-21": {
+      "ep": "1-21",
+      "file": "视频文案/第一季/1-21_遥感预处理：辐射、大气与几何校正.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8957,
+      "narration_sha256": "14804421eafef59e2c25d32a4c01e283bb1b27d429c063884a2a8e32ac34c66e",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:27:13",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：同一景影像，两张 NDVI 为什么对不上",
+          "chars": 536,
+          "duration_s": 104.18,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "预处理全景：从 L0 到 L2A，我们手里的数据在哪一级",
+          "chars": 596,
+          "duration_s": 125.81,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "三类校正各修什么：辐射、大气、几何",
+          "chars": 591,
+          "duration_s": 118.46,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "对齐好的样子：三份数据，同一个网格",
+          "chars": 539,
+          "duration_s": 105.58,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "先看元数据：堆栈与 SCL，类别码认全",
+          "chars": 538,
+          "duration_s": 113.09,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "写预处理脚本：DN→反射率→NDVI→SCL 掩膜",
+          "chars": 638,
+          "duration_s": 113.62,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "第一组结果：0.4186 / 0.4337 / 0.0525",
+          "chars": 583,
+          "duration_s": 113.81,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "SCL 逐类拆解：云影比云还大",
+          "chars": 560,
+          "duration_s": 115.61,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "为什么差 0.0151：云、云影与三个常见错误",
+          "chars": 533,
+          "duration_s": 103.08,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "DEM 重采样实验：文件名叫 30m，网格却是 10m",
+          "chars": 650,
+          "duration_s": 122.33,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "三种重采样方法与 NoData 陷阱",
+          "chars": 539,
+          "duration_s": 109.32,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "裁剪与对齐：四条铁律和排查顺序",
+          "chars": 701,
+          "duration_s": 136.44,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "AI 翻车现场：让 AI“算 NDVI 顺便去云”",
+          "chars": 736,
+          "duration_s": 155.64,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "AI 用法示范：写脚本，更要会审脚本",
+          "chars": 574,
+          "duration_s": 109.42,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "高频疑问与三句话小回收",
+          "chars": 550,
+          "duration_s": 111.1,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "总结、作业与下期预告",
+          "chars": 808,
+          "duration_s": 154.54,
+          "cached": true
+        }
+      ],
+      "duration_s": 1912.03,
+      "est_with_pauses_s": 1924.03,
+      "pass": true,
+      "elapsed_s": 2.7
+    },
+    "1-22": {
+      "ep": "1-22",
+      "file": "视频文案/第一季/1-22_NDVI_NDWI_NDBI：遥感指数为什么算错.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8902,
+      "narration_sha256": "999a4d5ca3b12b4beda2379b080bde42ebc15d10db00b388a7e556138a9b75ed",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:27:18",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：水体 NDVI 一定是负的吗",
+          "chars": 529,
+          "duration_s": 104.45,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "归一化差值指数：先看数学，再看陷阱",
+          "chars": 560,
+          "duration_s": 105.0,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "五件让指数悄悄算错的事",
+          "chars": 559,
+          "duration_s": 113.38,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "三大指数：NDVI、NDWI、NDBI 各测什么",
+          "chars": 755,
+          "duration_s": 142.08,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "指数家族来龙去脉：NDVI 的毛病与改进版",
+          "chars": 438,
+          "duration_s": 86.88,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "先看网格：B11 原生 20m，对齐到 10m 再算 NDBI",
+          "chars": 634,
+          "duration_s": 120.86,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "三指数脚本：先声明有效性，再谈指数",
+          "chars": 600,
+          "duration_s": 112.94,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "跑出结果：三个均值与整数溢出示范",
+          "chars": 603,
+          "duration_s": 113.4,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "六个常见错误清单",
+          "chars": 501,
+          "duration_s": 98.33,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "阈值不是真值：三种“水”为什么差十倍",
+          "chars": 644,
+          "duration_s": 121.34,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "与 WorldCover 分层对照：指数到底在测什么",
+          "chars": 584,
+          "duration_s": 111.48,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "交叉表小技巧与汇报口径：候选不是真值",
+          "chars": 583,
+          "duration_s": 112.75,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "AI 翻车现场：算 NDWI，却报出 NDBI 的数",
+          "chars": 787,
+          "duration_s": 156.22,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "阈值怎么选才不拍脑袋",
+          "chars": 523,
+          "duration_s": 105.94,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "AI 用法示范与高频疑问",
+          "chars": 620,
+          "duration_s": 118.73,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "总结、作业与下期预告",
+          "chars": 825,
+          "duration_s": 153.84,
+          "cached": true
+        }
+      ],
+      "duration_s": 1877.62,
+      "est_with_pauses_s": 1889.62,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "1-23": {
+      "ep": "1-23",
+      "file": "视频文案/第一季/1-23_遥感分类：99%精度是真的吗.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 9011,
+      "narration_sha256": "4b3cbe469f608f7a94d79e83e8fa49d11a2fa2edf73891b2b62179bdb7dd2177",
+      "shot_count": 17,
+      "measured_at": "2026-12-28 13:26:50",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：同一份数据，五个“精度”你信哪个",
+          "chars": 487,
+          "duration_s": 100.15,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "分类四步链路：特征、样本、模型、评估",
+          "chars": 642,
+          "duration_s": 127.56,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "标签地图：WorldCover 六类分布与多数类基线",
+          "chars": 603,
+          "duration_s": 130.7,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "空间泄漏：随机五折为什么虚高",
+          "chars": 523,
+          "duration_s": 111.72,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "空间分块：129×164 像元块与 GroupKFold",
+          "chars": 542,
+          "duration_s": 107.35,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "实操环境、数据元数据与平衡抽样 36,000",
+          "chars": 645,
+          "duration_s": 117.02,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "脚本关键动作与四类常见错误",
+          "chars": 619,
+          "duration_s": 119.88,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "实测结果：随机 0.5497 vs 空间 0.5298",
+          "chars": 540,
+          "duration_s": 110.47,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "读混淆矩阵：水体 F1 0.886，草地 F1 0.435",
+          "chars": 588,
+          "duration_s": 120.82,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "指标口径：总体精度、生产者/用户精度、F1、Kappa",
+          "chars": 532,
+          "duration_s": 106.32,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "特征重要性：短波红外打头，但别当因果",
+          "chars": 510,
+          "duration_s": 105.82,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "99% 的四条造法：精度是“说”出来的吗",
+          "chars": 511,
+          "duration_s": 106.15,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "全图一致率 49.41%：总体数字背后的类别差异",
+          "chars": 569,
+          "duration_s": 122.69,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "小回收：看精度的五件套与三句追问",
+          "chars": 434,
+          "duration_s": 89.28,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "AI 翻车现场：要求“精度达到 99%”的 AI 回答",
+          "chars": 632,
+          "duration_s": 123.12,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "AI 正确用法：三步与 AI 审计",
+          "chars": 443,
+          "duration_s": 89.54,
+          "cached": true
+        },
+        {
+          "index": 17,
+          "title": "总结、作业与下期预告",
+          "chars": 631,
+          "duration_s": 123.94,
+          "cached": true
+        }
+      ],
+      "duration_s": 1912.53,
+      "est_with_pauses_s": 1925.33,
+      "pass": true,
+      "elapsed_s": 2.9
+    },
+    "1-24": {
+      "ep": "1-24",
+      "file": "视频文案/第一季/1-24_变化检测与时序遥感.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8886,
+      "narration_sha256": "717c3cd834f6793e0a6362f44e9efeb15050bbbe9dfd0478b6e31fa48b99c080",
+      "shot_count": 18,
+      "measured_at": "2026-12-28 13:26:58",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：平均只涨 0.0147，为什么 43.13% 像元剧变",
+          "chars": 516,
+          "duration_s": 106.18,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "五期年度数据与成像差异：五个坑先摆上桌",
+          "chars": 602,
+          "duration_s": 120.43,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "四种变化检测做法与我们的选择",
+          "chars": 506,
+          "duration_s": 102.34,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "年度 NDVI 的五个坑：物候、云、配准、传感器、AOI",
+          "chars": 549,
+          "duration_s": 110.95,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "实操一：读堆栈与逐年统计",
+          "chars": 557,
+          "duration_s": 113.98,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "逐年统计：有效像元比例、均值与中位数",
+          "chars": 573,
+          "duration_s": 117.0,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "两两差值：2019→2023 +0.0147 与 43.13%",
+          "chars": 544,
+          "duration_s": 113.93,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "OLS 趋势：斜率 +0.00446/年 与 38.75% 像元上升",
+          "chars": 416,
+          "duration_s": 84.22,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "三层读结果：均值波动、像元差异、逐像元趋势",
+          "chars": 425,
+          "duration_s": 87.86,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "相邻年相关 0.72–0.83：年际噪声有多大",
+          "chars": 502,
+          "duration_s": 100.2,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "WorldCover 分层：2022→2023 五类同步上升",
+          "chars": 571,
+          "duration_s": 118.97,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "敏感性检查与中值合成：口径稳，不等于结论对",
+          "chars": 523,
+          "duration_s": 108.84,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "汇报技巧：均值、分布、日期三件事一起写",
+          "chars": 521,
+          "duration_s": 108.26,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "阈值、显著性与独立验证：还缺什么",
+          "chars": 586,
+          "duration_s": 120.91,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "AI 翻车现场：把 43.13% 说成“43% 像元增加”",
+          "chars": 440,
+          "duration_s": 86.83,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "AI 正确用法：六件套与两组口径核对",
+          "chars": 509,
+          "duration_s": 103.46,
+          "cached": true
+        },
+        {
+          "index": 17,
+          "title": "小回收：看到变化结论先问三件事",
+          "chars": 499,
+          "duration_s": 101.5,
+          "cached": true
+        },
+        {
+          "index": 18,
+          "title": "总结、作业与 1-25 预告",
+          "chars": 583,
+          "duration_s": 114.05,
+          "cached": true
+        }
+      ],
+      "duration_s": 1919.91,
+      "est_with_pauses_s": 1933.51,
+      "pass": true,
+      "elapsed_s": 3.0
+    },
+    "1-25": {
+      "ep": "1-25",
+      "file": "视频文案/第一季/1-25_多源遥感与年度项目评审.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 9066,
+      "narration_sha256": "ec87db1af77598c875a9045290aff6ec93cba91b501d251f94adcf9595fa51fb",
+      "shot_count": 17,
+      "measured_at": "2026-12-28 13:27:07",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：第一季收官与三个“不要混”",
+          "chars": 411,
+          "duration_s": 83.35,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "多源遥感能力矩阵：每种数据能回答什么",
+          "chars": 676,
+          "duration_s": 123.29,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "五步选型与自测三问：夜间经济、热岛、建筑高度",
+          "chars": 420,
+          "duration_s": 81.65,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "夜光数据实测：均值 75.29、中位数 30.0、右偏分布",
+          "chars": 483,
+          "duration_s": 101.14,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "热红外实测：ST_B10 是亮度温度，不是 LST",
+          "chars": 544,
+          "duration_s": 106.99,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "公共网格与三条 gdalwarp：把夜光、B04、B08 拉到 15m 窗口",
+          "chars": 631,
+          "duration_s": 126.72,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "元数据核对：夜光、ST_B10、DN、QA 四项实测",
+          "chars": 607,
+          "duration_s": 126.29,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "DN→K 校验与相关实测：r=0.241、四等分亮温只差 2.4 K",
+          "chars": 681,
+          "duration_s": 131.9,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "五点限制与相关不等于因果：0.24 能说明什么",
+          "chars": 520,
+          "duration_s": 102.48,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "多源对照五句汇报模板与散点抽样图",
+          "chars": 739,
+          "duration_s": 151.66,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "年度项目评审：五项评分表，每项 20 分",
+          "chars": 433,
+          "duration_s": 90.65,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "三类典型作品诊断：漂亮但错、对但不可复现、结论过头",
+          "chars": 535,
+          "duration_s": 110.26,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "第二季开营准备：环境、仓库、评审表与作品集目录",
+          "chars": 572,
+          "duration_s": 109.3,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "结营作业、验收清单与自检命令",
+          "chars": 537,
+          "duration_s": 109.06,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "AI 翻车现场：把 120m、LST、r=0.85、成都 LiDAR 全编出来",
+          "chars": 491,
+          "duration_s": 90.31,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "AI 正确用法：五条纪律与 AI 审计模板",
+          "chars": 711,
+          "duration_s": 143.14,
+          "cached": true
+        },
+        {
+          "index": 17,
+          "title": "第一季收官与 2-01 预告：把习惯带进第二季",
+          "chars": 578,
+          "duration_s": 108.72,
+          "cached": true
+        }
+      ],
+      "duration_s": 1896.91,
+      "est_with_pauses_s": 1909.71,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "2-01": {
+      "ep": "2-01",
+      "file": "视频文案/第二季/2-01_把批处理做成流水线.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8999,
+      "narration_sha256": "255ee295ee0a5b390da0afdcf5a71b895a4d5ea27c0f1ffcc282261bbb12a59f",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:27:13",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：能跑 ≠ 能交付",
+          "chars": 539,
+          "duration_s": 107.06,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：一套能重复跑的目录",
+          "chars": 511,
+          "duration_s": 102.38,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "痛点案例：手工批处理的四宗罪",
+          "chars": 532,
+          "duration_s": 106.1,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "概念：流水线四零件",
+          "chars": 595,
+          "duration_s": 121.9,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "概念：错误处理与“退出码不等于数据正确”",
+          "chars": 605,
+          "duration_s": 121.51,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "本机实测：核对输入数据，先看清底色",
+          "chars": 613,
+          "duration_s": 124.78,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "本机实测：单条 gdalwarp 裁剪 800×600",
+          "chars": 637,
+          "duration_s": 120.79,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "本机实测：DEM 重投影到 EPSG:4326 与像元单位陷阱",
+          "chars": 597,
+          "duration_s": 116.14,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "配置驱动：把变化的东西抽进 config.json",
+          "chars": 651,
+          "duration_s": 123.86,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "run.py 四件事：步骤、验证、清单、退出码",
+          "chars": 524,
+          "duration_s": 107.69,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "幂等与自愈：第二次全 SKIP，删一件只补一件",
+          "chars": 611,
+          "duration_s": 120.29,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "测试：unittest 四条路径与“故意改红”",
+          "chars": 554,
+          "duration_s": 100.37,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "AI 翻车现场：AI 写的 pipeline 四类坑",
+          "chars": 657,
+          "duration_s": 122.06,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "把验收标准写进提示词：怎样向 AI 提要求",
+          "chars": 499,
+          "duration_s": 98.57,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "常见疑问与工程习惯：日志、错误、原始数据与测试框架",
+          "chars": 604,
+          "duration_s": 117.53,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "作业、回顾与下期预告",
+          "chars": 693,
+          "duration_s": 126.84,
+          "cached": true
+        }
+      ],
+      "duration_s": 1837.87,
+      "est_with_pauses_s": 1849.87,
+      "pass": true,
+      "elapsed_s": 2.7
+    },
+    "2-02": {
+      "ep": "2-02",
+      "file": "视频文案/第二季/2-02_网络分析从缓冲区到真实路网.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8869,
+      "narration_sha256": "9cb55635b2cce7fa0360584ad9461e733789f0a5a647d6288eafdb102edd477b",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:27:21",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：1 公里到底有多远",
+          "chars": 503,
+          "duration_s": 103.63,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：从画圈到沿路走一遍",
+          "chars": 619,
+          "duration_s": 121.49,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "痛点案例：1 公里缓冲的实测数字与三处失真",
+          "chars": 599,
+          "duration_s": 123.55,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "路网实测：不是一张连通网，而是 53 块",
+          "chars": 577,
+          "duration_s": 117.19,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "概念：图、最短路、服务区与 OD 矩阵",
+          "chars": 515,
+          "duration_s": 109.18,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "路网清洗四步：投影、节点化、连通、吸附",
+          "chars": 531,
+          "duration_s": 108.58,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "吸附实测：129 家医院与 135 个命名公园离路网有多远",
+          "chars": 543,
+          "duration_s": 111.19,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "阈值与取舍：500 米内 89 家医院、109 个公园",
+          "chars": 504,
+          "duration_s": 101.76,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "建图实操：读字段、投影、8 米节点化",
+          "chars": 583,
+          "duration_s": 109.22,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "连通分量与最大分量：保留主网，也要说明丢了什么",
+          "chars": 568,
+          "duration_s": 112.82,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "设施吸附：KDTree 查最近节点，把超阈值点单列",
+          "chars": 607,
+          "duration_s": 125.45,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "1 公里路网服务区与“吸附退化”异常",
+          "chars": 615,
+          "duration_s": 121.97,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "AI 翻车现场：OSMnx 一键服务区的五处坑",
+          "chars": 566,
+          "duration_s": 111.79,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "五问审查与验证步骤：拿到路网代码先问什么",
+          "chars": 522,
+          "duration_s": 108.82,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "常见疑问：roads_major、质心与入口、投影选择",
+          "chars": 552,
+          "duration_s": 112.73,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "作业、回顾与下期预告",
+          "chars": 713,
+          "duration_s": 144.94,
+          "cached": true
+        }
+      ],
+      "duration_s": 1844.31,
+      "est_with_pauses_s": 1856.31,
+      "pass": true,
+      "elapsed_s": 2.9
+    },
+    "2-03": {
+      "ep": "2-03",
+      "file": "视频文案/第二季/2-03_栅格建模适宜性评价.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8914,
+      "narration_sha256": "7660ef888c1384ef94b891a896581cfb995232c50315a1b3e877f1e2d018b97a",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:26:53",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：同一块地，换个权重就换个结论",
+          "chars": 543,
+          "duration_s": 112.34,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：从四层因子到一张适宜性图",
+          "chars": 582,
+          "duration_s": 116.5,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "数据底子：坡度太平，土地覆盖说了算",
+          "chars": 547,
+          "duration_s": 111.5,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "痛点案例：多准则评价最常见的四种翻车",
+          "chars": 607,
+          "duration_s": 124.56,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "概念：准则、标准化、加权叠置与敏感性",
+          "chars": 541,
+          "duration_s": 116.93,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "概念：目标与假设先写清，别让软件替你做价值判断",
+          "chars": 511,
+          "duration_s": 109.78,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "本机实测：确认四层同一模板",
+          "chars": 562,
+          "duration_s": 103.15,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "本机实测：WorldCover 类别统计与坡度分位",
+          "chars": 541,
+          "duration_s": 111.43,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "距离层实操：道路与水体栅格化，再做欧氏距离变换",
+          "chars": 568,
+          "duration_s": 113.78,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "标准化与打分：坡度反转、WorldCover 查表、距离分段",
+          "chars": 625,
+          "duration_s": 127.1,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "加权叠置：基准权重与五级分档",
+          "chars": 517,
+          "duration_s": 103.51,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "敏感性分析：三套权重与 Jaccard 重合度",
+          "chars": 548,
+          "duration_s": 112.7,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "都江堰对照：地形平坦时权重为什么不敏感",
+          "chars": 548,
+          "duration_s": 113.35,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "AI 翻车现场：AI 叠置的四个坑与验证",
+          "chars": 615,
+          "duration_s": 119.52,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "常见疑问：距离精度、坡度来源、权重与 AHP",
+          "chars": 532,
+          "duration_s": 107.06,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "作业、回顾与下期预告",
+          "chars": 733,
+          "duration_s": 149.5,
+          "cached": true
+        }
+      ],
+      "duration_s": 1852.71,
+      "est_with_pauses_s": 1864.71,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "2-04": {
+      "ep": "2-04",
+      "file": "视频文案/第二季/2-04_分析报告与不确定性.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8898,
+      "narration_sha256": "caef03998c4109b3a701b9159b7124f7e8a59816a77e9077a5728cc6b0b2941b",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:27:01",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：R² 0.55，为什么我不敢下结论",
+          "chars": 540,
+          "duration_s": 106.13,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：从结果到结论，四样带走",
+          "chars": 525,
+          "duration_s": 101.86,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "数据与红线：49 个 Columbus 街区，先弄清它能回答什么",
+          "chars": 611,
+          "duration_s": 117.31,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "四段坏结论：同一份数据，结论是怎么翻车的",
+          "chars": 572,
+          "duration_s": 120.89,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "两个底层原因：空间自相关与误差传播",
+          "chars": 517,
+          "duration_s": 106.9,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "概念一：三种证据强度，与空间交叉验证怎么切",
+          "chars": 549,
+          "duration_s": 114.43,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "概念二：R² 的分母，口径比大小更重要",
+          "chars": 587,
+          "duration_s": 122.14,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "概念三：误差传播与 49 个样本的真实波动",
+          "chars": 671,
+          "duration_s": 139.15,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "实操一：读数据、描述统计与 OLS 复算",
+          "chars": 662,
+          "duration_s": 128.74,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "实操二：随机 5 折交叉验证，为什么必须写种子",
+          "chars": 549,
+          "duration_s": 109.7,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "实操三：9 个空间块，同一组预测两种 R²",
+          "chars": 669,
+          "duration_s": 132.26,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "实操四：把 LISA 当探索证据，不当结论",
+          "chars": 605,
+          "duration_s": 117.0,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "报告六块结构：把不确定性写成读者能用的句子",
+          "chars": 551,
+          "duration_s": 114.46,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "AI 翻车现场：AI 写结论的六种越界",
+          "chars": 650,
+          "duration_s": 129.89,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "常见疑问与提交前自检",
+          "chars": 562,
+          "duration_s": 115.27,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "作业、回顾与下期预告",
+          "chars": 630,
+          "duration_s": 129.74,
+          "cached": true
+        }
+      ],
+      "duration_s": 1905.87,
+      "est_with_pauses_s": 1917.87,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "2-05": {
+      "ep": "2-05",
+      "file": "视频文案/第二季/2-05_PostGIS性能调优.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 9032,
+      "narration_sha256": "b4ad3a35f1d330140743f3863068130b5896ac01156e170a0f4db4b6a916c609",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:27:07",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：为什么你的查询慢",
+          "chars": 494,
+          "duration_s": 99.84,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：看计划、改谓词、建索引、测耗时",
+          "chars": 528,
+          "duration_s": 103.39,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "概念一：执行计划到底该看哪几个数",
+          "chars": 573,
+          "duration_s": 97.15,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "概念二：GiST、KNN 与 geography，为什么 B-tree 不行",
+          "chars": 621,
+          "duration_s": 118.06,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "概念三：物化视图的甜头与代价",
+          "chars": 487,
+          "duration_s": 105.14,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "四种让索引失效的写法，先学会认病",
+          "chars": 564,
+          "duration_s": 107.42,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "数据事实核对：66,453 与 7,685，不靠数据库也能先验",
+          "chars": 651,
+          "duration_s": 129.17,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "环境前提与安全起库（需预演）",
+          "chars": 636,
+          "duration_s": 118.2,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "导入与行数核对：为什么先关掉默认空间索引（需预演）",
+          "chars": 611,
+          "duration_s": 114.38,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "范围查询：无索引到 GiST，再看计划变化（需预演）",
+          "chars": 686,
+          "duration_s": 113.52,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "KNN：最近 10 次 M≥6 地震，别忘了度不是公里（需预演）",
+          "chars": 585,
+          "duration_s": 111.48,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "空间连接与物化视图：知道它们各自适合什么（需预演）",
+          "chars": 578,
+          "duration_s": 112.99,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "AI 翻车现场：乱加索引与“假优化”",
+          "chars": 676,
+          "duration_s": 118.7,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "没有 PostGIS 环境，也能上这堂课",
+          "chars": 617,
+          "duration_s": 118.56,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "慢查询排查清单与常见疑问",
+          "chars": 653,
+          "duration_s": 130.27,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "作业、回顾与下期预告",
+          "chars": 657,
+          "duration_s": 122.33,
+          "cached": true
+        }
+      ],
+      "duration_s": 1820.6,
+      "est_with_pauses_s": 1832.6,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "2-06": {
+      "ep": "2-06",
+      "file": "视频文案/第二季/2-06_Morans_I空间自相关.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8990,
+      "narration_sha256": "fb6cc5a58eefc8d1192d93885a58edad9b4773293eb2a1cdbac1b71c63589d17",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:27:18",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：相邻的街区，会“抱团”吗",
+          "chars": 513,
+          "duration_s": 95.81,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：从“看起来聚”到“统计上聚”，四样带走",
+          "chars": 559,
+          "duration_s": 103.92,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "数据与红线：49 个街区，局部坐标不是经纬度",
+          "chars": 623,
+          "duration_s": 118.42,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "四个误解：显著、权重、p 值与全局指标",
+          "chars": 564,
+          "duration_s": 110.64,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "概念一：空间权重矩阵 W，邻居怎么定义",
+          "chars": 557,
+          "duration_s": 101.81,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "概念二：行标准化与 Moran's I 公式",
+          "chars": 578,
+          "duration_s": 110.74,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "概念三：置换检验与伪 p 值，显著到底在说什么",
+          "chars": 635,
+          "duration_s": 120.46,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "实操一：读数据，构造 queen 与 rook 两套邻接",
+          "chars": 575,
+          "duration_s": 101.02,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "实操二：手算全局 I，两种写法千万别混用",
+          "chars": 574,
+          "duration_s": 109.22,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "实操三：999 次置换，四变量两权重结果表",
+          "chars": 690,
+          "duration_s": 126.19,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "实操四：Moran 散点四象限与空间打乱反例",
+          "chars": 527,
+          "duration_s": 103.39,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "实操五：换权重、换种子，结论稳不稳",
+          "chars": 663,
+          "duration_s": 120.02,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "AI 翻车现场：把 Moran's I 讲成因果",
+          "chars": 701,
+          "duration_s": 132.74,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "常见疑问：I 是相关系数吗、p 为什么不为零",
+          "chars": 685,
+          "duration_s": 128.88,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "报告写法与提交前自检",
+          "chars": 558,
+          "duration_s": 111.34,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "作业、回顾与下期预告",
+          "chars": 805,
+          "duration_s": 147.55,
+          "cached": true
+        }
+      ],
+      "duration_s": 1842.15,
+      "est_with_pauses_s": 1854.15,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "2-07": {
+      "ep": "2-07",
+      "file": "视频文案/第二季/2-07_LISA与热点.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8933,
+      "narration_sha256": "6069af36e3d71db07016a6194b7d510e090b3926bd7f9108e8babb74391db778",
+      "shot_count": 15,
+      "measured_at": "2026-12-28 13:27:24",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：全局“有聚集”，那到底在哪？",
+          "chars": 580,
+          "duration_s": 114.53,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线与案例：未校正 LISA 长什么样",
+          "chars": 693,
+          "duration_s": 135.82,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "痛点：把所有显著点都叫作“热点”，错在哪",
+          "chars": 668,
+          "duration_s": 135.79,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "概念一：局部 Moran's I（LISA）到底算的是什么",
+          "chars": 612,
+          "duration_s": 125.9,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "概念二：条件置换检验与伪 p 值",
+          "chars": 637,
+          "duration_s": 133.61,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "概念三：Getis-Ord Gi* 与 LISA 有什么不同",
+          "chars": 641,
+          "duration_s": 130.39,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "概念四：多重比较校正，Bonferroni 与 FDR",
+          "chars": 721,
+          "duration_s": 135.79,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "实操一：构造 queen 权重与手算 LISA",
+          "chars": 635,
+          "duration_s": 124.58,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "实操二：999 次置换、四象限与未校正名单",
+          "chars": 649,
+          "duration_s": 128.71,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "实操三：校正前后对比与分组描述",
+          "chars": 696,
+          "duration_s": 134.18,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "实操四：Getis-Ord Gi* 对照（环境前提，需预演）",
+          "chars": 560,
+          "duration_s": 112.13,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "LISA 图怎么读 + 随机置换小实验",
+          "chars": 540,
+          "duration_s": 109.75,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "AI 翻车现场：把 LISA 当“整治清单”",
+          "chars": 578,
+          "duration_s": 114.58,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "报告怎么写与常见疑问",
+          "chars": 602,
+          "duration_s": 116.93,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "作业、复盘与下期预告",
+          "chars": 621,
+          "duration_s": 121.15,
+          "cached": true
+        }
+      ],
+      "duration_s": 1873.84,
+      "est_with_pauses_s": 1885.04,
+      "pass": true,
+      "elapsed_s": 1.4
+    },
+    "2-08": {
+      "ep": "2-08",
+      "file": "视频文案/第二季/2-08_地统计变异函数与克里金.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 9096,
+      "narration_sha256": "b29fdce620ead5826380877e7bc04febcf397b3914cb5627c11785643ac36904",
+      "shot_count": 15,
+      "measured_at": "2026-12-28 13:26:56",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：90 个点，能插出什么？",
+          "chars": 590,
+          "duration_s": 118.85,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：从平缓数据讲到克里金",
+          "chars": 578,
+          "duration_s": 122.57,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "痛点：插值图的四种“平滑假象”",
+          "chars": 620,
+          "duration_s": 131.02,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "概念一：变异函数与块金、基台、变程",
+          "chars": 655,
+          "duration_s": 138.98,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "概念二：普通克里金与不确定性",
+          "chars": 630,
+          "duration_s": 137.18,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "痛点补充：为什么我们实测克里金没有赢 IDW",
+          "chars": 586,
+          "duration_s": 122.57,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "实操一：读 90 个样点，确认坐标与覆盖",
+          "chars": 675,
+          "duration_s": 139.87,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "实操二：经验半变异函数与指数拟合",
+          "chars": 676,
+          "duration_s": 140.45,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "实操三：普通克里金 LOOCV 与 IDW 对比",
+          "chars": 674,
+          "duration_s": 138.79,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "实操四：插值表面与克里金方差（需预演）",
+          "chars": 635,
+          "duration_s": 132.77,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "加餐：去趋势、搜索范围与泛克里金",
+          "chars": 636,
+          "duration_s": 127.78,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "AI 翻车现场：把克里金说成“高精度重建”",
+          "chars": 741,
+          "duration_s": 152.26,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "报告怎么写与常见疑问",
+          "chars": 638,
+          "duration_s": 138.79,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "加餐：把不确定性拆成三层 + 小测",
+          "chars": 603,
+          "duration_s": 124.68,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "作业、复盘与下期预告",
+          "chars": 638,
+          "duration_s": 133.39,
+          "cached": true
+        }
+      ],
+      "duration_s": 1999.95,
+      "est_with_pauses_s": 2011.15,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "2-09": {
+      "ep": "2-09",
+      "file": "视频文案/第二季/2-09_多准则决策与AHP适宜性评价.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 9147,
+      "narration_sha256": "9ae3c2e97f8a5bf7b03a085977e69bd67d1f53c64114356ece6eeb753c3cd07e",
+      "shot_count": 15,
+      "measured_at": "2026-12-28 13:27:04",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：权重一变，结论变不变",
+          "chars": 529,
+          "duration_s": 107.52,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：从判断矩阵到敏感性表",
+          "chars": 492,
+          "duration_s": 104.33,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "痛点案例：同一块地，两张相反的图",
+          "chars": 657,
+          "duration_s": 137.88,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "AHP 概念一：判断矩阵与权重怎么来",
+          "chars": 604,
+          "duration_s": 125.14,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "AHP 概念二：λmax、CI、CR 与一致性",
+          "chars": 594,
+          "duration_s": 119.04,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "数据巡礼：三个栅格、两个 OSM 图层",
+          "chars": 674,
+          "duration_s": 131.23,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "实操一：统一网格与 OSM 栅格化",
+          "chars": 774,
+          "duration_s": 136.73,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "实操二：距离打分与坡地覆盖打分",
+          "chars": 752,
+          "duration_s": 139.1,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "实操三：加权叠置与 Top 10%",
+          "chars": 662,
+          "duration_s": 128.78,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "敏感性一：权重扰动与情景对比",
+          "chars": 667,
+          "duration_s": 141.07,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "敏感性二：1000 次扰动与核心稳定区",
+          "chars": 611,
+          "duration_s": 126.5,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "权重争议：AHP 不能替你决定谁说了算",
+          "chars": 580,
+          "duration_s": 117.0,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "AI 翻车现场：漂亮的 CR 值可能是编的",
+          "chars": 683,
+          "duration_s": 131.98,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "报告、验收与常见疑问",
+          "chars": 702,
+          "duration_s": 141.29,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "作业、复盘与下期预告",
+          "chars": 774,
+          "duration_s": 156.46,
+          "cached": true
+        }
+      ],
+      "duration_s": 1944.05,
+      "est_with_pauses_s": 1955.25,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "2-10": {
+      "ep": "2-10",
+      "file": "视频文案/第二季/2-10_空间建模CA-Markov与网络选址.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8946,
+      "narration_sha256": "852bdf74c218fe5f90d47f332b1f34003af217ba416e39c6e8d27a4254b34f0e",
+      "shot_count": 17,
+      "measured_at": "2026-12-28 13:27:10",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：从“静态打分”到“时间 + 位置”",
+          "chars": 477,
+          "duration_s": 96.84,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线与三条边界：先把丑话说在前面",
+          "chars": 522,
+          "duration_s": 101.69,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "痛点案例：单景 NDVI 能证明“扩张”吗",
+          "chars": 440,
+          "duration_s": 90.55,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "状态与趋势：把五年压成一张图",
+          "chars": 545,
+          "duration_s": 114.6,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "Markov 链：首尾净转移与逐年合并",
+          "chars": 540,
+          "duration_s": 110.78,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "元胞自动机：邻域、冻结与随机种子",
+          "chars": 413,
+          "duration_s": 82.2,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "数据边界清单：五年单景的五个坑",
+          "chars": 553,
+          "duration_s": 114.41,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "实操一：用 GDAL + Python 复算五年状态",
+          "chars": 451,
+          "duration_s": 93.24,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "三种口径对照：首尾净转移 vs 逐年合并",
+          "chars": 554,
+          "duration_s": 116.33,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "状态占比与趋势：均值和结构一起看",
+          "chars": 473,
+          "duration_s": 100.9,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "实操二：医院覆盖基线 1/2/3 公里",
+          "chars": 465,
+          "duration_s": 97.68,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "距离分布与选址：短板在哪里",
+          "chars": 620,
+          "duration_s": 128.54,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "贪心 p-median：效率还是公平",
+          "chars": 564,
+          "duration_s": 113.45,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "三个容易被追问的口径问题",
+          "chars": 609,
+          "duration_s": 124.75,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "AI 翻车现场：把单景 NDVI 写成“扩张 12%”",
+          "chars": 582,
+          "duration_s": 117.55,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "数据与限制：三句必须写进报告的话",
+          "chars": 582,
+          "duration_s": 118.15,
+          "cached": true
+        },
+        {
+          "index": 17,
+          "title": "回顾、作业与下期预告",
+          "chars": 698,
+          "duration_s": 138.72,
+          "cached": true
+        }
+      ],
+      "duration_s": 1860.38,
+      "est_with_pauses_s": 1873.18,
+      "pass": true,
+      "elapsed_s": 2.9
+    },
+    "2-11": {
+      "ep": "2-11",
+      "file": "视频文案/第二季/2-11_机器学习与空间交叉验证.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8941,
+      "narration_sha256": "74a4c3cc7c84d2383e7d74607d62480f21acc5a9b34e6274d8efb977054b15c3",
+      "shot_count": 17,
+      "measured_at": "2026-12-28 13:27:18",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：99% 的精度，你信吗",
+          "chars": 471,
+          "duration_s": 95.76,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线与三条边界：先把话说清楚",
+          "chars": 496,
+          "duration_s": 100.75,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "泄漏现场：测试集就住在训练集隔壁",
+          "chars": 484,
+          "duration_s": 98.23,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "空间泄漏的四种来源：邻居只是第一种",
+          "chars": 474,
+          "duration_s": 99.65,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "随机森林、特征工程与空间 CV：核心概念一次讲清",
+          "chars": 572,
+          "duration_s": 119.59,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "数据与标签边界：参考标签不是真值",
+          "chars": 586,
+          "duration_s": 116.74,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "实操一：读 S2、核对元数据与采样",
+          "chars": 600,
+          "duration_s": 123.07,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "特征工程：反射率、指数与标准化",
+          "chars": 506,
+          "duration_s": 104.98,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "kNN 基线：随机 CV vs 1 公里空间块 CV",
+          "chars": 535,
+          "duration_s": 111.65,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "随机森林主模型：68.94% vs 68.46%",
+          "chars": 546,
+          "duration_s": 111.43,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "逐类精度：OA 68% 背后的真相",
+          "chars": 539,
+          "duration_s": 114.14,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "混淆矩阵与误差空间分布：错到哪里去了",
+          "chars": 537,
+          "duration_s": 111.1,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "空间块怎么切：尺度、缓冲与敏感性",
+          "chars": 508,
+          "duration_s": 107.64,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "报告怎么写扎实：三个细节",
+          "chars": 572,
+          "duration_s": 114.55,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "AI 翻车现场：99.2% 从哪来",
+          "chars": 566,
+          "duration_s": 110.83,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "精度口径与验证六步",
+          "chars": 531,
+          "duration_s": 111.12,
+          "cached": true
+        },
+        {
+          "index": 17,
+          "title": "回顾、作业与下期预告",
+          "chars": 609,
+          "duration_s": 119.45,
+          "cached": true
+        }
+      ],
+      "duration_s": 1870.68,
+      "est_with_pauses_s": 1883.48,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "2-12": {
+      "ep": "2-12",
+      "file": "视频文案/第二季/2-12_空间回归与GWR相关不是因果.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8901,
+      "narration_sha256": "03b72e0c9987d28573d4d5334386569b21cdcee0865d76cb809c14f33174413b",
+      "shot_count": 17,
+      "measured_at": "2026-12-28 13:26:50",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：犯罪率高是因为穷吗",
+          "chars": 544,
+          "duration_s": 108.94,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线与三条红线：只做能被质疑的回归",
+          "chars": 545,
+          "duration_s": 107.09,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "痛点案例：p<0.05 为什么说没就没",
+          "chars": 495,
+          "duration_s": 104.16,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "数据与坐标红线：49 个街区能做什么、不能做什么",
+          "chars": 647,
+          "duration_s": 125.78,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "OLS、空间权重与 GWR：概念地图一次讲清",
+          "chars": 557,
+          "duration_s": 114.84,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "残差有空间自相关，意味着什么",
+          "chars": 540,
+          "duration_s": 105.24,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "实操一：OLS 系数、R² 与共线性",
+          "chars": 554,
+          "duration_s": 109.15,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "实操二：经典 SE vs HC1 稳健 SE",
+          "chars": 535,
+          "duration_s": 105.89,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "Moran’s I：CRIME 与残差的 999 次置换",
+          "chars": 535,
+          "duration_s": 107.33,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "空间滞后/空间误差：为什么本集不硬上",
+          "chars": 520,
+          "duration_s": 106.87,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "实操三：GWR 四档带宽对比",
+          "chars": 519,
+          "duration_s": 106.08,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "局部系数地图与显著街区数",
+          "chars": 542,
+          "duration_s": 108.14,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "GWR 的三个坑：过拟合、局部共线、多重比较",
+          "chars": 467,
+          "duration_s": 96.02,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "共线性、异常值与敏感性：删掉一两个街区，结论会翻吗",
+          "chars": 488,
+          "duration_s": 101.18,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "AI 翻车现场：把相关系数翻译成“给钱就能降犯罪”",
+          "chars": 613,
+          "duration_s": 123.34,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "因果边界与报告写法：哪些词能写，哪些词不能写",
+          "chars": 488,
+          "duration_s": 99.46,
+          "cached": true
+        },
+        {
+          "index": 17,
+          "title": "回顾、作业与下期预告",
+          "chars": 707,
+          "duration_s": 133.34,
+          "cached": true
+        }
+      ],
+      "duration_s": 1862.85,
+      "est_with_pauses_s": 1875.65,
+      "pass": true,
+      "elapsed_s": 2.9
+    },
+    "2-13": {
+      "ep": "2-13",
+      "file": "视频文案/第二季/2-13_时空分析时序时空立方体与新兴热点.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8895,
+      "narration_sha256": "800717b6f28dc7cc717c435ca86bb542f05bec12a6f7f831e0552be562045779",
+      "shot_count": 17,
+      "measured_at": "2026-12-28 13:26:58",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：五年不是五张图，而是一条条时间序列",
+          "chars": 489,
+          "duration_s": 95.42,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：这一集带走四样东西",
+          "chars": 536,
+          "duration_s": 111.07,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "概念底座：时空立方体，把每一年叠成第三维",
+          "chars": 461,
+          "duration_s": 91.92,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "痛点案例：均值升高，不等于每块地都变好",
+          "chars": 498,
+          "duration_s": 101.98,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "别急着叫“变化”：物候、云量与采集日期",
+          "chars": 462,
+          "duration_s": 88.63,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "理论：逐像元趋势与新兴热点，先说清规则",
+          "chars": 458,
+          "duration_s": 91.85,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "五期清单与数据底账：先核对，再动手",
+          "chars": 529,
+          "duration_s": 103.75,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "实操一：五年全有效掩膜、年均值与窄得可疑的置信区间",
+          "chars": 467,
+          "duration_s": 99.07,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "实操一：逐像元趋势，两种口径必须写清分母",
+          "chars": 502,
+          "duration_s": 102.84,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "实操二：二值化与五年高值年数",
+          "chars": 584,
+          "duration_s": 122.74,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "实操二：八类简化热点规则与占比",
+          "chars": 656,
+          "duration_s": 143.42,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "读图：地图核查与“持续冷点 ≠ 生态差”",
+          "chars": 594,
+          "duration_s": 120.0,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "阈值敏感性与分母：8.44% 到底是谁的 8.44%",
+          "chars": 664,
+          "duration_s": 137.52,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "缺失值口径：全有效与至少三年有效，别把缺失变成冷点",
+          "chars": 545,
+          "duration_s": 115.58,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "AI 翻车现场：把 8.44% 新热点说成新增 8.44% 绿地",
+          "chars": 655,
+          "duration_s": 135.34,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "5 个时点的脆弱性：趋势只是探索，不是预测",
+          "chars": 546,
+          "duration_s": 113.35,
+          "cached": true
+        },
+        {
+          "index": 17,
+          "title": "作业、回顾与下期预告",
+          "chars": 806,
+          "duration_s": 158.5,
+          "cached": true
+        }
+      ],
+      "duration_s": 1932.98,
+      "est_with_pauses_s": 1945.78,
+      "pass": true,
+      "elapsed_s": 3.0
+    },
+    "2-14": {
+      "ep": "2-14",
+      "file": "视频文案/第二季/2-14_不确定性MAUP-MonteCarlo与误差传播.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8946,
+      "narration_sha256": "d647f6d5f87f5f37a3648d40b5849d322e1db67ea425a023cc8922746c338f94",
+      "shot_count": 17,
+      "measured_at": "2026-12-28 13:27:04",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：你的结论值几位小数",
+          "chars": 430,
+          "duration_s": 89.88,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：这一集带走四样东西",
+          "chars": 591,
+          "duration_s": 104.38,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "MAUP 案例：同一批街区，由你分组",
+          "chars": 565,
+          "duration_s": 104.33,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "MAUP 的两层：尺度效应与分区效应",
+          "chars": 535,
+          "duration_s": 103.94,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "概念：四类不确定性，与一条误差传播链",
+          "chars": 483,
+          "duration_s": 99.91,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "bootstrap 与 Monte Carlo：到底在重采样什么",
+          "chars": 584,
+          "duration_s": 102.6,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "数据边界：90 个样点到底是什么，Columbus 能不能画图",
+          "chars": 626,
+          "duration_s": 120.38,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "实操一：MAUP 尺度实验与随机分区",
+          "chars": 553,
+          "duration_s": 112.66,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "实操一：DEM 样点 bootstrap 与 NDVI 区间对照",
+          "chars": 658,
+          "duration_s": 124.22,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "实操二：AHP 权重 Monte Carlo，1000 次扰动",
+          "chars": 554,
+          "duration_s": 112.75,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "误差传播：从“一张图”变成“一张概率图”",
+          "chars": 517,
+          "duration_s": 101.59,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "单因素扰动 OAT：哪个权重最敏感",
+          "chars": 559,
+          "duration_s": 110.64,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "bootstrap 不是万能胶：前提、空间自相关与样本覆盖",
+          "chars": 528,
+          "duration_s": 101.3,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "Monte Carlo 的输入分布怎么定，随机源之间有没有相关性",
+          "chars": 505,
+          "duration_s": 101.04,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "AI 翻车现场：平均高程 508.9 米，能放心用于工程吗",
+          "chars": 655,
+          "duration_s": 121.49,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "把不确定性变成决策语言：结论限定与下一步",
+          "chars": 525,
+          "duration_s": 103.58,
+          "cached": true
+        },
+        {
+          "index": 17,
+          "title": "作业、回顾与下期预告",
+          "chars": 782,
+          "duration_s": 150.79,
+          "cached": true
+        }
+      ],
+      "duration_s": 1865.48,
+      "est_with_pauses_s": 1878.28,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "2-15": {
+      "ep": "2-15",
+      "file": "视频文案/第二季/2-15_分析建模报告评审.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 9100,
+      "narration_sha256": "b7467276ed2a992b24c1ec56b17551263ccf54ab1554eac745153ab6fe2fcbd7",
+      "shot_count": 15,
+      "measured_at": "2026-12-28 13:27:13",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：为什么“模型很高级”不等于“报告能交付”",
+          "chars": 482,
+          "duration_s": 100.42,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：这一集带走四样东西",
+          "chars": 562,
+          "duration_s": 117.84,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "评审规则：六维度评分表与三把尺子",
+          "chars": 566,
+          "duration_s": 118.8,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "报告 A 点评一：AHP 适宜性，数字站得住吗",
+          "chars": 632,
+          "duration_s": 124.7,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "报告 A 点评二：目标与结果不匹配，怎么改",
+          "chars": 633,
+          "duration_s": 135.84,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "报告 B 点评一：好数据，坏结论",
+          "chars": 708,
+          "duration_s": 143.66,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "报告 B 点评二：修改建议与四类证据缺口",
+          "chars": 660,
+          "duration_s": 127.68,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "报告 C 点评一：OLS 与稳健标准误的“显著性翻转”",
+          "chars": 624,
+          "duration_s": 121.15,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "报告 C 点评二：残差诊断、GWR 带宽与因果边界",
+          "chars": 771,
+          "duration_s": 146.88,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "横向对比：三份报告的 AI 审计与可复现性",
+          "chars": 668,
+          "duration_s": 127.15,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "环境与版本：让别人能一键复跑",
+          "chars": 729,
+          "duration_s": 134.42,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "现场改写：把“AI 结论”改成合格结论",
+          "chars": 646,
+          "duration_s": 129.41,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "拿到评审意见后 24 小时怎么改",
+          "chars": 640,
+          "duration_s": 136.3,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "图表与 AI 审计的常见扣分点",
+          "chars": 611,
+          "duration_s": 127.54,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "交付、回顾与下期预告",
+          "chars": 821,
+          "duration_s": 162.12,
+          "cached": true
+        }
+      ],
+      "duration_s": 1953.91,
+      "est_with_pauses_s": 1965.11,
+      "pass": true,
+      "elapsed_s": 2.7
+    },
+    "2-16": {
+      "ep": "2-16",
+      "file": "视频文案/第二季/2-16_GeoServer进阶与矢量瓦片权限SLD缓存MVT.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 9026,
+      "narration_sha256": "651a63acf0c468986b31a44136970950722cac9cae4d6cbccea88803299c2062",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:27:21",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场：把 66,453 个地震点“塞”进浏览器",
+          "chars": 490,
+          "duration_s": 94.39,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本机底线：没有 Docker，也能先做什么",
+          "chars": 568,
+          "duration_s": 105.17,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "三个翻车现场：“保存成功”不等于真的好",
+          "chars": 551,
+          "duration_s": 107.64,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "服务家族：WMS、WFS、WMTS、MVT 各管什么",
+          "chars": 572,
+          "duration_s": 114.34,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "SLD 与数据字段：mag 分级、highway 分类",
+          "chars": 526,
+          "duration_s": 102.89,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "GeoWebCache：缓存是性能，也是坑",
+          "chars": 596,
+          "duration_s": 119.33,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "MVT：为什么瓦片能装下 6 万点",
+          "chars": 582,
+          "duration_s": 103.94,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "权限矩阵：能看不能改，最小权限怎么写",
+          "chars": 596,
+          "duration_s": 106.27,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "本机实测：数据核对与 MVT 导出",
+          "chars": 806,
+          "duration_s": 156.91,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "REST 发布与 SLD 上传：每一步都要回读",
+          "chars": 639,
+          "duration_s": 117.79,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "MVT 开启与验证：认准响应头",
+          "chars": 606,
+          "duration_s": 124.46,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "权限与缓存验证：匿名读、viewer 写、seed 与 truncate",
+          "chars": 596,
+          "duration_s": 112.97,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "AI 翻车现场：AI 说“已成功发布”，其实字段和图层全是编的",
+          "chars": 677,
+          "duration_s": 123.19,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "AI 用法示范：让 AI 写 SLD 和脚本，先交“依据清单”",
+          "chars": 541,
+          "duration_s": 104.11,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "高频疑问与“上线前五问”",
+          "chars": 663,
+          "duration_s": 130.18,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "总结、作业与下期预告",
+          "chars": 670,
+          "duration_s": 132.29,
+          "cached": true
+        }
+      ],
+      "duration_s": 1855.87,
+      "est_with_pauses_s": 1867.87,
+      "pass": true,
+      "elapsed_s": 2.9
+    },
+    "2-17": {
+      "ep": "2-17",
+      "file": "视频文案/第二季/2-17_部署WebGIS与运维.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8959,
+      "narration_sha256": "91e35d49259ad4e45e200d7154cb8e8e9586fe4fc6af42cfee76b5cc3b9daad1",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:26:53",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场：上线不是复制粘贴",
+          "chars": 517,
+          "duration_s": 104.83,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "三个“我以为上线了”",
+          "chars": 501,
+          "duration_s": 103.06,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "隐形故障：缓存与时间",
+          "chars": 513,
+          "duration_s": 105.62,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "上线六层架构与今天的实测边界",
+          "chars": 572,
+          "duration_s": 121.08,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "最小静态站：起服务、看响应、算哈希",
+          "chars": 625,
+          "duration_s": 109.8,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "发布物清单与“先静态后动态”",
+          "chars": 557,
+          "duration_s": 111.79,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "备份三铁律与恢复演练",
+          "chars": 593,
+          "duration_s": 117.84,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "Compose 编排：端口为什么只绑 127.0.0.1",
+          "chars": 602,
+          "duration_s": 113.45,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "Nginx 配置审查：健康检查与 404",
+          "chars": 635,
+          "duration_s": 119.09,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "回滚思维：能上线，也要能退回去",
+          "chars": 492,
+          "duration_s": 106.01,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "最小可观测性：健康、日志、一条告警",
+          "chars": 534,
+          "duration_s": 110.62,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "AI 翻车现场：AI 说“已成功上线”",
+          "chars": 696,
+          "duration_s": 133.51,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "AI 的第二类“省事”回答与正确做法",
+          "chars": 504,
+          "duration_s": 102.17,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "可复现交付：写清环境，换台机器也能跑",
+          "chars": 515,
+          "duration_s": 101.5,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "高频疑问快问快答",
+          "chars": 686,
+          "duration_s": 145.2,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "总结、作业与下期预告",
+          "chars": 708,
+          "duration_s": 138.82,
+          "cached": true
+        }
+      ],
+      "duration_s": 1844.39,
+      "est_with_pauses_s": 1856.39,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "2-18": {
+      "ep": "2-18",
+      "file": "视频文案/第二季/2-18_开发最小栈与空间算法.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8921,
+      "narration_sha256": "2987e0d84291ff4bc52820e652bcd4feed3c48799f2ba0c24ed3f0ba9c13c2db",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:26:58",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场：能跑与跑得对之间，隔着“对拍”",
+          "chars": 600,
+          "duration_s": 115.82,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "为什么需要空间索引：从 66,453 个点到一次查询",
+          "chars": 603,
+          "duration_s": 119.69,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "网格索引：十行代码先建立信心",
+          "chars": 533,
+          "duration_s": 109.3,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "packed R-tree：父 MBR 一剪一整棵子树",
+          "chars": 593,
+          "duration_s": 118.22,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "最小开发栈：项目骨架与失败测试先行",
+          "chars": 548,
+          "duration_s": 110.02,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "Git 与 AI 协作：每次修改都看得见",
+          "chars": 476,
+          "duration_s": 90.74,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "并查集看路网连通性：32,431 个节点与 57 个分量",
+          "chars": 500,
+          "duration_s": 104.09,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "Dijkstra 最短路：4,299.7 米 vs 3,456.3 米",
+          "chars": 569,
+          "duration_s": 116.59,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "对拍测试：先证明正确，再比较快慢",
+          "chars": 523,
+          "duration_s": 108.1,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "读数据与建图：最容易翻车的那一行",
+          "chars": 584,
+          "duration_s": 109.51,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "速度从哪里来：一次查询的成本账",
+          "chars": 548,
+          "duration_s": 107.93,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "AI 翻车现场：MBR 相交 ≠ 多边形相交",
+          "chars": 574,
+          "duration_s": 117.84,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "filter and refine：两步法才是正确答案",
+          "chars": 583,
+          "duration_s": 117.22,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "口径与边界：haversine、吸附与简化 R-tree",
+          "chars": 546,
+          "duration_s": 109.66,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "高频疑问与工程习惯",
+          "chars": 555,
+          "duration_s": 107.62,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "总结、作业与下期预告",
+          "chars": 806,
+          "duration_s": 162.89,
+          "cached": true
+        }
+      ],
+      "duration_s": 1825.24,
+      "est_with_pauses_s": 1837.24,
+      "pass": true,
+      "elapsed_s": 3.0
+    },
+    "2-19": {
+      "ep": "2-19",
+      "file": "视频文案/第二季/2-19_API测试与Docker.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 9036,
+      "narration_sha256": "d4215cebcc6a0e99b4cf075f3fa99b4f651bc37f0f89e9514378067962f5d009",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:27:07",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：脚本能跑，接口才有人用",
+          "chars": 662,
+          "duration_s": 115.15,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：一份契约、四个端点、三层验证",
+          "chars": 527,
+          "duration_s": 104.98,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "概念：REST、GeoJSON 与 WFS 各自是什么",
+          "chars": 616,
+          "duration_s": 107.52,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "接口契约四问与参数上限",
+          "chars": 602,
+          "duration_s": 112.08,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "五个验收数字怎么来：352、129、5432、14、496.3",
+          "chars": 609,
+          "duration_s": 115.92,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "实操一：/healthz 与真实加载",
+          "chars": 539,
+          "duration_s": 102.38,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "实操二：/parks 分页与中文模糊查询",
+          "chars": 578,
+          "duration_s": 102.77,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "实操三：/parks/near 距离排序与如实返回空名称",
+          "chars": 568,
+          "duration_s": 112.25,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "实操四：/earthquakes 的 1° 网格索引与 422",
+          "chars": 590,
+          "duration_s": 103.54,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "错误契约与文档：422、404、500 各归谁",
+          "chars": 591,
+          "duration_s": 112.3,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "测试：6 个用例覆盖正向、边界与非法",
+          "chars": 645,
+          "duration_s": 113.16,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "分层验证：TestClient → uvicorn + curl → Docker",
+          "chars": 577,
+          "duration_s": 97.1,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "AI 翻车现场：AI 的“所有测试通过”",
+          "chars": 542,
+          "duration_s": 107.35,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "Docker 与 .env（预演）：本机未安装，只讲配置与验证",
+          "chars": 615,
+          "duration_s": 102.79,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "常见疑问：为什么不用 WFS、Docker 没装怎么办、要不要加认证",
+          "chars": 606,
+          "duration_s": 113.95,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "作业、回顾与下期预告",
+          "chars": 765,
+          "duration_s": 138.7,
+          "cached": true
+        }
+      ],
+      "duration_s": 1761.94,
+      "est_with_pauses_s": 1773.94,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "2-20": {
+      "ep": "2-20",
+      "file": "视频文案/第二季/2-20_MapLibre与矢量瓦片样式.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8920,
+      "narration_sha256": "a03595c699d8b66c4dab6c06673cfbdcee182df0cfa5f42eca788692017a43f5",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:27:15",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：地图卡，不一定是网速",
+          "chars": 570,
+          "duration_s": 109.46,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：从最小地图到 MVT 与性能取舍",
+          "chars": 523,
+          "duration_s": 97.68,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "概念：GeoJSON 的边界与 MVT 的本质",
+          "chars": 517,
+          "duration_s": 106.8,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "概念：缩放级别、瓦片编号与图层名",
+          "chars": 579,
+          "duration_s": 105.19,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "MapLibre 最小地图：容器、样式版本 8 与背景层",
+          "chars": 541,
+          "duration_s": 99.22,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "数据驱动样式：按 area_m2 分三档，阈值从分布来",
+          "chars": 566,
+          "duration_s": 100.34,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "图层顺序与 POI、道路的样式取舍",
+          "chars": 583,
+          "duration_s": 107.28,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "本机实测一：ogr2ogr 切 parks 的 MVT",
+          "chars": 565,
+          "duration_s": 105.72,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "本机实测二：pois 打成 MBTiles",
+          "chars": 658,
+          "duration_s": 115.99,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "MapLibre 加载瓦片：source、tiles 模板与 source-layer",
+          "chars": 630,
+          "duration_s": 97.39,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "验证与常见错误：Network、metadata 与 pbf 扩展名",
+          "chars": 522,
+          "duration_s": 96.24,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "性能取舍：10 万级要素为什么不一次全量加载",
+          "chars": 575,
+          "duration_s": 108.96,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "AI 翻车现场：AI 的“10 万点秒开”",
+          "chars": 633,
+          "duration_s": 116.3,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "前端验收：Network 面板、样式 JSON 与瓦片服务",
+          "chars": 661,
+          "duration_s": 121.42,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "常见疑问：没网络、在线底图、MBTiles 能否直读、GDAL 版本差异",
+          "chars": 581,
+          "duration_s": 111.79,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "作业、回顾与下期预告",
+          "chars": 680,
+          "duration_s": 130.22,
+          "cached": true
+        }
+      ],
+      "duration_s": 1730.0,
+      "est_with_pauses_s": 1742.0,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "2-21": {
+      "ep": "2-21",
+      "file": "视频文案/第二季/2-21_前端交互与性能.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8963,
+      "narration_sha256": "617bbd8c1b2f437e277a42aac7d768a99e35dff0a4a96bf295a05ba32ae360af",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:27:01",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：交互不是“加个事件监听”那么简单",
+          "chars": 587,
+          "duration_s": 111.38,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：五个动作、三笔账、两层验证",
+          "chars": 523,
+          "duration_s": 100.73,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "概念：事件模型与“一次点击的账本”",
+          "chars": 659,
+          "duration_s": 126.62,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "概念：拖拽的账本——moveend、防抖与 AbortController",
+          "chars": 510,
+          "duration_s": 106.63,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "真实数据账本：341、414、390.5、4,665、6,844",
+          "chars": 515,
+          "duration_s": 100.85,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "弹窗设计：点中谁、显示什么、怎么关闭",
+          "chars": 575,
+          "duration_s": 110.04,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "过滤：setFilter 三档与“渲染层 = 逻辑层”",
+          "chars": 542,
+          "duration_s": 107.06,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "POI 类型切换与空值：996、385、219、14",
+          "chars": 653,
+          "duration_s": 100.22,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "画框查询：两角点、bbox 与 0 条空状态",
+          "chars": 543,
+          "duration_s": 112.46,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "拖拽懒加载实操：moveend + 300 ms 防抖 + AbortController",
+          "chars": 566,
+          "duration_s": 103.15,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "懒加载的分层：数据、图层与首屏体积",
+          "chars": 594,
+          "duration_s": 120.5,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "AI 翻车现场：mousemove 发请求与遍历全量",
+          "chars": 559,
+          "duration_s": 113.28,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "交互可访问性与容错：Esc、0 条、错误与超时",
+          "chars": 491,
+          "duration_s": 101.69,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "验收：Network、过滤后不可点、转义与数字对账",
+          "chars": 533,
+          "duration_s": 109.34,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "常见疑问：queryRenderedFeatures 能否排序、MVT 能否查询、没浏览器怎么交",
+          "chars": 588,
+          "duration_s": 110.95,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "作业、回顾与下期预告",
+          "chars": 827,
+          "duration_s": 157.66,
+          "cached": true
+        }
+      ],
+      "duration_s": 1792.56,
+      "est_with_pauses_s": 1804.56,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "2-22": {
+      "ep": "2-22",
+      "file": "视频文案/第二季/2-22_API与PostGIS安全.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8995,
+      "narration_sha256": "0d9c898fa7f108020635f8689be877bb0447ef601ab11c32bfe5562d9564a835",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:26:53",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：API 上线后，第一个访问者可能是扫描器",
+          "chars": 524,
+          "duration_s": 101.95,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：把内存过滤 API 升级成有安全边界的生产雏形",
+          "chars": 625,
+          "duration_s": 119.93,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "威胁模型：四层边界，一次画清",
+          "chars": 538,
+          "duration_s": 102.17,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "认证与授权：你是谁，你能干什么",
+          "chars": 499,
+          "duration_s": 98.66,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "概念：为什么空间查询要交给 PostGIS",
+          "chars": 783,
+          "duration_s": 141.82,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "空间 SQL 与口径：天府广场 1 公里，为什么两个答案",
+          "chars": 596,
+          "duration_s": 114.41,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "注入对照：一个引号，怎么把条件变成恒真",
+          "chars": 556,
+          "duration_s": 106.32,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "鉴权与 CORS：401、200 与预检怎么测",
+          "chars": 623,
+          "duration_s": 112.03,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "PostGIS 版端点与预演清单（需预演）",
+          "chars": 576,
+          "duration_s": 112.58,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "Node/Express 对照与限流：换技术栈，原则不变",
+          "chars": 662,
+          "duration_s": 118.06,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "AI 翻车现场：“已加 CORS 和认证，安全无忧”",
+          "chars": 660,
+          "duration_s": 123.29,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "依赖安全与最小暴露面：容易被忽略的工程细节",
+          "chars": 513,
+          "duration_s": 98.33,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "常见疑问：没有 Docker 怎么交、CORS 能防 curl 吗",
+          "chars": 573,
+          "duration_s": 109.58,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "报告与验收：十项清单逐条过",
+          "chars": 589,
+          "duration_s": 114.53,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "自测：给一段 AI 生成的安全配置挑错",
+          "chars": 519,
+          "duration_s": 102.5,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "作业、回顾与下期预告",
+          "chars": 726,
+          "duration_s": 134.95,
+          "cached": true
+        }
+      ],
+      "duration_s": 1811.11,
+      "est_with_pauses_s": 1823.11,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "2-23": {
+      "ep": "2-23",
+      "file": "视频文案/第二季/2-23_Cesium三维与点云BIM.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 9059,
+      "narration_sha256": "9918f5866532985be2b163804c5838401617b41043db412b609de90086717d4e",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:27:01",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：三维的三种“真”",
+          "chars": 463,
+          "duration_s": 91.9,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：四个能验证的问题，四样带走",
+          "chars": 590,
+          "duration_s": 116.83,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "概念一：3D Tiles 的 LOD 树，为什么一个 dragon 切成三个文件",
+          "chars": 660,
+          "duration_s": 121.8,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "概念二：b3dm、glTF 与 BIM，三者到底谁是谁",
+          "chars": 629,
+          "duration_s": 115.78,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "实测：1,097 栋校园建筑，到底多少有名字、多少有高度",
+          "chars": 575,
+          "duration_s": 111.0,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "实测：782,682 点 LiDAR 与两个 DEM，到底谁更“准”",
+          "chars": 478,
+          "duration_s": 98.86,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "数据来源边界：无人机、LiDAR 都不在成都",
+          "chars": 579,
+          "duration_s": 112.22,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "Cesium 最小页面结构：不依赖 token 也能跑（需预演）",
+          "chars": 670,
+          "duration_s": 120.41,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "建筑挤出：按层数估算高度，并把话说清",
+          "chars": 558,
+          "duration_s": 109.39,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "命令行验证 3D Tiles：不靠浏览器也能较真",
+          "chars": 603,
+          "duration_s": 108.34,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "点云到 DEM：分类、像元与坐标系的取舍",
+          "chars": 628,
+          "duration_s": 124.9,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "点云上浏览器：三条路线与如实标注的边界",
+          "chars": 593,
+          "duration_s": 113.45,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "AI 翻车现场：把样例说成校园，把体块说成 BIM",
+          "chars": 736,
+          "duration_s": 128.09,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "许可与署名：六个来源，六种许可",
+          "chars": 616,
+          "duration_s": 108.5,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "常见疑问与作业验收",
+          "chars": 581,
+          "duration_s": 114.94,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "作业、回顾与下期预告",
+          "chars": 747,
+          "duration_s": 145.9,
+          "cached": true
+        }
+      ],
+      "duration_s": 1842.31,
+      "est_with_pauses_s": 1854.31,
+      "pass": true,
+      "elapsed_s": 2.8
+    },
+    "2-24": {
+      "ep": "2-24",
+      "file": "视频文案/第二季/2-24_行业应用与移动GIS.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 8892,
+      "narration_sha256": "ba3b7b63607a2649d195a53d81576a922f33bcbfffba7895fdc027140b118f9f",
+      "shot_count": 16,
+      "measured_at": "2026-12-28 13:27:10",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：七个行业，一套数据",
+          "chars": 480,
+          "duration_s": 93.17,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "本期路线：把行业故事翻译成可复现的案例",
+          "chars": 470,
+          "duration_s": 103.1,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "方法论：行业案例五步法，先看数据再定问题",
+          "chars": 505,
+          "duration_s": 106.49,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "案例一 国土/规划：建成区占比与地形约束",
+          "chars": 666,
+          "duration_s": 137.26,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "案例二 交通：路网连通性与绕行系数",
+          "chars": 576,
+          "duration_s": 123.82,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "案例三 环境：夜光与亮度温度，别叫错名字",
+          "chars": 689,
+          "duration_s": 139.82,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "案例四 农业：NDVI 年度序列能说明什么、不能说明什么",
+          "chars": 615,
+          "duration_s": 127.37,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "案例五 灾害：地震目录的“有”与“没有”",
+          "chars": 697,
+          "duration_s": 140.64,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "案例六 文旅：POI、公园、大学能说明什么",
+          "chars": 618,
+          "duration_s": 123.84,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "案例七 移动 GIS：从控制点到图层，坐标基准别弄错",
+          "chars": 751,
+          "duration_s": 156.55,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "行业边界对照：七个行业各自最容易被什么坑",
+          "chars": 530,
+          "duration_s": 110.52,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "AI 翻车现场：编出来的行业指标",
+          "chars": 691,
+          "duration_s": 139.9,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "常见疑问：没有行业数据怎么办、能不能对比两期",
+          "chars": 527,
+          "duration_s": 107.21,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "报告写法与验收清单：一页纸怎样经得起追问",
+          "chars": 512,
+          "duration_s": 106.34,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "自测：给一份 AI 行业报告挑错",
+          "chars": 635,
+          "duration_s": 130.42,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "作业、回顾与下期预告",
+          "chars": 609,
+          "duration_s": 129.89,
+          "cached": true
+        }
+      ],
+      "duration_s": 1976.34,
+      "est_with_pauses_s": 1988.34,
+      "pass": true,
+      "elapsed_s": 2.9
+    },
+    "2-25": {
+      "ep": "2-25",
+      "file": "视频文案/第二季/2-25_结营作品集与路演.md",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+0%",
+      "narration_chars": 9009,
+      "narration_sha256": "683bed02b52877779e80649b5d81d9480a8caee8de1c46ed9d1b19c6a4597174",
+      "shot_count": 17,
+      "measured_at": "2026-12-28 13:27:18",
+      "errors": [],
+      "shots": [
+        {
+          "index": 1,
+          "title": "开场钩子：二十五集零件，今天装成一辆车",
+          "chars": 504,
+          "duration_s": 99.89,
+          "cached": true
+        },
+        {
+          "index": 2,
+          "title": "25 集回顾：六大交付与案例怎么选",
+          "chars": 516,
+          "duration_s": 102.65,
+          "cached": true
+        },
+        {
+          "index": 3,
+          "title": "作品集是什么：三种形态与七项证据链",
+          "chars": 530,
+          "duration_s": 108.12,
+          "cached": true
+        },
+        {
+          "index": 4,
+          "title": "评分表：七项 35 分与零分退回",
+          "chars": 506,
+          "duration_s": 108.31,
+          "cached": true
+        },
+        {
+          "index": 5,
+          "title": "证据链示范：天府广场 1 公里 10 个公园",
+          "chars": 534,
+          "duration_s": 110.62,
+          "cached": true
+        },
+        {
+          "index": 6,
+          "title": "典型作品 A：公园可达性 WebGIS 越界",
+          "chars": 505,
+          "duration_s": 99.53,
+          "cached": true
+        },
+        {
+          "index": 7,
+          "title": "典型作品 B：热环境与夜光报告的口径错",
+          "chars": 580,
+          "duration_s": 113.98,
+          "cached": true
+        },
+        {
+          "index": 8,
+          "title": "典型作品 C：随机交叉验证 98% 的虚高",
+          "chars": 533,
+          "duration_s": 104.3,
+          "cached": true
+        },
+        {
+          "index": 9,
+          "title": "小回收：三个作品都失守在证据链",
+          "chars": 465,
+          "duration_s": 98.02,
+          "cached": true
+        },
+        {
+          "index": 10,
+          "title": "5 分钟路演：五段结构与三条禁忌",
+          "chars": 579,
+          "duration_s": 116.45,
+          "cached": true
+        },
+        {
+          "index": 11,
+          "title": "按岗位选案例与 1 分钟电梯陈述",
+          "chars": 529,
+          "duration_s": 106.2,
+          "cached": true
+        },
+        {
+          "index": 12,
+          "title": "AI 翻车现场：把课程作业包装成高薪作品集",
+          "chars": 586,
+          "duration_s": 115.9,
+          "cached": true
+        },
+        {
+          "index": 13,
+          "title": "AI 正确用法：事实清单、证据审稿人、模拟面试官",
+          "chars": 567,
+          "duration_s": 115.75,
+          "cached": true
+        },
+        {
+          "index": 14,
+          "title": "简历一页纸：结构与红线检查",
+          "chars": 507,
+          "duration_s": 101.45,
+          "cached": true
+        },
+        {
+          "index": 15,
+          "title": "岗位拆解与面试追问清单",
+          "chars": 584,
+          "duration_s": 115.54,
+          "cached": true
+        },
+        {
+          "index": 16,
+          "title": "结营作业、数据署名与下一步",
+          "chars": 669,
+          "duration_s": 126.12,
+          "cached": true
+        },
+        {
+          "index": 17,
+          "title": "结营不是终点：后续学习路径与加餐预告",
+          "chars": 564,
+          "duration_s": 116.5,
+          "cached": true
+        }
+      ],
+      "duration_s": 1859.33,
+      "est_with_pauses_s": 1872.13,
+      "pass": true,
+      "elapsed_s": 2.8
+    }
+  }
+}

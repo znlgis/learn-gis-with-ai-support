@@ -1,0 +1,34 @@
+{
+  "chengdu_dem": {
+    "file": "dem_chengdu_30m.tif",
+    "source": "Mapzen Terrain Tiles (SRTMGL1, 1 arc-second, 2000)",
+    "crs": "EPSG:32648",
+    "pixel_size_m": 10,
+    "aoi_wgs84": [
+      103.88,
+      30.61,
+      104.05,
+      30.725
+    ],
+    "note": "SRTM elevation (ellipsoidal/EGM96 as distributed), 10m resampled from ~30m; vertical accuracy ~ +/-10m; not for engineering",
+    "min_m": 483.4,
+    "mean_m": 508.9,
+    "max_m": 545.0
+  },
+  "dujiangyan_dem": {
+    "file": "dem_dujiangyan_30m.tif",
+    "source": "Mapzen Terrain Tiles (SRTMGL1)",
+    "crs": "EPSG:32648",
+    "pixel_size_m": 10,
+    "aoi_wgs84": [
+      103.32,
+      30.84,
+      103.48,
+      30.97
+    ],
+    "min_m": 839.5,
+    "mean_m": 1539.3,
+    "max_m": 2862.3,
+    "note": "Mountain test area (Dujiangyan / Longmen Shan), for watershed extraction demo"
+  }
+}

@@ -1,0 +1,1 @@
+Earthquake catalog derived from USGS Earthquake Catalog (public domain), obtained from the mirror https://github.com/nadeeshafdo/SeismicDataWorldwide (MIT). Filtered to 2015-2024, M>=4.5, type=earthquake. Retrieved 2026-12-27.

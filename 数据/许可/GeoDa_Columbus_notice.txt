@@ -1,0 +1,1 @@
+Columbus neighborhood crime dataset from GeoDa Data and Lab: https://geodacenter.github.io/data-and-lab// . Sample teaching data; cite Anselin (1988), Spatial Econometrics: Methods and Models. Retrieved 2026-12-27.

@@ -1,0 +1,118 @@
+{
+  "natural_earth": {
+    "gpkg": "natural_earth_110m.gpkg",
+    "layers": {
+      "land": {
+        "features": 127,
+        "columns": [
+          "featurecla",
+          "scalerank",
+          "min_zoom"
+        ],
+        "raw_file": "ne_land.geojson"
+      },
+      "places": {
+        "features": 243,
+        "columns": [
+          "name",
+          "pop_max",
+          "pop_min",
+          "adm0name",
+          "adm0_a3",
+          "featurecla",
+          "scalerank",
+          "min_zoom"
+        ],
+        "raw_file": "ne_places.geojson"
+      },
+      "rivers": {
+        "features": 13,
+        "columns": [
+          "name",
+          "name_en",
+          "name_zh",
+          "featurecla",
+          "scalerank",
+          "min_zoom"
+        ],
+        "raw_file": "ne_rivers.geojson"
+      },
+      "lakes": {
+        "features": 24,
+        "columns": [
+          "name",
+          "name_en",
+          "name_zh",
+          "featurecla",
+          "scalerank",
+          "min_zoom"
+        ],
+        "raw_file": "ne_110m_lakes.geojson"
+      }
+    },
+    "source": "Natural Earth 110m (public domain)",
+    "source_url": "https://www.naturalearthdata.com/",
+    "github": "https://github.com/nvkelso/natural-earth-vector/tree/master/geojson",
+    "license": "Public domain (CC0-like; see https://www.naturalearthdata.com/about/terms-of-use/)"
+  },
+  "columbus": {
+    "gpkg": "columbus_neighborhoods.gpkg",
+    "geojson": "columbus_neighborhoods.geojson",
+    "csv": "columbus_neighborhoods.csv",
+    "features": 49,
+    "crs": "EPSG:4326 (source), EPSG:32617 centroid/area derived columns",
+    "source": "GeoDa Data and Lab - Columbus neighborhood crime dataset (49 neighborhoods, Ohio, USA)",
+    "source_url": "https://geodacenter.github.io/data-and-lab//data/columbus.zip",
+    "original_variables": [
+      "NEIG",
+      "HOVAL",
+      "INC",
+      "CRIME",
+      "OPEN",
+      "PLUMB",
+      "DISCBD",
+      "X",
+      "Y",
+      "NSA",
+      "NSB",
+      "EW",
+      "CP",
+      "THOUS",
+      "NEIGNO"
+    ],
+    "variable_notes": {
+      "HOVAL": "housing value (USD 1000s, 1980 census)",
+      "INC": "household income (USD 1000s)",
+      "CRIME": "residential burglaries and vehicle thefts per 1000 households",
+      "OPEN": "open space / %",
+      "PLUMB": "% housing without plumbing",
+      "DISCBD": "distance to CBD (miles/units as in source)"
+    },
+    "license": "GeoDa sample data, free for research/education; cite Anselin (1988) and GeoDa Data & Lab",
+    "citation": "Anselin, L. (1988). Spatial Econometrics: Methods and Models. Kluwer. Data: GeoDa Data and Lab, https://geodacenter.github.io/data-and-lab//"
+  },
+  "earthquakes": {
+    "csv": "usgs_earthquakes_2015_2024_m45.csv",
+    "gpkg": "usgs_earthquakes_2015_2024_m45.gpkg",
+    "rows": 66453,
+    "filter": "type=earthquake, 2015-01-01..2024-12-31, magnitude>=4.5 (source catalog M4.5+)",
+    "source": "USGS Earthquake Catalog (ANSS ComCat), mirrored in GitHub nadeeshafdo/SeismicDataWorldwide",
+    "source_url": "https://github.com/nadeeshafdo/SeismicDataWorldwide",
+    "original_usgs_url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+    "mirror_license": "MIT (repository); underlying USGS data public domain",
+    "crs": "EPSG:4326",
+    "fields": [
+      "event_id",
+      "time_utc",
+      "year",
+      "lat",
+      "lon",
+      "depth_km",
+      "mag",
+      "mag_type",
+      "place",
+      "status",
+      "net"
+    ]
+  }
+}

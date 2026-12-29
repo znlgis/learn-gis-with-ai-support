@@ -1,0 +1,241 @@
+[
+ {
+  "dataset_id": "chengdu_viirs_nightlight_2023",
+  "title": "成都区域 VIIRS/VNL V2 2023 年年平均夜间灯光辐射亮度（500 m 原生，裁剪 103.6–104.7E / 30.3–31.05N）",
+  "episodes": [
+   "1-25",
+   "2-24"
+  ],
+  "files": [
+   {
+    "path": "数据/08_夜间灯光与热红外/README.md",
+    "bytes": 11007,
+    "sha256": "5616443295b4c2162e376c66abde541199001aab366979447db65fa59a23af98"
+   },
+   {
+    "path": "数据/08_夜间灯光与热红外/chengdu_viirs_nightlight.tif",
+    "bytes": 2000511,
+    "sha256": "328405dcd3f4d6718a24f601f8017ceaeb75e5c8c540ddc7a2cbaae28388a3f3"
+   },
+   {
+    "path": "数据/08_夜间灯光与热红外/metadata/nightlight_viirs_processing.json",
+    "bytes": 2916,
+    "sha256": "685a82623f7850c29666e61b76bdc8f138b4c4ee6a1f40ce5b0fe0cd85f9bd62"
+   },
+   {
+    "path": "scripts/edge/nightlight_thermal_survey/README.md",
+    "bytes": 2248,
+    "sha256": "910264d0cbd6a87ba092f10b80595b4f0074c01f7817c9ebde7c51cfed0d398b"
+   },
+   {
+    "path": "scripts/edge/nightlight_thermal_survey/build_meta.py",
+    "bytes": 9119,
+    "sha256": "b278c37d03ad13b8ca44edc32d846d5a35e5bf01c645a50ff27f323caf8db86f"
+   },
+   {
+    "path": "scripts/edge/nightlight_thermal_survey/fetch_landsat_st_b10.py",
+    "bytes": 8512,
+    "sha256": "660cfec33545c1d42da19b1d9d1be1149d32e844d06e0ec4d103ef6f043181ce"
+   },
+   {
+    "path": "scripts/edge/nightlight_thermal_survey/fetch_ngs_control_points.py",
+    "bytes": 5802,
+    "sha256": "3b5ae82de37f15261c73aa7a6a3db3aa2d662f162eb07a9dbeed333fd969ae4a"
+   },
+   {
+    "path": "scripts/edge/nightlight_thermal_survey/fetch_viirs_nightlight.py",
+    "bytes": 4542,
+    "sha256": "326a8203e6cb66a26f234ab5a81cdefaba26862f84ad4601bee67e81f070f78c"
+   },
+   {
+    "path": "scripts/edge/nightlight_thermal_survey/verification_report.json",
+    "bytes": 2189,
+    "sha256": "65758771554462276ff87864a71347703c288e543c93eab8e10655d81d7961f4"
+   }
+  ],
+  "source_url": "https://zenodo.org/records/17294744",
+  "download_url": "https://zenodo.org/api/records/17294744/files/nightlights.average_viirs.v21_m_500m_s_20230101_20231231_go_epsg4326_v20250904.tif/content",
+  "license": "CC-BY-4.0 (dataset, Hengl 2025 OpenGeoHub); underlying VNL V2 NOAA/EOG free and open, attribution requested",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "crs": "EPSG:4326",
+  "retrieved_at": "2026-12-27",
+  "processing": "Zenodo COG read via GDAL /vsicurl/ (HTTP Range) -> gdal_translate -projwin 103.6 31.05 104.7 30.3 (264x181 px, 15 arc-sec) -> scale=10 applied (nW/cm2/sr) -> bilinear resample 1000x686 -> COG DEFLATE with overview; NoData -32768 -> -9999.",
+  "notes": "NASA GIBS WMS unreachable from this network (TLS SSL EOF); Zenodo VNL V2 annual product used instead. 2023 annual average, 686,000 valid pixels, max 2569.97, mean 75.29 nW/cm2/sr; Chengdu centre ~618. Display grid is resampled, native resolution ~500 m. sha256 of output files listed.",
+  "total_bytes": 2046846
+ },
+ {
+  "dataset_id": "chengdu_landsat_st_b10_20230415",
+  "title": "成都西南部 15km×15km Landsat 9 C2 L2 ST_B10 地表亮度温度（2023-04-15，1000×1000，含 DN 与 QA）",
+  "episodes": [
+   "1-25"
+  ],
+  "files": [
+   {
+    "path": "数据/08_夜间灯光与热红外/chengdu_landsat_qa_pixel.tif",
+    "bytes": 7504,
+    "sha256": "630ae6dbd6e325c960e9dce06efb5aedd9af7e554a7321909078c73a7b80173e"
+   },
+   {
+    "path": "数据/08_夜间灯光与热红外/chengdu_landsat_st_b10.tif",
+    "bytes": 3586505,
+    "sha256": "0eccf4b8d77db3cbcb2bb40acb1740ff787bc5578558195876257ebc120fe3a3"
+   },
+   {
+    "path": "数据/08_夜间灯光与热红外/chengdu_landsat_st_b10_dn.tif",
+    "bytes": 980796,
+    "sha256": "86f4c4ed254a481ff9794da00b423cf6a31d757bc4bfad9429076dd22402268e"
+   },
+   {
+    "path": "数据/08_夜间灯光与热红外/metadata/LC09_L2SP_130039_20230415_20230428_02_T1_MTL.txt",
+    "bytes": 15260,
+    "sha256": "6e888692292d3f2fb842e0bbb7974884dc4fa02070e1d5de9c9b8dc51980ea47"
+   },
+   {
+    "path": "数据/08_夜间灯光与热红外/metadata/earth_search_lowcloud_candidates.json",
+    "bytes": 1861,
+    "sha256": "d467546cb3c65260667b46d9774f1ce1456877354b930836130023b81703c7c2"
+   },
+   {
+    "path": "数据/08_夜间灯光与热红外/metadata/earth_search_query.json",
+    "bytes": 234,
+    "sha256": "a5b7a1fe19cfe0bff95a3d432bf70e68244da05dab26df92414952e70a479ac1"
+   },
+   {
+    "path": "数据/08_夜间灯光与热红外/metadata/landsat_st_b10_processing.json",
+    "bytes": 2486,
+    "sha256": "848eb2e74008c6ad63601d8efb49b4bc7fc6643573694569561ed19de5188547"
+   },
+   {
+    "path": "数据/08_夜间灯光与热红外/metadata/landsat_stac_item.json",
+    "bytes": 31631,
+    "sha256": "0c15ee627fce62d2bd5732ee111d2b79d2a858bf1c463d91495442fe77e5b5c9"
+   },
+   {
+    "path": "scripts/edge/nightlight_thermal_survey/README.md",
+    "bytes": 2248,
+    "sha256": "910264d0cbd6a87ba092f10b80595b4f0074c01f7817c9ebde7c51cfed0d398b"
+   },
+   {
+    "path": "scripts/edge/nightlight_thermal_survey/build_meta.py",
+    "bytes": 9119,
+    "sha256": "b278c37d03ad13b8ca44edc32d846d5a35e5bf01c645a50ff27f323caf8db86f"
+   },
+   {
+    "path": "scripts/edge/nightlight_thermal_survey/fetch_landsat_st_b10.py",
+    "bytes": 8512,
+    "sha256": "660cfec33545c1d42da19b1d9d1be1149d32e844d06e0ec4d103ef6f043181ce"
+   },
+   {
+    "path": "scripts/edge/nightlight_thermal_survey/fetch_ngs_control_points.py",
+    "bytes": 5802,
+    "sha256": "3b5ae82de37f15261c73aa7a6a3db3aa2d662f162eb07a9dbeed333fd969ae4a"
+   },
+   {
+    "path": "scripts/edge/nightlight_thermal_survey/fetch_viirs_nightlight.py",
+    "bytes": 4542,
+    "sha256": "326a8203e6cb66a26f234ab5a81cdefaba26862f84ad4601bee67e81f070f78c"
+   },
+   {
+    "path": "scripts/edge/nightlight_thermal_survey/verification_report.json",
+    "bytes": 2189,
+    "sha256": "65758771554462276ff87864a71347703c288e543c93eab8e10655d81d7961f4"
+   }
+  ],
+  "source_url": "https://earth-search.aws.element84.com/v1/collections/landsat-c2-l2",
+  "asset_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2",
+  "license": "Public domain (USGS/NASA Landsat Collection 2, U.S. Government work); accessed from Microsoft Planetary Computer public COG mirror",
+  "license_url": "https://www.usgs.gov/landsat-missions/landsat-collection-2",
+  "crs": "EPSG:32648 (WGS 84 / UTM zone 48N)",
+  "retrieved_at": "2026-12-27",
+  "processing": "Earth Search STAC search (bbox 103.8,30.4,104.4,30.9; 2023-2025; 92 scenes) -> 10 low-cloud L8/L9 scenes coverage-screened via PC STAC + public read SAS token -> selected LC09_L2SP_130039_20230415_02_T1 (2023-04-15T03:39:24Z, cloud 2.32%, base scene id LC91300392023105LGN00) -> gdal.Warp to EPSG:32648 window [385230,3389370,400230,3404370] 500x500 @30 m -> K=DN*0.00341802+149 (NoData 0->-9999) -> bilinear 1000x1000 Kelvin COG; DN (nearest) and QA_PIXEL COG kept; MTL and STAC item saved.",
+  "notes": "100% valid window, QA clear=250000/250000, no cloud/cirrus/shadow. Kelvin 299.43–329.28 K, mean 309.58 K. Brightness temperature (not emissivity-corrected LST). Lowest-cloud Earth Search scene LC08 129/039 (0.06%) rejected because swath edge left ~30% NoData in city-centre window.",
+  "total_bytes": 4658689
+ },
+ {
+  "dataset_id": "ngs_control_points_dc_20261227",
+  "title": "NOAA/NGS Datasheets 华盛顿市中心测量控制点（681 点，含经纬度/UTM 18N/正高/基准/等级）",
+  "episodes": [
+   "1-16"
+  ],
+  "files": [
+   {
+    "path": "数据/07_测量控制点/LICENSE_NGS_CC0.txt",
+    "bytes": 552,
+    "sha256": "d6af844730b68f75fa7e587fe008f8eebebc93356dd1c8bbbb4909072ab8dc76"
+   },
+   {
+    "path": "数据/07_测量控制点/README.md",
+    "bytes": 9712,
+    "sha256": "facb4a40fbe1f95e01d6986b8943e1627bf5909e32929e92fdbfffc07296be39"
+   },
+   {
+    "path": "数据/07_测量控制点/_source/arcgis_item_ngs_datasheets.json",
+    "bytes": 6410,
+    "sha256": "157415f25a353ae6fdfb16a7d88af9a1c74f3be2119f6151c388a6f18973ff9b"
+   },
+   {
+    "path": "数据/07_测量控制点/_source/ngs_datasheets_dc_downtown.geojson",
+    "bytes": 1062137,
+    "sha256": "27323c84902ce3e8468b173d43f0d61483e908d9d1bdd3075f26f5faebd1a961"
+   },
+   {
+    "path": "数据/07_测量控制点/_source/ngs_service_metadata.json",
+    "bytes": 4271,
+    "sha256": "e90ed23649e15b3ce559ffa0ed731bd760a603ed9e873e67b600940b2fecdffc"
+   },
+   {
+    "path": "数据/07_测量控制点/_source/query_info.json",
+    "bytes": 646,
+    "sha256": "357889c82ec85e13edcf0c581ef9f287a175f88dce99d2a140b634c100e36e1a"
+   },
+   {
+    "path": "数据/07_测量控制点/control_points.csv",
+    "bytes": 222317,
+    "sha256": "646a49153efd50d47ee980382aa1a61ad1a7952a6134e20f0d202051337ca653"
+   },
+   {
+    "path": "数据/07_测量控制点/control_points.gpkg",
+    "bytes": 397312,
+    "sha256": "1c00628da94c377523c7a29be54a3e45f51c9b822933ab15149791613b7f83cb"
+   },
+   {
+    "path": "scripts/edge/nightlight_thermal_survey/README.md",
+    "bytes": 2248,
+    "sha256": "910264d0cbd6a87ba092f10b80595b4f0074c01f7817c9ebde7c51cfed0d398b"
+   },
+   {
+    "path": "scripts/edge/nightlight_thermal_survey/build_meta.py",
+    "bytes": 9119,
+    "sha256": "b278c37d03ad13b8ca44edc32d846d5a35e5bf01c645a50ff27f323caf8db86f"
+   },
+   {
+    "path": "scripts/edge/nightlight_thermal_survey/fetch_landsat_st_b10.py",
+    "bytes": 8512,
+    "sha256": "660cfec33545c1d42da19b1d9d1be1149d32e844d06e0ec4d103ef6f043181ce"
+   },
+   {
+    "path": "scripts/edge/nightlight_thermal_survey/fetch_ngs_control_points.py",
+    "bytes": 5802,
+    "sha256": "3b5ae82de37f15261c73aa7a6a3db3aa2d662f162eb07a9dbeed333fd969ae4a"
+   },
+   {
+    "path": "scripts/edge/nightlight_thermal_survey/fetch_viirs_nightlight.py",
+    "bytes": 4542,
+    "sha256": "326a8203e6cb66a26f234ab5a81cdefaba26862f84ad4601bee67e81f070f78c"
+   },
+   {
+    "path": "scripts/edge/nightlight_thermal_survey/verification_report.json",
+    "bytes": 2189,
+    "sha256": "65758771554462276ff87864a71347703c288e543c93eab8e10655d81d7961f4"
+   }
+  ],
+  "source_url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/NGS_Datasheets_Feature_Service/FeatureServer/1",
+  "license": "Public Domain — CC0 1.0 Universal",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "crs": "EPSG:4326 (GeoPackage layer); easting/northing in EPSG:26918 (NAD83 / UTM 18N)",
+  "retrieved_at": "2026-12-27",
+  "processing": "ArcGIS REST query f=geojson, bbox (-77.08,38.86,-76.96,38.94), outFields=* -> 681 features; whitespace strings cleaned to null; easting/northing recomputed with pyproj to EPSG:26918; elev_m = ORTHO_HT (NAVD88); raw GeoJSON, item/service metadata and CC0 license text saved in _source/.",
+  "notes": "681 points (all NAD83, 648 with NAVD88 orthometric height, 34 with ellipsoid height, 33 with both); horizontal/vertical order, marker, stability, geoid height kept as extra fields. USGS 3DEP ScienceBase and DCGIS direct sites were unreachable (TLS SSL EOF), so official NOAA/NGS ArcGIS Online service was used. CSV is UTF-8 with BOM and has no geometry column.",
+  "total_bytes": 1735769
+ }
+]

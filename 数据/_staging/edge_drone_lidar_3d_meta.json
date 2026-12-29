@@ -1,0 +1,283 @@
+[
+  {
+    "dataset_id": "drone_brighton_beach_subset",
+    "title": "Brighton Beach drone sample: 18 DJI images resized 1600x900 (repository BSD-2-Clause; images not separately licensed)",
+    "episodes": [
+      "1-17",
+      "1-18"
+    ],
+    "files": [
+      {
+        "path": "数据/06_点云与无人机/LICENSE_brighton_beach_BSD-2-Clause.txt",
+        "bytes": 1319,
+        "sha256": "29b51eaacc4a934bc2e0dd1fa0cbf91edff6639bf71113c93e555504f2d0dd19"
+      },
+      {
+        "path": "数据/06_点云与无人机/README.md",
+        "bytes": 5853,
+        "sha256": "316caac6ec2d9c481a943de1d8e3d5fb708123fdc2bf1897fcb57e37ff3673a3"
+      },
+      {
+        "path": "数据/06_点云与无人机/image_inventory.csv",
+        "bytes": 2382,
+        "sha256": "2837ac2df71ec28943da4a922627b744764bebe0858df5942bc24d7706992b1f"
+      },
+      {
+        "path": "数据/06_点云与无人机/images/DJI_0018.JPG",
+        "bytes": 631000,
+        "sha256": "3e17eaedf2b561a802fb9fc85163c2b5a5f60f4a2d645e3013ffa558b4e5d99c"
+      },
+      {
+        "path": "数据/06_点云与无人机/images/DJI_0019.JPG",
+        "bytes": 650585,
+        "sha256": "eff5519b7ef363fc7a4c9071d7f229427a6509fa19d2d011f56ed842918b3870"
+      },
+      {
+        "path": "数据/06_点云与无人机/images/DJI_0020.JPG",
+        "bytes": 682625,
+        "sha256": "3d0781528312491e3e7287a4b5f470f6d6e30f608cdcf054823815f172875978"
+      },
+      {
+        "path": "数据/06_点云与无人机/images/DJI_0021.JPG",
+        "bytes": 695866,
+        "sha256": "b1bdf8ea5ef74c3fe55053aeaae2cee2292e82e3de928559737e6c16149f7c49"
+      },
+      {
+        "path": "数据/06_点云与无人机/images/DJI_0022.JPG",
+        "bytes": 699531,
+        "sha256": "3f25f2095546b14996f6052893733e5a700dbb93d98335ac4024e7819e1759b4"
+      },
+      {
+        "path": "数据/06_点云与无人机/images/DJI_0023.JPG",
+        "bytes": 676152,
+        "sha256": "c94e97248650397be70b42a5aa1c39efcf0e0cd23bd1b421b3ced8dee3ab98f5"
+      },
+      {
+        "path": "数据/06_点云与无人机/images/DJI_0024.JPG",
+        "bytes": 519357,
+        "sha256": "6e204b85127701ad0d5724e138001f9e8412019d8de543b2e41bf73f20b6997d"
+      },
+      {
+        "path": "数据/06_点云与无人机/images/DJI_0025.JPG",
+        "bytes": 497435,
+        "sha256": "2fee0c180d97321d78cd48d7c191e23c6f4ec138139d645d8be803ec10361bcc"
+      },
+      {
+        "path": "数据/06_点云与无人机/images/DJI_0026.JPG",
+        "bytes": 541306,
+        "sha256": "ca1e4c80e86d5ab3505507956c45715812b7df15e4a46c7bf6364b610d5876ab"
+      },
+      {
+        "path": "数据/06_点云与无人机/images/DJI_0027.JPG",
+        "bytes": 556952,
+        "sha256": "4e9774b43e5f1f3139a7244a09964b259b702ecff1ef456287a0f7c901cef6c2"
+      },
+      {
+        "path": "数据/06_点云与无人机/images/DJI_0028.JPG",
+        "bytes": 542202,
+        "sha256": "a4942def6d07b326c06c3386d93c0ff7868eae9070b13e397b34816d0465fff0"
+      },
+      {
+        "path": "数据/06_点云与无人机/images/DJI_0029.JPG",
+        "bytes": 507683,
+        "sha256": "78ba44317e14b562c876df6f1aead8568d9df9cc9fc808aa94d6b296c40162b0"
+      },
+      {
+        "path": "数据/06_点云与无人机/images/DJI_0030.JPG",
+        "bytes": 431474,
+        "sha256": "48f8f15e1851a86901ee9c6ba53ace5dc0d32391730cf766adc98a2e067fd8c9"
+      },
+      {
+        "path": "数据/06_点云与无人机/images/DJI_0031.JPG",
+        "bytes": 506910,
+        "sha256": "03d03b77a4f72c0abe3547700a4764597165e8ecbc6bc213eec7c6940229522b"
+      },
+      {
+        "path": "数据/06_点云与无人机/images/DJI_0032.JPG",
+        "bytes": 581702,
+        "sha256": "3e1328d3c846d57863c4e4700a6aafdb4fbe1b4c9fd43a834bb872a987604131"
+      },
+      {
+        "path": "数据/06_点云与无人机/images/DJI_0033.JPG",
+        "bytes": 533635,
+        "sha256": "61cbe4400681cde1f2b9f1aac8f3d088cca6ef08a7b89f25c46de044aa25aa72"
+      },
+      {
+        "path": "数据/06_点云与无人机/images/DJI_0034.JPG",
+        "bytes": 486543,
+        "sha256": "4b53461210aa30b1c82168c62874b658b11a5aeff618f3bea430ac5271a8b29f"
+      },
+      {
+        "path": "数据/06_点云与无人机/images/DJI_0035.JPG",
+        "bytes": 522380,
+        "sha256": "7b28da75afa3fa4b6f3c49b212365fde8e84d4ad87d339af67f5ac827be8f06e"
+      }
+    ],
+    "source_url": "https://github.com/pierotofy/drone_dataset_brighton_beach",
+    "license": "Repository BSD 2-Clause (Copyright 2017 Piero Toffanin); images not separately licensed",
+    "license_url": "https://github.com/pierotofy/drone_dataset_brighton_beach/blob/master/LICENSE",
+    "crs": "WGS84 EXIF GPS (~46.8426N, -91.9945W, Duluth MN, USA)",
+    "retrieved_at": "2026-12-27",
+    "processing": "Selected DJI_0018.JPG-DJI_0035.JPG (18 images) from repo images/, resized to 1600x900 JPEG q88, EXIF preserved.",
+    "notes": "No GCP/RTK; only 18-image subset; not Aukerman and not CC0."
+  },
+  {
+    "dataset_id": "lidar_potomac_3dep",
+    "title": "USGS 3DEP LiDAR crop MD_PotomacP2_TB_2021 (782,682 pts) + original ground DEM + SMRF control DEM",
+    "episodes": [
+      "1-19",
+      "1-25",
+      "2-23"
+    ],
+    "files": [
+      {
+        "path": "数据/06_点云与无人机/README.md",
+        "bytes": 5853,
+        "sha256": "316caac6ec2d9c481a943de1d8e3d5fb708123fdc2bf1897fcb57e37ff3673a3"
+      },
+      {
+        "path": "数据/06_点云与无人机/lidar_dem.tif",
+        "bytes": 146024,
+        "sha256": "70a469cf61a967c6f501e5e460789e671ea7df1fece3e46d30198b79116f0b6f"
+      },
+      {
+        "path": "数据/06_点云与无人机/lidar_dem_smrf.tif",
+        "bytes": 181610,
+        "sha256": "a6eab504c4a99f379aced63bec1e63787fb66624eb92292cce292a185214fe0f"
+      },
+      {
+        "path": "数据/06_点云与无人机/lidar_plot.laz",
+        "bytes": 5206629,
+        "sha256": "f12b825d318497ec568a052500464023e3e93a1f90be1bd4cb2bfdf856b581e3"
+      },
+      {
+        "path": "数据/06_点云与无人机/lidar_plot_raw.laz",
+        "bytes": 5129526,
+        "sha256": "32aa99607e990298a63b5bc78550c78473b2654c7d1873f10825ab62d92bb9cd"
+      }
+    ],
+    "source_url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MD_PotomacP2_TB_2021/ept.json",
+    "license": "Public domain (USGS 3DEP)",
+    "license_url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-lidar",
+    "crs": "EPSG:3857 (WGS 84 / Pseudo-Mercator)",
+    "retrieved_at": "2026-12-27",
+    "processing": "PDAL readers.ept crop ~390x390m, 34 EPT nodes merged; original classes kept in lidar_plot.laz (PDAL class histogram: 1:427369, 2:147800, 7:46130, 8:1248, 9:156925, 10:647, 13:2250, 18:313; point format 7); Classification[:]=0 -> lidar_plot_raw.laz; original class 2 (147,800 pts) -> lidar_dem.tif (idw, radius 4, 2m, 191x196); SMRF(scalar1.25,slope0.15,threshold0.45,window18,cell1.0) -> 290,073 ground pts -> lidar_dem_smrf.tif (190x196).",
+    "notes": "Maryland USA sample, not Chengdu. Z 104.16-294.72m (all pts); original ground DEM 108.85-118.78m, valid 53.6%; SMRF control DEM 105.23-118.97m, valid 67.9%. Use lidar_dem.tif as primary."
+  },
+  {
+    "dataset_id": "campus_3d_bundle",
+    "title": "3D teaching bundle: CesiumGS 3D Tiles dragon LOD (CC0) + Khronos glTF (Box CC BY 4.0, Duck SCEA 1.0) + OSM Sichuan University campus buildings (ODbL)",
+    "episodes": [
+      "2-23"
+    ],
+    "files": [
+      {
+        "path": "数据/10_三维/ODbL-1.0.txt",
+        "bytes": 51176,
+        "sha256": "b8d8aebb21bf405f93f6e21bbf0d8f0a749844f9812ec58692f189add6402b47"
+      },
+      {
+        "path": "数据/10_三维/OSM_copyright.txt",
+        "bytes": 21375,
+        "sha256": "abdc94c3e7d1f7edaefd576e63a6df3ec39bd9fee7a5618622af27398e713170"
+      },
+      {
+        "path": "数据/10_三维/README.md",
+        "bytes": 4148,
+        "sha256": "c06ab0b9db596d967b1897df448a85eba8de2f64fff593dbc8280ae52d18f9cf"
+      },
+      {
+        "path": "数据/10_三维/campus_buildings.geojson",
+        "bytes": 689955,
+        "sha256": "f6c24fca31f239eaefe958733f98b581d179e371748021f4523dc2d5f4c67474"
+      },
+      {
+        "path": "数据/10_三维/3d_tiles_sample/INSTRUCTIONS.md",
+        "bytes": 1117,
+        "sha256": "fe2e56d442cfee11f0ba610b5939c54f8cc51c63baeaf567e992667c4f2aeddc"
+      },
+      {
+        "path": "数据/10_三维/3d_tiles_sample/README.md",
+        "bytes": 488,
+        "sha256": "f68c496f5f6855377c6b950df8737c0fb1ad546c5e26d9a30afe11deb17e1099"
+      },
+      {
+        "path": "数据/10_三维/3d_tiles_sample/REPO_README.md",
+        "bytes": 2349,
+        "sha256": "6ce9f18fb653f8459fb8c06c6664bce3ec29bfb31bf71a6ef6f201c8f41d2c5e"
+      },
+      {
+        "path": "数据/10_三维/3d_tiles_sample/dragon_high.b3dm",
+        "bytes": 4475008,
+        "sha256": "64b086e0622e5caee751e031bad1c78e2aa4a78125efefef9070f6233d100d6a"
+      },
+      {
+        "path": "数据/10_三维/3d_tiles_sample/dragon_low.b3dm",
+        "bytes": 44960,
+        "sha256": "763e16468653a104ed2223c689e6c197193f8e5a126c35fff43755a5741bf0db"
+      },
+      {
+        "path": "数据/10_三维/3d_tiles_sample/dragon_medium.b3dm",
+        "bytes": 269432,
+        "sha256": "62b28ac8d172cec579ea96cb83a564719ac5638d86626e66f48ffadb096b8e3b"
+      },
+      {
+        "path": "数据/10_三维/3d_tiles_sample/tileset.json",
+        "bytes": 1735,
+        "sha256": "fe3d199dde17af29f91898a2b6d323d9f9782ebb03ed674efb0a2a97412b3fc1"
+      },
+      {
+        "path": "数据/10_三维/3d_tiles_sample/screenshot/screenshot.gif",
+        "bytes": 4450626,
+        "sha256": "cdc9efa4f722f1a679c3e2680d649e6274d7427308a447592f3e8e0601a15c87"
+      },
+      {
+        "path": "数据/10_三维/gltf/Box.glb",
+        "bytes": 1664,
+        "sha256": "ed52f7192b8311d700ac0ce80644e3852cd01537e4d62241b9acba023da3d54e"
+      },
+      {
+        "path": "数据/10_三维/gltf/Box_LICENSE.md",
+        "bytes": 771,
+        "sha256": "2759bbffe3b8aebe789958875a098045fe4039eb3e2291ef0fd09c65994bdddc"
+      },
+      {
+        "path": "数据/10_三维/gltf/Box_README.md",
+        "bytes": 898,
+        "sha256": "ae63b4ad1c8136b881686e66faf930c9b9e71fa823a7a4b1738076ae06739c35"
+      },
+      {
+        "path": "数据/10_三维/gltf/CC-BY-4.0.txt",
+        "bytes": 18657,
+        "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+      },
+      {
+        "path": "数据/10_三维/gltf/Duck.glb",
+        "bytes": 120484,
+        "sha256": "65bf938f54d6073e619e76e007820bbf980cdc3dc0daec0d94830ffc4ae54ab5"
+      },
+      {
+        "path": "数据/10_三维/gltf/Duck_LICENSE.md",
+        "bytes": 696,
+        "sha256": "acb64e58f2d3807a9e58413f9537b788f6cc5abee755034c8dc7bb6bd7c31765"
+      },
+      {
+        "path": "数据/10_三维/gltf/Duck_README.md",
+        "bytes": 855,
+        "sha256": "09c366dc722e768d1eb41f0d8f2798ee37c56efac269837feb0bb3df901eba36"
+      },
+      {
+        "path": "数据/10_三维/gltf/SCEA.txt",
+        "bytes": 6727,
+        "sha256": "68d85eaf2fa83beee09a454c37adae6566a5aebc82b66a86ccb2d1c36de352f5"
+      }
+    ],
+    "source_url": "https://github.com/CesiumGS/3d-tiles-samples ; https://github.com/KhronosGroup/glTF-Sample-Assets ; https://www.openstreetmap.org/",
+    "license": "CC0 1.0 (dragon); CC BY 4.0 (Box); SCEA 1.0 (Duck); ODbL 1.0 (campus)",
+    "license_url": "see 数据/10_三维/README.md, gltf/*_LICENSE.md, ODbL-1.0.txt",
+    "crs": "3D Tiles local transforms; campus GeoJSON EPSG:4326",
+    "retrieved_at": "2026-12-27",
+    "processing": "CesiumGS TilesetWithDiscreteLOD (dragon low/medium/high b3dm + tileset.json); Khronos Box.glb/Duck.glb with license files; Overpass API campus polygons.",
+    "notes": "campus_buildings.geojson: 1,097 polygons, 151 with name, 20 with building:levels, no height; extrusion heights are estimates, not real 3D/BIM."
+  }
+]

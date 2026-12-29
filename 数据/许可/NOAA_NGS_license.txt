@@ -1,0 +1,1 @@
+NOAA / National Geodetic Survey datasheets served through the NGS public ArcGIS Online Feature Service; U.S. Government work / public domain (CC0 1.0). Points are NAD83 horizontal / NAVD88 vertical, Washington DC downtown. Accessed 2026-12-27.

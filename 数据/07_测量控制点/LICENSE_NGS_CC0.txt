@@ -1,0 +1,5 @@
+NGS Datasheets Feature Service (ArcGIS Online item 6eee2eaa804842b385c9298160cc6e70)
+License: Public Domain — CC0 1.0 Universal Public Domain Dedication
+Public Domain  These data were produced by NOAA and are not subject to copyright protection in the United States. NOAA waives any potential copyright and related rights in these data worldwide through the Creative Commons Zero 1.0 Universal Public Domain Dedication (CC0 1.0)  CC0 1.0 Universal   
+URL: https://creativecommons.org/publicdomain/zero/1.0/
+Retrieved: 2026-12-27 (Asia/Shanghai)

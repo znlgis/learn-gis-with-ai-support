@@ -1,0 +1,1 @@
+CesiumGS/3d-tiles-samples (TilesetWithDiscreteLOD, dragon LOD b3dm files) are generated samples released under CC0 1.0 Universal. Source: https://github.com/CesiumGS/3d-tiles-samples . Downloaded 2026-12-27.

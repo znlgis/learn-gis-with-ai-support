@@ -1,0 +1,1 @@
+glTF sample models from KhronosGroup/glTF-Sample-Assets: Box.glb is licensed CC BY 4.0 (Cesium); Duck.glb model is licensed SCEA Shared Source License 1.0 (Sony), documentation CC BY 4.0. Full texts in 数据/10_三维/gltf/. Retrieved 2026-12-27.

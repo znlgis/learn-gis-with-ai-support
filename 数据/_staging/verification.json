@@ -1,0 +1,287 @@
+{
+  "generated_at": "2026-12-28 12:07:31",
+  "root_data": "数据",
+  "totals_exclude": [
+    "__pycache__",
+    "_staging",
+    "_unused"
+  ],
+  "rasters": {
+    "03_遥感影像/s2_l2a_20230903_stack.tif": {
+      "size": [
+        1640,
+        1290
+      ],
+      "bands": 6,
+      "dtype": "UInt16",
+      "nodata": 0.0,
+      "crs": "WGS 84 / UTM zone 48N",
+      "min": 1.0,
+      "max": 16074.0,
+      "mean": 924.49,
+      "valid_fraction": 1.0,
+      "mb": 23.97
+    },
+    "03_遥感影像/ndvi_2019_2023_stack.tif": {
+      "size": [
+        1159,
+        1008
+      ],
+      "bands": 5,
+      "dtype": "Float32",
+      "nodata": -9999.0,
+      "crs": "WGS 84 / UTM zone 48N",
+      "min": -0.4,
+      "max": 0.9,
+      "mean": 0.39,
+      "valid_fraction": 1.0,
+      "mb": 23.6
+    },
+    "03_遥感影像/ndvi_2019_2023_median.tif": {
+      "size": [
+        1159,
+        1008
+      ],
+      "bands": 1,
+      "dtype": "Float32",
+      "nodata": -9999.0,
+      "crs": "WGS 84 / UTM zone 48N",
+      "min": -0.38,
+      "max": 0.87,
+      "mean": 0.37,
+      "valid_fraction": 1.0,
+      "mb": 4.77
+    },
+    "04_DEM与地形/dem_chengdu_30m.tif": {
+      "size": [
+        1640,
+        1290
+      ],
+      "bands": 1,
+      "dtype": "Float32",
+      "nodata": -9999.0,
+      "crs": "WGS 84 / UTM zone 48N",
+      "min": 483.36,
+      "max": 544.96,
+      "mean": 508.86,
+      "valid_fraction": 1.0,
+      "mb": 5.47
+    },
+    "04_DEM与地形/dem_dujiangyan_30m.tif": {
+      "size": [
+        1550,
+        1463
+      ],
+      "bands": 1,
+      "dtype": "Float32",
+      "nodata": -9999.0,
+      "crs": "WGS 84 / UTM zone 48N",
+      "min": 839.51,
+      "max": 2862.28,
+      "mean": 1539.31,
+      "valid_fraction": 1.0,
+      "mb": 6.61
+    },
+    "04_DEM与地形/slope_chengdu.tif": {
+      "size": [
+        1640,
+        1290
+      ],
+      "bands": 1,
+      "dtype": "Float32",
+      "nodata": -9999.0,
+      "crs": "WGS 84 / UTM zone 48N",
+      "min": 0.0,
+      "max": 24.71,
+      "mean": 2.41,
+      "valid_fraction": 1.0,
+      "mb": 8.73
+    },
+    "04_DEM与地形/slope_dujiangyan.tif": {
+      "size": [
+        1550,
+        1463
+      ],
+      "bands": 1,
+      "dtype": "Float32",
+      "nodata": -9999.0,
+      "crs": "WGS 84 / UTM zone 48N",
+      "min": 0.0,
+      "max": 84.87,
+      "mean": 27.81,
+      "valid_fraction": 1.0,
+      "mb": 8.85
+    },
+    "04_DEM与地形/hillshade_chengdu.tif": {
+      "size": [
+        1640,
+        1290
+      ],
+      "bands": 1,
+      "dtype": "Byte",
+      "nodata": 0.0,
+      "crs": "WGS 84 / UTM zone 48N",
+      "min": 101.0,
+      "max": 238.0,
+      "mean": 180.01,
+      "valid_fraction": 0.997,
+      "mb": 1.35
+    },
+    "05_土地覆盖/worldcover_2021_chengdu.tif": {
+      "size": [
+        1640,
+        1290
+      ],
+      "bands": 1,
+      "dtype": "Byte",
+      "nodata": 0.0,
+      "crs": "WGS 84 / UTM zone 48N",
+      "min": 10.0,
+      "max": 80.0,
+      "mean": 38.25,
+      "valid_fraction": 1.0,
+      "mb": 0.44
+    },
+    "08_夜间灯光与热红外/chengdu_viirs_nightlight.tif": {
+      "size": [
+        1000,
+        686
+      ],
+      "bands": 1,
+      "dtype": "Float32",
+      "nodata": -9999.0,
+      "crs": "WGS 84",
+      "min": 0.0,
+      "max": 2569.97,
+      "mean": 75.29,
+      "valid_fraction": 1.0,
+      "mb": 1.91
+    },
+    "08_夜间灯光与热红外/chengdu_landsat_st_b10.tif": {
+      "size": [
+        1000,
+        1000
+      ],
+      "bands": 1,
+      "dtype": "Float32",
+      "nodata": -9999.0,
+      "crs": "WGS 84 / UTM zone 48N",
+      "min": 299.43,
+      "max": 329.28,
+      "mean": 309.58,
+      "valid_fraction": 1.0,
+      "mb": 3.42
+    },
+    "06_点云与无人机/lidar_dem.tif": {
+      "size": [
+        191,
+        196
+      ],
+      "bands": 1,
+      "dtype": "Float64",
+      "nodata": -9999.0,
+      "crs": "WGS 84 / Pseudo-Mercator",
+      "min": 108.85,
+      "max": 118.78,
+      "mean": 114.04,
+      "valid_fraction": 0.536,
+      "mb": 0.14
+    },
+    "06_点云与无人机/lidar_dem_smrf.tif": {
+      "size": [
+        190,
+        196
+      ],
+      "bands": 1,
+      "dtype": "Float64",
+      "nodata": -9999.0,
+      "crs": "WGS 84 / Pseudo-Mercator",
+      "min": 105.23,
+      "max": 118.97,
+      "mean": 112.72,
+      "valid_fraction": 0.679,
+      "mb": 0.17
+    }
+  },
+  "vectors": {
+    "02_城市OSM/chengdu_osm.gpkg": {
+      "roads": {
+        "features": 7685,
+        "geom": "Line String"
+      },
+      "parks": {
+        "features": 352,
+        "geom": "Multi Polygon"
+      },
+      "pois": {
+        "features": 6942,
+        "geom": "Point"
+      },
+      "water": {
+        "features": 160,
+        "geom": "Multi Polygon"
+      },
+      "hospitals": {
+        "features": 129,
+        "geom": "Polygon"
+      },
+      "universities": {
+        "features": 37,
+        "geom": "Multi Polygon"
+      }
+    },
+    "01_全球底图/natural_earth_110m.gpkg": {
+      "land": {
+        "features": 127,
+        "geom": "Polygon"
+      },
+      "places": {
+        "features": 243,
+        "geom": "Point"
+      },
+      "rivers": {
+        "features": 13,
+        "geom": "Line String"
+      },
+      "lakes": {
+        "features": 24,
+        "geom": "Polygon"
+      }
+    },
+    "11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg": {
+      "earthquakes": {
+        "features": 66453,
+        "geom": "Point"
+      }
+    },
+    "09_社会经济统计/columbus_neighborhoods.gpkg": {
+      "columbus": {
+        "features": 49,
+        "geom": "Polygon"
+      }
+    },
+    "07_测量控制点/control_points.gpkg": {
+      "control_points": {
+        "features": 681,
+        "geom": "Point"
+      }
+    },
+    "10_三维/campus_buildings.geojson": {
+      "campus_buildings": {
+        "features": 1097,
+        "geom": "Polygon"
+      }
+    }
+  },
+  "totals": {
+    "files": 126,
+    "bytes": 206745451,
+    "excludes": [
+      "__pycache__",
+      "_staging",
+      "_unused"
+    ],
+    "tracked_files": 123,
+    "tracked_bytes": 206653762
+  }
+}

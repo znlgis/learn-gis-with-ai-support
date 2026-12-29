@@ -1,0 +1,59 @@
+{
+ "scene_item_id": "LC09_L2SP_130039_20230415_02_T1",
+ "landsat_scene_id": "LC91300392023105LGN00",
+ "datetime_utc": "2023-04-15T03:39:24.760483Z",
+ "platform": "landsat-9",
+ "cloud_cover": 2.32,
+ "cloud_cover_land": 2.32,
+ "sun_elevation": 60.76627995,
+ "wrs_path": "130",
+ "wrs_row": "039",
+ "utm_window": [
+  385230.0,
+  3389370.0,
+  400230.0,
+  3404370.0
+ ],
+ "center_lonlat": [
+  103.88,
+  30.7
+ ],
+ "dn_scale": 0.00341802,
+ "dn_offset": 149.0,
+ "dn_min": 43982,
+ "dn_max": 52794,
+ "dn_zero_count_500": 0,
+ "kelvin_native_min": 299.33135986328125,
+ "kelvin_native_max": 329.450927734375,
+ "kelvin_final_min": 299.4268493652344,
+ "kelvin_final_max": 329.28472900390625,
+ "kelvin_final_mean": 309.5822448730469,
+ "qa_flag_counts_500": {
+  "fill": 0,
+  "dilated_cloud": 0,
+  "cirrus": 0,
+  "cloud": 0,
+  "cloud_shadow": 0,
+  "snow": 0,
+  "clear": 250000,
+  "water": 68
+ },
+ "qa_unique_500": {
+  "21824": 249932,
+  "21952": 68
+ },
+ "clear_pixels_500": 250000,
+ "acquisition_note": "LC08 129/039 (cloud 0.06%, 2023-04-16) only covers ~70% of the 15km city-centre window due to the scene swath edge (NoData=0 along eastern/northern edge); LC09 130/039 (cloud 2.32%, 2023-04-15) fully covers the window at (103.88E, 30.70N) with 0 QA cloud/cirrus/shadow pixels, so LC09 130/039 was selected.",
+ "processing_chain": [
+  "Earth Search STAC search (landsat-c2-l2, bbox 103.8,30.4,104.4,30.9, 2023-2025, cloud<1% sorted; 92 scenes total, 5 low-cloud L8/L9 items)",
+  "Screened 10 low-cloud L8/L9 scenes for valid coverage over Chengdu via Planetary Computer STAC search + public SAS token, reading lwir11/qa_pixel COGs with GDAL /vsicurl/",
+  "Selected LC09_L2SP_130039_20230415_02_T1 (2023-04-15)",
+  "gdal.Warp window 15 km x 15 km: EPSG:32648 bounds 385230,3389370,400230,3404370, 500x500 @30m native",
+  "Brightness temperature K = DN * 0.00341802 + 149.0 (USGS C2 L2 ST_B10); NoData 0 -> -9999",
+  "Bilinear resample to 1000x1000 (15m display grid); QA_PIXEL resampled nearest; converted to COG (DEFLATE, overviews)"
+ ],
+ "licenses": {
+  "landsat": "USGS/NASA Landsat Collection 2 Level-2 — public domain (U.S. Government work); STAC metadata license field reads proprietary due to STAC convention; USGS Landsat data are free and open (https://www.usgs.gov/landsat-missions/landsat-collection-2)",
+  "planetary_computer": "Microsoft Planetary Computer hosts the USGS public COG assets; accessed via public read SAS token"
+ }
+}

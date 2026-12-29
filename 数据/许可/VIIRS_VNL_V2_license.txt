@@ -1,0 +1,1 @@
+Annual VNL V2 nighttime lights (2023), Hengl / OpenGeoHub, Zenodo record 17294744, licensed CC BY 4.0. Native ~500 m annual average radiance, nW/cm2/sr. Source: https://zenodo.org/records/17294744 . Accessed 2026-12-27.

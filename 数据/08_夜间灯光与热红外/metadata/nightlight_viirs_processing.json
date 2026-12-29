@@ -1,0 +1,48 @@
+{
+ "zenodo_record_id": 17294744,
+ "doi": "10.5281/zenodo.17294744",
+ "title": "Annual time series of global VIIRS nighttime lights for 2000-2024 at 500-m spatial resolution extrapolated using logistic regression",
+ "creators": [
+  "Hengl, T."
+ ],
+ "publication_date": "2025-10-08",
+ "license": "cc-by-4.0",
+ "record_url": "https://zenodo.org/records/17294744",
+ "source_file": "nightlights.average_viirs.v21_m_500m_s_20230101_20231231_go_epsg4326_v20250904.tif",
+ "source_file_url": "https://zenodo.org/api/records/17294744/files/nightlights.average_viirs.v21_m_500m_s_20230101_20231231_go_epsg4326_v20250904.tif/content",
+ "source_file_bytes": 62086259,
+ "source_file_checksum": "md5:7108c72e049e2e718213816e3dad3ed2",
+ "source_tiff_documentname": "./VNL_npp_2023_global_vcmslcfg_v2_c202402081600.average_masked.dat.tif",
+ "source_grid": {
+  "size": [
+   86400,
+   35849
+  ],
+  "epsg": 4326,
+  "pixel_deg": 0.004166666666667,
+  "dtype": "Int16",
+  "nodata": -32768,
+  "scale": 10,
+  "offset": 0
+ },
+ "citation": "Hengl, T. (2025). Annual time series of global VIIRS nighttime lights for 2000-2024 at 500-m spatial resolution extrapolated using logistic regression (Version v2025-10-08) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.17294744 ; underlying VNL V2: Elvidge, C.D. et al. (2021), Annual time series of global VIIRS nighttime lights derived from monthly averages: 2012 to 2019, Remote Sensing 13(5):922, https://doi.org/10.3390/rs13050922",
+ "retrieved_at": "2026-12-27",
+ "processing_chain": [
+  "GDAL /vsicurl/ remote COG read (HTTP range) of 2023 annual average VIIRS file from Zenodo",
+  "gdal_translate -projwin 103.6 31.05 104.7 30.3 (EPSG:4326, 15 arc-sec grid, 264x181 px, all valid)",
+  "Physical radiance = DN * 10 nW/cm2/sr (GDAL scale=10, offset=0); NoData -32768 -> -9999",
+  "Bilinear resample to 1000x686 px (~0.0011 deg, ~120m at 30.6N) for classroom display; native resolution remains ~500m",
+  "Output COG Float32 DEFLATE with overviews; clipped tiny negative overshoots (none observed) to 0"
+ ],
+ "file_semantics": {
+  "dataset": "VIIRS annual average nighttime lights, 2023 (VNL V2 masked annual average, NOAA/Colorado School of Mines EOG product reprocessed by OpenGeoHub/Hengl)",
+  "variable": "average DNB radiance",
+  "unit": "nW·cm^-2·sr^-1",
+  "temporal_coverage": "2023 annual average (monthly cloud-free average composites; no snow/glint contaminated pixels)"
+ },
+ "license_urls": {
+  "dataset": "https://creativecommons.org/licenses/by/4.0/",
+  "VNL_V2": "https://eogdata.mines.edu/products/vnl/ (NOAA/Colorado School of Mines EOG, free and open; attribution requested)"
+ },
+ "note": "NASA GIBS WMS (gibs.earthdata.nasa.gov) returned TLS handshake failure (SSL EOF) from this network on 2026-12-27, so a real, globally georeferenced VNL V2 annual GeoTIFF from Zenodo (CC-BY-4.0) was used instead and clipped to Chengdu."
+}
