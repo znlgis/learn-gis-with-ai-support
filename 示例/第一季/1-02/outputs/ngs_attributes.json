@@ -1,0 +1,54 @@
+{
+  "feature_count": 681,
+  "crs": "EPSG:4326",
+  "horizontal_datum": {
+    "NAD 83": 681
+  },
+  "vertical_datum": {
+    "NAVD 88": 648,
+    "缺失": 33
+  },
+  "county": {
+    "DISTRICT OF COLUMBIA": 605,
+    "ARLINGTON": 72,
+    "PRINCE GEORGES": 3,
+    "C OF ALEXANDRIA": 1
+  },
+  "easting_range": [
+    319583.809,
+    330027.154
+  ],
+  "northing_range": [
+    4303112.618,
+    4312057.565
+  ],
+  "lon_range": [
+    -77.079571,
+    -76.96
+  ],
+  "lat_range": [
+    38.860278,
+    38.939444
+  ],
+  "elev_m_nonnull": 648,
+  "elev_m_min": -25.058,
+  "elev_m_max": 181.3,
+  "ellipsoid_height_m_nonnull": 34,
+  "first_record": {
+    "id": "AH7372",
+    "lat": 38.892800719,
+    "lon": -77.036550903,
+    "easting": 323377.741,
+    "northing": 4306851.99,
+    "elev_m": 3.144,
+    "horizontal_datum": "NAD 83",
+    "vertical_datum": "NAVD 88"
+  },
+  "second_record": {
+    "id": "AI4420",
+    "lat": 38.890578417,
+    "lon": -77.027957653,
+    "easting": 324117.584,
+    "northing": 4306588.745
+  }
+}

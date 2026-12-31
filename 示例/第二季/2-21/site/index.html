@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>2-21 成都交互地图 · 弹窗/过滤/画框/懒加载</title>
+<link rel="stylesheet" href="vendor/maplibre-gl.css" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: "Microsoft YaHei", "Segoe UI", sans-serif; color: #0f172a; }
+  #map { position: absolute; inset: 0; background: #eef4f1; }
+  .panel { position: absolute; top: 12px; left: 12px; z-index: 6; width: 380px; max-height: calc(100% - 70px); overflow: auto;
+    background: rgba(255,255,255,.95); border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px 14px; box-shadow: 0 8px 24px rgba(15,23,42,.15); }
+  .panel h1 { font-size: 16px; margin: 0 0 4px; }
+  .panel p { font-size: 11.5px; color: #475569; margin: 4px 0; line-height: 1.5; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; align-items: center; }
+  .label { font-size: 11px; color: #334155; width: 100%; margin-top: 4px; }
+  button { border: 1px solid #94a3b8; background: #fff; border-radius: 7px; padding: 5px 8px; font-size: 11.5px; cursor: pointer; color: #0f172a; }
+  button.active { background: #0f766e; border-color: #0f766e; color: #fff; }
+  .status { margin-top: 8px; font-size: 11.5px; color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 7px; padding: 6px 8px; line-height: 1.5; min-height: 38px; }
+  .status2 { font-size: 11px; color: #475569; margin-top: 4px; line-height: 1.5; }
+  .hint { font-size: 11px; color: #b45309; }
+  .legend { position: absolute; left: 12px; bottom: 34px; z-index: 5; background: rgba(255,255,255,.94); border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 10px; font-size: 11px; line-height: 1.8; }
+  .sw { display: inline-block; width: 12px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: middle; border: 1px solid #166534; }
+  .footer { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; background: rgba(15,23,42,.84); color: #e2e8f0; font-size: 10.5px; padding: 5px 10px; }
+  .pop { font-size: 12px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="panel">
+  <h1>成都交互地图 · 2-21</h1>
+  <p>真实课程数据：6,942 POI / 352 公园 / 129 医院。弹窗用图层事件与 <code>esc()</code> 转义；过滤、POI 切换、画框与拖拽懒加载均走本地真实接口（口径同 2-19）。</p>
+  <div class="label">① 公园过滤（setFilter）</div>
+  <div class="row">
+    <button id="btn-all" class="active">全部（352）</button>
+    <button id="btn-big">≥10 万 m²（26）</button>
+    <button id="btn-named">仅带名称（135）</button>
+  </div>
+  <div class="status2" id="park-status">当前公园过滤：全部（352 处）</div>
+  <div class="label">② POI 类型（懒加载：不点不请求 1.75 MB）</div>
+  <div class="row">
+    <button id="btn-poi">加载 POI</button>
+    <button id="btn-poi-all">全部</button>
+    <button id="btn-rest">restaurant 996</button>
+    <button id="btn-cafe">cafe 385</button>
+    <button id="btn-hotel">hotel 219</button>
+    <button id="btn-museum">museum 14</button>
+  </div>
+  <div class="status2" id="poi-status">POI 尚未加载（首屏不请求）</div>
+  <div class="label">③ 画框查询地震（两次点击成框；Esc 取消）</div>
+  <div class="row">
+    <button id="btn-draw">开始画框</button>
+    <span class="hint" id="draw-hint"></span>
+  </div>
+  <div class="status" id="status">正在加载地图与默认视野…</div>
+  <p style="margin-top:6px">拖拽结束 300 ms 后才请求 /earthquakes，并 abort 上一个未完成请求；状态栏区分 total 与 shown；0 条与 500 文案不同。</p>
+</div>
+<div class="legend">
+  <div><span class="sw" style="background:#cfe8c9"></span>&lt; 1 万 m²</div>
+  <div><span class="sw" style="background:#7fc97f"></span>1 万–100 万 m²</div>
+  <div><span class="sw" style="background:#2f8f4e"></span>≥ 100 万 m²</div>
+  <div><span class="sw" style="background:#f59e0b;border-color:#b45309"></span>医院 129 家</div>
+  <div><span class="sw" style="background:#dc2626;border-color:#7f1d1d;border-radius:50%"></span>地震（默认视野 14 条）</div>
+</div>
+<div class="footer">© OpenStreetMap contributors（ODbL 1.0，取于 2026-12-27）· USGS 地震目录（公有领域）· 本地教学页：无 token、无第三方底图、无绝对路径 ｜ MapLibre GL JS 5.9.0（本地 vendor）</div>
+<script src="vendor/maplibre-gl.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

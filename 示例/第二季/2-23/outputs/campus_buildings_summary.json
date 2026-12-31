@@ -1,0 +1,35 @@
+{
+  "features": 1097,
+  "with_name": 151,
+  "with_building_levels": 20,
+  "has_height_field": false,
+  "geometry_types": [
+    "Polygon"
+  ],
+  "bounds_lonlat": [
+    104.0741,
+    30.6246,
+    104.0959,
+    30.6462
+  ],
+  "file_bytes": 689955,
+  "levels_sample": [
+    "16",
+    "40",
+    "29",
+    "29",
+    "29",
+    "29",
+    "29",
+    "29",
+    "29",
+    "29"
+  ],
+  "levels_are_strings": true,
+  "estimated_height_m": {
+    "min": 4.5,
+    "median": 4.5,
+    "max": 120.0,
+    "rule": "levels>0 ? levels*3m : 1.5*3m；无 height 字段，全部为估算，仅教学示意"
+  }
+}

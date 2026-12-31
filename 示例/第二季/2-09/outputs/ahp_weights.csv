@@ -1,0 +1,5 @@
+factor,factor_cn,weight,geometric_mean_weight,A_over_w_component,a_slope,a_road,a_water,a_landcover
+slope,坡度,0.4768,0.4792,4.0593,1.0,3.0,5.0,2.0
+road,道路,0.174,0.1722,4.0593,0.3333,1.0,3.0,0.5
+water,水体,0.0795,0.0791,4.0593,0.2,0.3333,1.0,0.3333
+landcover,土地覆盖,0.2696,0.2695,4.0593,0.5,2.0,3.0,1.0

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成都最小 WebGIS｜跟着AI学GIS 1-12</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="map" role="application" aria-label="成都公园、医院与主要道路地图"></div>
+  <aside id="panel" aria-label="图层与状态">
+    <h1>成都最小 WebGIS</h1>
+    <p class="sub">《跟着AI学GIS》1-12 示例 · 每个图层可独立开关，点击要素查看真实字段</p>
+    <label class="opt"><input type="checkbox" id="toggle-geoserver"> GeoServer WMS 叠加（预演环境，默认关闭）</label>
+    <div id="status" data-counts="{}" data-errors="[]">图层加载中…</div>
+    <ul class="tips">
+      <li>公园：点击面查看名称与面积（公顷，由 <code>area_m2</code> 换算）</li>
+      <li>医院：红色圆点，弹窗显示名称与急诊状态</li>
+      <li>主要道路：primary/trunk 深蓝，其余灰蓝</li>
+      <li>底图与瓦片需联网；断网时取消“OSM 底图”勾选，矢量图层仍可离线显示</li>
+    </ul>
+  </aside>
+  <footer>底图 © OpenStreetMap contributors ｜ 数据 © OpenStreetMap contributors (ODbL 1.0) ｜ 教学演示，非官方地图 ｜ Leaflet 1.9.4（BSD-2-Clause，本地 vendor）</footer>
+</div>
+<script src="vendor/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

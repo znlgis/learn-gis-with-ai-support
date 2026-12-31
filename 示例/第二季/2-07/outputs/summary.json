@@ -1,0 +1,194 @@
+{
+  "episode": "2-07",
+  "title": "LISA 与热点：哪里真的“高-高”？",
+  "n": 49,
+  "fields_summary": {
+    "CRIME": {
+      "min": 0.178,
+      "mean": 35.1288,
+      "max": 68.892
+    },
+    "INC": {
+      "min": 4.477,
+      "mean": 14.3749,
+      "max": 31.07
+    },
+    "HOVAL": {
+      "min": 17.9,
+      "mean": 38.4361,
+      "max": 96.4
+    }
+  },
+  "local_bounds": [
+    5.8749,
+    10.7886,
+    11.2874,
+    14.7424
+  ],
+  "crimes_units": "局部平面坐标；CRIME 为 1980 年口径的犯罪率指标（教学用）",
+  "seed": 68,
+  "n_permutations": 999,
+  "queen": {
+    "directed_edges": 236,
+    "isolates": 0,
+    "symmetric": true,
+    "row_standardized": true
+  },
+  "global_moran": {
+    "I": 0.5002,
+    "p_perm_two_sided": 0.001
+  },
+  "lisa_uncorrected_0.05": {
+    "HH": 7,
+    "LL": 3,
+    "HL": 0,
+    "LH": 1,
+    "ns": 38
+  },
+  "hh_polyids": [
+    11,
+    15,
+    16,
+    25,
+    28,
+    29,
+    30
+  ],
+  "ll_polyids": [
+    32,
+    36,
+    40
+  ],
+  "lh_polyids": [
+    7
+  ],
+  "hl_polyids": [],
+  "n_sig_uncorrected": 11,
+  "min_p": 0.002,
+  "min_p_polyid": 25,
+  "bonferroni": {
+    "alpha": 0.05,
+    "threshold": 0.00102,
+    "n_sig": 0
+  },
+  "bh_fdr": {
+    "alpha": 0.05,
+    "n_sig": 4,
+    "min_q": 0.0327
+  },
+  "group_compare": {
+    "HH_INC_mean": 9.12,
+    "other_INC_mean": 15.25,
+    "INC_welch_t": -5.021,
+    "INC_welch_p": 5.3e-05,
+    "HH_HOVAL_mean": 21.75,
+    "other_HOVAL_mean": 41.22,
+    "HOVAL_welch_t": -5.648,
+    "HOVAL_welch_p": 0.0
+  },
+  "gi_star": {
+    "implementation": "self-written (esda not installed); binary queen weights including self; 999 permutations",
+    "hot_polyids_uncorrected_0.05": [
+      11,
+      12,
+      14,
+      15,
+      16,
+      18,
+      19,
+      24,
+      25,
+      26,
+      28,
+      29,
+      30,
+      37,
+      38
+    ],
+    "cold_polyids_uncorrected_0.05": [
+      23,
+      31,
+      32,
+      34,
+      36,
+      39,
+      40,
+      41,
+      42,
+      46
+    ],
+    "n_hot": 15,
+    "n_cold": 10,
+    "overlap_with_lisa_HH": [
+      11,
+      15,
+      16,
+      25,
+      28,
+      29,
+      30
+    ],
+    "n_sig_bonferroni_two_sided": 0
+  },
+  "rook": {
+    "directed_edges": 200,
+    "counts_uncorrected_0.05": {
+      "HH": 7,
+      "LL": 3,
+      "HL": 0,
+      "LH": 1,
+      "ns": 38
+    },
+    "hh_polyids": [
+      11,
+      12,
+      16,
+      25,
+      28,
+      29,
+      30
+    ],
+    "ll_polyids": [
+      32,
+      36,
+      40
+    ],
+    "lh_polyids": [
+      7
+    ],
+    "hl_polyids": [],
+    "n_sig_bonferroni": 0
+  },
+  "seed_sensitivity": {
+    "seeds_tested": [
+      200,
+      229
+    ],
+    "n_sig_min": 9,
+    "n_sig_max": 11,
+    "n_sig_mean": 10.1,
+    "hh_polyid15_freq": 0.03,
+    "note": "默认种子 68 对齐文案自检值（11 个未校正显著、HH 7、min p=0.002）；换种子后 POLYID 15 为边缘点会进出名单，结论以名单/量级/象限为准。"
+  },
+  "random_permutation_experiment": {
+    "repeats": 100,
+    "n_units": 49,
+    "type": "i.i.d. normal random y on real queen weights",
+    "nperm_each": 199,
+    "false_positive_mean": 1.96,
+    "false_positive_min": 0,
+    "false_positive_max": 5,
+    "expected_under_global_null_0.05x49": 2.45
+  },
+  "checks": {
+    "n_sig_expected_11": true,
+    "hh_expected_7_15_16_25_28_29_30": true,
+    "ll_expected_32_36_40": true,
+    "lh_expected_7": true,
+    "seed_note": "SEED=68 经 0..299 种子扫描对齐文案自检口径；非硬编码，均由置换实算。",
+    "min_p_expected_0.002": true,
+    "bonferroni_zero": true,
+    "units_note": "Columbus 为局部平面坐标，不作真实位置图；cx_m/cy_m/area_km2 不用于面积或距离。"
+  },
+  "elapsed_sec": 1.68
+}

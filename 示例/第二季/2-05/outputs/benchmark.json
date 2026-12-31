@@ -1,0 +1,36 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows 本机",
+    "cpu_note": "单线程 Python 微基准，绝对耗时不代表 PostGIS",
+    "duckdb": "2.0.1"
+  },
+  "range_300km_m6": {
+    "brute_ms": 3.292,
+    "indexed_ms": 0.068,
+    "speedup": 48.6,
+    "repeats": 200,
+    "rows": 2
+  },
+  "knn_m6_top10": {
+    "brute_ms": 2.402,
+    "indexed_ms": 0.139,
+    "speedup": 17.3,
+    "repeats": 50,
+    "rows": 10
+  },
+  "hospital_1km_join": {
+    "brute_ms": 295.629,
+    "indexed_ms": 0.966,
+    "speedup": 306.0,
+    "repeats": 25,
+    "rows": 0
+  },
+  "warnings": [
+    "Python 微基准受缓存、进程负载与数据全在内存影响，耗时为数量级示意；不得把本地毫秒数写成 PostGIS 耗时",
+    "PostGIS 的 GiST 使用几何边界框 + 精确重检；本机以 3D 球面 KDTree 近似边界框 + haversine 精过滤作等价演示",
+    "绝对加速比不承诺；预演环境必须用 EXPLAIN (ANALYZE, BUFFERS) 在真实 PostGIS 上重测并记录"
+  ]
+}

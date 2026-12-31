@@ -1,0 +1,17 @@
+{
+  "road_mask_pct": 4.02,
+  "water_mask_pct": 0.39,
+  "road_dist_m": {
+    "min": 0.0,
+    "median": 3080.2,
+    "mean": 3844.8,
+    "max": 11561.0
+  },
+  "water_dist_m": {
+    "min": 0.0,
+    "median": 3070.8,
+    "mean": 4017.4,
+    "max": 11546.7
+  },
+  "note": "EPSG:32648 下 10 m 模板栅格化后用 scipy.ndimage.distance_transform_edt(~mask)*10 近似；道路 ALL_TOUCHED，水体不 ALL_TOUCHED"
+}

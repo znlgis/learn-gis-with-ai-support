@@ -1,0 +1,68 @@
+{
+  "episode": "2-14",
+  "season": "第二季",
+  "title": "不确定性：MAUP、Monte Carlo 与误差传播：同一份数据，结论能有多稳",
+  "summary": "在 Columbus 49 街区、DEM 90 样点、五年 NDVI 与 AHP 评分栅格上复现 MAUP 尺度/随机分区实验、bootstrap 95%CI、1000 次权重扰动核心稳定区与 NDVI 均值区间，输出可复现图表与报告。",
+  "kind": [
+    "data-audit",
+    "model",
+    "report",
+    "map"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-14/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/uncertainty_report.md",
+    "outputs/ai_audit.md",
+    "outputs/maup_results.csv",
+    "outputs/random_partition_summary.csv",
+    "outputs/random_partition_samples.csv",
+    "outputs/bootstrap_summary.csv",
+    "outputs/ndvi_ci.csv",
+    "outputs/mc_summary.json",
+    "outputs/mc_stability_freq.tif",
+    "outputs/maup_random_partition.png",
+    "outputs/bootstrap_dem.png",
+    "outputs/mc_core_stability.png"
+  ],
+  "data_used": [
+    "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+    "数据/04_DEM与地形/dem_sample_points.csv",
+    "数据/04_DEM与地形/dem_chengdu_30m.tif",
+    "数据/04_DEM与地形/slope_chengdu.tif",
+    "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+    "数据/02_城市OSM/chengdu_osm.gpkg",
+    "数据/03_遥感影像/ndvi_2019_2023_stack.tif",
+    "数据/许可/GeoDa_Columbus_notice.txt",
+    "数据/许可/OSM_ODbL_notice.txt",
+    "数据/许可/Copernicus_Sentinel_license.txt",
+    "数据/许可/ESA_WorldCover_license.txt"
+  ],
+  "license": [
+    "GeoDa Data & Lab Columbus（教学研究使用，引用 Anselin 1988）",
+    "© OpenStreetMap contributors（ODbL 1.0）",
+    "Copernicus Sentinel-2 L2A（免费开放，需署名）",
+    "ESA WorldCover 2021 v200（CC BY 4.0）",
+    "Mapzen Terrain Tiles / SRTMGL1（CC BY 4.0）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "GDAL/osgeo 3.13+",
+    "geopandas",
+    "pandas",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "pyproj"
+  ],
+  "unverified_external": [],
+  "steps_covered": [
+    "步骤 0：数据核对",
+    "步骤 1：MAUP 尺度实验与随机分区",
+    "步骤 2：DEM bootstrap 与 NDVI 均值区间",
+    "步骤 3：Monte Carlo 权重扰动（AHP，沿用 2-09 实测）",
+    "步骤 4：NDVI 均值区间对照（沿用 2-13 实测）"
+  ],
+  "verified": true
+}

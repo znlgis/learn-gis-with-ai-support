@@ -1,0 +1,56 @@
+{
+  "episode": "2-21",
+  "season": "第二季",
+  "title": "前端交互与性能：弹窗、过滤、画框、懒加载，让地图能查又不卡",
+  "summary": "用真实成都数据复算交互账本（341/414 个 1 km 内 POI、类型 996/385/219/14、过滤 26/135），Node 9 项逻辑测试全过，并在本地 MapLibre 交互页用 Edge headless 实截默认与主城 0 条空态；含弹窗转义、筛选、画框与防抖+AbortController 懒加载实现。",
+  "kind": [
+    "webgis",
+    "map",
+    "performance",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-21/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/stats.json",
+    "outputs/node_test_output.txt",
+    "outputs/data_ledger.png",
+    "outputs/page_default.png",
+    "outputs/page_maincity_zero.png",
+    "outputs/request_ledger.json",
+    "outputs/INTERACTION.md"
+  ],
+  "data_used": [
+    "数据/02_城市OSM/parks.geojson",
+    "数据/02_城市OSM/pois.geojson",
+    "数据/02_城市OSM/hospitals.geojson",
+    "数据/02_城市OSM/roads_major.geojson",
+    "数据/02_城市OSM/chengdu_osm.gpkg",
+    "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg"
+  ],
+  "license": [
+    "© OpenStreetMap contributors（ODbL 1.0，取于 2026-12-27）",
+    "USGS 地震目录（公有领域；GitHub 镜像 MIT）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "GDAL/OGR 3.13+（osgeo）",
+    "numpy",
+    "shapely",
+    "matplotlib",
+    "Node 26",
+    "Chromium 系浏览器（Edge/Chrome，可选；自动查找或用 EXAMPLE_BROWSER 指定）"
+  ],
+  "unverified_external": [
+    "真实鼠标点选与 DevTools Network 逐步验收",
+    "页面截图（可选）：无 Chromium 系浏览器时跳过，Node 逻辑测试与本地 API 校验仍会执行"
+  ],
+  "steps_covered": [
+    "步骤 1：数据规模与统计复核（已实测）",
+    "步骤 2：API 联动口径（与 2-19 一致，已实测）",
+    "步骤 3：页面五个交互动作（代码结构，浏览器需预演）",
+    "步骤 4：Node 逻辑测试（建议，可本机执行）"
+  ],
+  "verified": true
+}

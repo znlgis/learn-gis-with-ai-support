@@ -1,0 +1,20 @@
+2-16 本机 MVT 导出与数据核对日志（GeoServer 服务端未在本机执行）
+时间：2026-12-31 04:01:52
+earthquakes=66453 roads=7685 mvt_files=83 mvt_pbf=82 mvt_bytes=1144285
+metadata: name=mvt_roads vector_layers=['roads'] minzoom=10 maxzoom=14 format=pbf bounds=103.9757264,30.6069814,104.1399801,30.7550517
+largest_tile: 11/1615/840.pbf (102922 bytes, layer=roads, features=4440)
+quake_bbox_hits=14 quake_mvt_files=76
+roads_zip_bytes=741957 files=['roads.cpg', 'roads.dbf', 'roads.prj', 'roads.shp', 'roads.shx']
+shapefile_cpg=UTF-8 prj_excerpt=GEOGCS["GCS_WGS_1984",DATUM["D_WGS_1984",SPHEROID["WGS_1984",6378137.0,298.257223563]],PRIMEM["Greenwich",0.0],UNIT["Deg
+--- commands ---
+$ ogr2ogr -f MVT 示例/第二季/2-16/publish/mvt_roads 数据/02_城市OSM/chengdu_osm.gpkg roads -dsco MAXZOOM=14 -dsco MINZOOM=10 -lco NAME=roads
+[exit 0]
+[MVT回读] tile=11/1615/840.pbf bytes=102922 layer=roads features=4440 fields=['mvt_id', 'osm_type', 'osm_id', 'name', 'highway', 'oneway', 'lanes', 'maxspeed', 'surface', 'bridge', 'tunnel']
+$ ogr2ogr -f MVT 示例/第二季/2-16/publish/mvt_quakes_bbox 数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg earthquakes -spat 102.5 29.5 105.0 31.5 -dsco MAXZOOM=14 -dsco MINZOOM=10 -lco NAME=quakes
+[exit 0]
+[MVT地震子集] bbox=102.5,29.5,105.0,31.5 hits=14 files=76 bytes=27801
+$ ogr2ogr -f ESRI Shapefile 示例/第二季/2-16/publish/_roads_shp_tmp/roads.shp 数据/02_城市OSM/chengdu_osm.gpkg roads -lco ENCODING=UTF-8
+[exit 0]
+--- GeoServer 状态 ---
+executed_against_live_geoserver=false
+reason=本机无 Docker/GeoServer；Java 为 OpenJDK 25（GeoServer 3.0.2 需 Java 17/21）；未尝试启动或伪造 HTTP 200/403。

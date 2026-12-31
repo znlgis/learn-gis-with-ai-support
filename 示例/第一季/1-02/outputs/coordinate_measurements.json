@@ -1,0 +1,17 @@
+{
+  "center_lon": 104.0,
+  "center_lat": 30.67,
+  "buffer_deg": 0.01,
+  "bounds": [
+    103.99,
+    30.66,
+    104.01,
+    30.68
+  ],
+  "east_km": 0.958,
+  "north_km": 1.109,
+  "square_area_km2": 3.332,
+  "deg_lon_per_km": 0.010435,
+  "deg_lat_per_km": 0.009019,
+  "note": "在 30.67°N，0.01° 经度约 0.958 km，0.01° 纬度约 1.109 km；0.01° 不是 1 km，也不是正圆。"
+}

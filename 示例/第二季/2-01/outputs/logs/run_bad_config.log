@@ -1,0 +1,2 @@
+2026-12-31 04:01:04 [FAILED] 配置校验失败: s2_clip.bounds 参数错误：要求 xmin<xmax 且 ymin<ymax，实际为 [403000, 3393000, 395000, 3399000]
+2026-12-31 04:01:04 [INFO] 配置文件: 示例/第二季/2-01/outputs/_bad_config/config.json

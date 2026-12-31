@@ -1,0 +1,76 @@
+{
+  "episode": "1-12",
+  "title": "不会前端也能做 WebGIS？用 100 行 HTML 做出能点、能开关的最小地图",
+  "generated_at": "2026-12-31T04:00:47",
+  "data_check": {
+    "parks": 352,
+    "parks_named": 135,
+    "parks_area_km2": 13.445,
+    "hospitals": 129,
+    "hospitals_named": 123,
+    "emergency_yes": 16,
+    "emergency_null": 113,
+    "roads_major": 2081
+  },
+  "site_files": [
+    "site/index.html",
+    "site/app.js",
+    "site/style.css",
+    "site/vendor/leaflet.js",
+    "site/vendor/leaflet.css",
+    "site/data/parks.geojson",
+    "site/data/hospitals.geojson",
+    "site/data/roads_major.geojson"
+  ],
+  "leaflet": {
+    "version": "1.9.4",
+    "local_vendor": true,
+    "license": "BSD-2-Clause"
+  },
+  "http_checks": {
+    "/index.html": 200,
+    "/app.js": 200,
+    "/vendor/leaflet.js": 200,
+    "/data/parks.geojson": 200,
+    "/data/hospitals.geojson": 200,
+    "/data/roads_major.geojson": 200,
+    "/data/not-exist.geojson": 404
+  },
+  "browser": {
+    "engine": "Microsoft Edge (headless=new)",
+    "dom_selftest": {
+      "ok": true,
+      "checks": {
+        "loaded": true,
+        "toggleParkLayer": true,
+        "toggleAllLayers": true,
+        "popups": true,
+        "parkPopup": true,
+        "hospitalPopup": true,
+        "layerControl": true,
+        "attribution": true,
+        "legend": true,
+        "basemapLayer": true,
+        "noErrors": true
+      },
+      "errors": []
+    },
+    "screenshot_size": [
+      1440,
+      900
+    ],
+    "offline_screenshot_size": [
+      1440,
+      900
+    ]
+  },
+  "geoserver_wms": {
+    "enabled_by_default": false,
+    "preview_only": true,
+    "executed": false,
+    "note": "步骤 4 依赖 1-11 预演环境的 GeoServer；本机未启动，页面默认关闭 WMS 叠加。"
+  },
+  "attribution": "© OpenStreetMap contributors（ODbL 1.0）; Leaflet BSD-2-Clause",
+  "checks_passed": 42,
+  "elapsed_sec": 5.2
+}

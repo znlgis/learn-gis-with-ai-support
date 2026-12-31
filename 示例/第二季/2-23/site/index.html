@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2-23 Cesium 三维演示：3D Tiles / 校园建筑 / glTF（教学样例）</title>
+  <!-- 联网前提：CesiumJS 通过 jsDelivr CDN 加载；离线时页面显示降级说明与预渲染图 -->
+  <link href="https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/Widgets/widgets.css" rel="stylesheet" />
+  <script>window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/';</script>
+  <script src="https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/Cesium.js"></script>
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #0b1220; color: #e2e8f0; font-family: 'Microsoft YaHei', 'SimHei', sans-serif; }
+    #cesiumContainer { position: absolute; inset: 0; }
+    #hud { position: absolute; top: 12px; left: 12px; z-index: 10; max-width: 520px; background: rgba(11, 18, 32, 0.86); border: 1px solid #334155; border-radius: 8px; padding: 12px 14px; font-size: 12px; line-height: 1.6; }
+    #hud h1 { font-size: 15px; margin: 0 0 6px 0; color: #7dd3fc; }
+    #hud .warn { color: #fbbf24; font-weight: bold; }
+    #hud .muted { color: #94a3b8; }
+    #hud ul { margin: 6px 0 0 18px; padding: 0; }
+    #status { position: absolute; bottom: 12px; left: 12px; z-index: 10; background: rgba(11, 18, 32, 0.86); border: 1px solid #334155; border-radius: 8px; padding: 8px 12px; font-size: 12px; max-width: 760px; }
+    #status .ok { color: #4ade80; } #status .err { color: #f87171; }
+    #fallback { position: absolute; inset: 0; z-index: 5; display: none; background: #0b1220; padding: 24px; box-sizing: border-box; overflow: auto; }
+    #fallback h2 { color: #fbbf24; }
+    #fallback img { max-width: 100%; border: 1px solid #334155; border-radius: 6px; margin-top: 8px; }
+    #fallback a { color: #7dd3fc; }
+  </style>
+</head>
+<body>
+  <div id="cesiumContainer"></div>
+  <div id="hud">
+    <h1>2-23 Cesium 三维演示（教学样例）</h1>
+    <div class="warn">建筑高度为估算，仅教学示意（由 building:levels 或默认 1.5 层 × 3 m 推算，非实测高度）</div>
+    <ul>
+      <li>3D Tiles：<code>dragon_low/medium/high.b3dm</code>（Stanford Dragon 样例，<b>非校园</b>，CC0）</li>
+      <li>校园建筑：<code>campus_buildings.geojson</code>（OSM 川大望江校区及周边 1,097 栋，ODbL 1.0）</li>
+      <li>glTF：<code>Box.glb</code>（Khronos 样例，CC BY 4.0，<b>非 BIM 成果</b>）</li>
+    </ul>
+    <div class="muted">本页需联网加载 Cesium CDN；请从仓库根用 <code>python -m http.server 8000</code> 访问，勿用 file:// 打开。数据均非成都/校园实测三维，仅作加载演示。</div>
+  </div>
+  <div id="status">初始化中…</div>
+  <div id="fallback">
+    <h2>Cesium CDN 未加载，已切换为离线降级视图</h2>
+    <p>本页的 CesiumJS 通过 jsDelivr CDN 加载（联网前提）。当前环境无法访问 CDN 或 WebGL 不可用，以下为 <code>run.py</code> 预渲染的教学示意图；完整三维交互需联网后在浏览器中打开。</p>
+    <p>数据核对摘要：3D Tiles 三级 geometricError 1 / 0.1 / 0；b3dm 44,960 / 269,432 / 4,475,008 字节；校园建筑 1,097 栋（151 个 name、20 个 building:levels、无 height）；LiDAR 782,682 点；DEM 108.85–118.78 m（主）/105.23–118.97 m（SMRF 对照）。</p>
+    <img src="../outputs/campus_3d_preview.png" alt="校园建筑估算体块预渲染图" />
+    <img src="../outputs/lidar_dem_compare.png" alt="两个 LiDAR DEM 对照图" />
+  </div>
+  <script>
+    const statusEl = document.getElementById('status');
+    const fallbackEl = document.getElementById('fallback');
+    const DATA = {
+      tileset: '../../../../数据/10_三维/3d_tiles_sample/tileset.json',
+      campus: '../../../../数据/10_三维/campus_buildings.geojson',
+      box: '../../../../数据/10_三维/gltf/Box.glb'
+    };
+    const log = (msg, cls = '') => { statusEl.innerHTML += (statusEl.innerHTML ? '<br>' : '') + `<span class="${cls}">${msg}</span>`; };
+    function showFallback(reason) {
+      fallbackEl.style.display = 'block';
+      log('降级：' + reason, 'err');
+    }
+    window.addEventListener('error', (e) => { log('脚本错误：' + e.message, 'err'); });
+    async function init() {
+      if (typeof Cesium === 'undefined') { showFallback('Cesium 未加载（可能无网络/CDN 不可达）'); return; }
+      try {
+        const viewer = new Cesium.Viewer('cesiumContainer', {
+          baseLayer: false,
+          baseLayerPicker: false,
+          geocoder: false,
+          homeButton: false,
+          sceneModePicker: false,
+          navigationHelpButton: false,
+          animation: false,
+          timeline: false,
+          fullscreenButton: false,
+          infoBox: false,
+          selectionIndicator: false,
+          creditContainer: document.createElement('div')
+        });
+        viewer.scene.backgroundColor = Cesium.Color.fromCssColorString('#0b1220');
+        viewer.scene.globe.show = true;
+        viewer.scene.globe.baseColor = Cesium.Color.fromCssColorString('#111827');
+        viewer.scene.skyBox.show = false;
+        viewer.scene.sun.show = false;
+        viewer.scene.moon.show = false;
+        viewer.cesiumWidget.creditContainer.style.display = 'none';
+
+        // 1) dragon 3D Tiles（Stanford Dragon 样例，非校园）
+        let tileset = null;
+        try {
+          tileset = await Cesium.Cesium3DTileset.fromUrl(DATA.tileset);
+          viewer.scene.primitives.add(tileset);
+          log('3D Tiles 已加载：dragon_low/medium/high.b3dm（LOD 1 / 0.1 / 0）', 'ok');
+        } catch (e) { log('3D Tiles 加载失败：' + e.message, 'err'); }
+
+        // 2) 校园建筑：按 building:levels 估算挤出（无 height 字段；空值用 1.5 层）
+        try {
+          const campus = await Cesium.GeoJsonDataSource.load(DATA.campus, { clampToGround: false });
+          viewer.dataSources.add(campus);
+          let extruded = 0, fallback = 0;
+          for (const entity of campus.entities.values) {
+            const p = entity.properties;
+            const raw = p && p['building:levels'] ? p['building:levels'].getValue() : undefined;
+            const levels = Number(raw);
+            const h = (Number.isFinite(levels) && levels > 0 ? levels : 1.5) * 3;
+            if (Number.isFinite(levels) && levels > 0) extruded++; else fallback++;
+            if (entity.polygon) {
+              entity.polygon.height = 0;
+              entity.polygon.extrudedHeight = h;
+              entity.polygon.material = Cesium.Color.fromCssColorString('#38bdf8').withAlpha(0.78);
+              entity.polygon.outline = true;
+              entity.polygon.outlineColor = Cesium.Color.fromCssColorString('#0f172a');
+            }
+          }
+          log(`校园建筑已加载：按 levels 估算 ${extruded} 栋，默认 1.5 层估算 ${fallback} 栋（高度为估算，仅教学示意）`, 'ok');
+          if (tileset) { viewer.zoomTo(tileset); }
+        } catch (e) { log('校园建筑加载失败：' + e.message, 'err'); }
+
+        // 3) Box.glb 样例（非 BIM 成果）
+        try {
+          const model = await Cesium.Model.fromGltfAsync({
+            url: DATA.box,
+            modelMatrix: Cesium.Transforms.eastNorthUpToFixedFrame(Cesium.Cartesian3.fromDegrees(104.085, 30.635, 30)),
+            scale: 30
+          });
+          viewer.scene.primitives.add(model);
+          log('glTF 已加载：Box.glb（Khronos 样例，非 BIM 成果）', 'ok');
+        } catch (e) { log('glTF 加载失败：' + e.message, 'err'); }
+
+        // 相机飞到校园建筑上空
+        viewer.camera.flyTo({
+          destination: Cesium.Cartesian3.fromDegrees(104.085, 30.635, 1800),
+          orientation: { heading: Cesium.Math.toRadians(0), pitch: Cesium.Math.toRadians(-55), roll: 0 },
+          duration: 1.5
+        });
+        window.__CESIUM_READY__ = true;
+        log('相机已定位到校园建筑上空（104.085, 30.635, 1800 m）', 'ok');
+      } catch (e) {
+        showFallback('初始化失败：' + e.message);
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  </script>
+</body>
+</html>

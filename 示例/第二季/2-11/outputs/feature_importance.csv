@@ -1,0 +1,10 @@
+feature,rf_importance_random,rf_importance_spatial
+B02_blue,0.114,0.1142
+B03_green,0.099,0.0996
+B04_red,0.0934,0.0932
+B08_nir,0.0945,0.0943
+B11_swir16,0.0974,0.0977
+B12_swir22,0.1101,0.1104
+NDVI,0.1464,0.1462
+NDWI,0.1406,0.1395
+NDBI,0.1046,0.1049

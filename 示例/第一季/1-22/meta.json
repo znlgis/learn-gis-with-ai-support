@@ -1,0 +1,60 @@
+{
+  "episode": "1-22",
+  "season": "第一季",
+  "title": "NDVI、NDWI、NDBI：遥感指数为什么算错",
+  "summary": "对 Sentinel-2 L2A 一景做 B11 最近邻重采样与 NDVI/NDWI/NDBI 计算，复现 clear 口径均值（0.4337/-0.4028/-0.0872）、五组排错实验，以及 SCL 与 WorldCover 交叉检查。",
+  "kind": [
+    "pipeline",
+    "data-audit",
+    "map",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第一季/1-22/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/b11_10m.tif",
+    "outputs/index_stats.csv",
+    "outputs/error_experiments.csv",
+    "outputs/worldcover_crosscheck.csv",
+    "outputs/scl_water_crosscheck.json",
+    "outputs/indices_preview.png",
+    "outputs/troubleshooting_table.md",
+    "ops/qgis_geolibre_indices_preflight.md"
+  ],
+  "data_used": [
+    "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+    "数据/03_遥感影像/s2_S2A_20230903_B11.tif",
+    "数据/03_遥感影像/s2_S2A_20230903_B12.tif",
+    "数据/03_遥感影像/s2_S2A_20230903_B08.tif",
+    "数据/03_遥感影像/s2_S2A_20230903_SCL.tif",
+    "数据/03_遥感影像/ndvi_2023_103.92.tif",
+    "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+    "数据/许可/Copernicus_Sentinel_license.txt",
+    "数据/许可/ESA_WorldCover_license.txt"
+  ],
+  "license": [
+    "Copernicus Sentinel-2 L2A（免费开放，需署名）",
+    "ESA WorldCover 2021 v200（CC BY 4.0）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "GDAL 3.13+（osgeo）",
+    "NumPy",
+    "matplotlib（中文字体 Microsoft YaHei/SimHei 等）"
+  ],
+  "unverified_external": [
+    "QGIS 栅格计算器出图（环境前提，未在本机实跑）",
+    "GeoLibre 界面出图（环境前提，未在本机实跑）"
+  ],
+  "steps_covered": [
+    "步骤 1：确认环境",
+    "步骤 2：核对网格并重采样 B11",
+    "步骤 3：核对单波段与堆栈波段顺序",
+    "步骤 4：跑三指数脚本（保存为 `indices.py`）",
+    "步骤 5：错误实验（至少做三种）",
+    "步骤 6：SCL 与 WorldCover 交叉检查",
+    "步骤 7（环境前提，需预演）：QGIS / GeoLibre 出图"
+  ],
+  "verified": true
+}

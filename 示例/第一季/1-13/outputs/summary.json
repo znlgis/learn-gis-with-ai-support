@@ -1,0 +1,302 @@
+{
+  "episode": "1-13",
+  "title": "GIS 数据一多就乱？先搭一个能交付的数据工程",
+  "generated_at": "2026-12-31T04:00:45",
+  "inventory": {
+    "topic_dirs": 11,
+    "all_dirs": 14,
+    "dirs": [
+      {
+        "directory": "01_全球底图",
+        "files": 1,
+        "bytes": 339968,
+        "aux_cache_files": 0,
+        "is_topic_dir": true
+      },
+      {
+        "directory": "02_城市OSM",
+        "files": 10,
+        "bytes": 6627146,
+        "aux_cache_files": 0,
+        "is_topic_dir": true
+      },
+      {
+        "directory": "03_遥感影像",
+        "files": 17,
+        "bytes": 105541228,
+        "aux_cache_files": 9,
+        "is_topic_dir": true
+      },
+      {
+        "directory": "04_DEM与地形",
+        "files": 7,
+        "bytes": 32533914,
+        "aux_cache_files": 5,
+        "is_topic_dir": true
+      },
+      {
+        "directory": "05_土地覆盖",
+        "files": 2,
+        "bytes": 462850,
+        "aux_cache_files": 1,
+        "is_topic_dir": true
+      },
+      {
+        "directory": "06_点云与无人机",
+        "files": 25,
+        "bytes": 20936742,
+        "aux_cache_files": 1,
+        "is_topic_dir": true
+      },
+      {
+        "directory": "07_测量控制点",
+        "files": 8,
+        "bytes": 1703357,
+        "aux_cache_files": 0,
+        "is_topic_dir": true
+      },
+      {
+        "directory": "08_夜间灯光与热红外",
+        "files": 11,
+        "bytes": 6640714,
+        "aux_cache_files": 4,
+        "is_topic_dir": true
+      },
+      {
+        "directory": "09_社会经济统计",
+        "files": 4,
+        "bytes": 206642,
+        "aux_cache_files": 0,
+        "is_topic_dir": true
+      },
+      {
+        "directory": "10_三维",
+        "files": 20,
+        "bytes": 10163106,
+        "aux_cache_files": 0,
+        "is_topic_dir": true
+      },
+      {
+        "directory": "11_地震事件",
+        "files": 3,
+        "bytes": 21470698,
+        "aux_cache_files": 0,
+        "is_topic_dir": true
+      },
+      {
+        "directory": "_staging",
+        "files": 10,
+        "bytes": 275874,
+        "aux_cache_files": 0,
+        "is_topic_dir": false
+      },
+      {
+        "directory": "_unused",
+        "files": 3,
+        "bytes": 156222,
+        "aux_cache_files": 0,
+        "is_topic_dir": false
+      },
+      {
+        "directory": "许可",
+        "files": 13,
+        "bytes": 3890,
+        "aux_cache_files": 0,
+        "is_topic_dir": false
+      }
+    ]
+  },
+  "manifest": {
+    "records": 123,
+    "datasets": 21,
+    "columns": [
+      "dataset_id",
+      "file_path",
+      "bytes",
+      "sha256",
+      "source",
+      "source_url",
+      "license",
+      "license_url",
+      "retrieved_at",
+      "crs_or_space",
+      "description"
+    ],
+    "bytes_sum": 206653841,
+    "bytes_sum_course_doc": 206653218,
+    "bytes_sum_diff": 623,
+    "missing": 0,
+    "bad_bytes": 0,
+    "sha256_checked": 123,
+    "sha256_failed": 0,
+    "crs_or_space_counts": {
+      "EPSG:32648": 26,
+      "n/a": 20,
+      "WGS84 EXIF GPS (Duluth MN, USA)": 18,
+      "EPSG:4326": 15,
+      "EPSG:4326 (NAD83), NAVD88 elevation; easting/northing NAD83 UTM 18N (EPSG:26918)": 8,
+      "see file": 8,
+      "3D Tiles local (root transform)": 8,
+      "glTF local": 6,
+      "see README": 4,
+      "EPSG:3857 (LAZ); EPSG:3857 DEMs": 4,
+      "Local planar coordinates (source .prj mislabels WGS84; do NOT map as lon/lat); EPSG:32617 used only for centroid/area derived columns": 4,
+      "n/a (CSV)": 2
+    },
+    "license_top": {
+      "Repository BSD 2-Clause (Piero Toffanin 2017); images not separately licensed": 18,
+      "Copernicus Sentinel Data Licence": 15,
+      "Public domain (USGS)": 14,
+      "see each file": 13,
+      "ODbL 1.0": 11,
+      "Public domain / CC0 1.0": 8,
+      "CC0 1.0": 8,
+      "CC BY 4.0 (Mapzen Terrain Tiles; SRTM public domain)": 7,
+      "see README": 4,
+      "GeoDa sample data: free for research/education; cite Anselin (1988)": 4
+    },
+    "disk_files_excl_aux": 139,
+    "unregistered": 16,
+    "aux_cache_files": 20
+  },
+  "crs_spot_check": {
+    "osm_layers": {
+      "roads": 7685,
+      "parks": 352,
+      "pois": 6942,
+      "water": 160,
+      "hospitals": 129,
+      "universities": 37
+    },
+    "parks_geometry_types_gpkg": {
+      "MultiPolygon": 352
+    },
+    "parks_geometry_types_geojson": {
+      "Polygon": 345,
+      "MultiPolygon": 7
+    },
+    "parks_named": 135,
+    "columbus_n": 49,
+    "columbus_bounds": [
+      5.8749,
+      10.7886,
+      11.2874,
+      14.7424
+    ],
+    "columbus_local_coords": true,
+    "natural_earth_layers": {
+      "land": 127,
+      "places": 243,
+      "rivers": 13,
+      "lakes": 24
+    },
+    "s2": {
+      "size": [
+        1640,
+        1290
+      ],
+      "bands": 6,
+      "pixel_size_m": [
+        10.0,
+        10.0
+      ],
+      "crs": "EPSG:32648",
+      "band_names": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "nodata": 0
+    }
+  },
+  "geoparquet": {
+    "file": "outputs/parks.geoparquet",
+    "source": "数据/02_城市OSM/parks.geojson",
+    "source_bytes": 195326,
+    "parquet_bytes": 95773,
+    "compression_ratio": 2.04,
+    "duckdb_read_parquet_rows": 352,
+    "columns": [
+      "osm_type",
+      "osm_id",
+      "name",
+      "leisure",
+      "access",
+      "opening_hours",
+      "area_m2",
+      "geometry",
+      "geometry_bbox"
+    ],
+    "geo_metadata_version": "1.1.0",
+    "geometry_encoding": "WKB",
+    "geometry_types": [
+      "Polygon",
+      "MultiPolygon"
+    ],
+    "bbox": [
+      103.9809478,
+      30.5937064,
+      104.1343759,
+      30.7482028
+    ],
+    "duckdb_st_read_ok": false,
+    "duckdb_st_read_error": "IO Error: Could not open GDAL dataset at: 示例/第一季/1-13/outputs/parks.geoparquet",
+    "note": "DuckDB 2.0.1 的 ST_Read 不能打开该 GeoParquet（GDAL 子集未带 Parquet 驱动）；用 read_parquet 读普通列 + geo 键元数据保留。"
+  },
+  "ai_audit": [
+    {
+      "id": "D1",
+      "ai_claim": "Columbus 文件标注 EPSG:4326，可直接叠加底图制作位置图。",
+      "verdict": "错误",
+      "evidence": "实际范围 X 5.8749–11.2874、Y 10.7886–14.7424，为局部平面坐标；只能用于教学统计。",
+      "correction": "数据字典标注：EPSG:4326 标签不成立于制图用途，仅作局部坐标，不可作位置图。"
+    },
+    {
+      "id": "D2",
+      "ai_claim": "OSM 数据是 CC0/公有领域，可自由使用无需署名。",
+      "verdict": "错误",
+      "evidence": "MANIFEST 中 osm_chengdu 的 license=ODbL 1.0（11 条 ODbL 记录），数据/许可/OSM_ODbL_notice.txt 明确署名要求。",
+      "correction": "OSM 为 ODbL 1.0，须署名 © OpenStreetMap contributors 并遵守 share-alike。"
+    },
+    {
+      "id": "D3",
+      "ai_claim": "parks 图层为 352 个 Polygon。",
+      "verdict": "不准确",
+      "evidence": "GPKG 中 parks 为 352 个 MultiPolygon；GeoJSON 副本为 {'Polygon': 345, 'MultiPolygon': 7}（Polygon 345 + MultiPolygon 7），同一数据在两种格式下几何类型不同。",
+      "correction": "写为“352 个面（GPKG：MultiPolygon×352；GeoJSON：Polygon 345 + MultiPolygon 7）”。"
+    },
+    {
+      "id": "D4",
+      "ai_claim": "S2 堆栈是 1640×1290、EPSG:32648、6 波段、10 m；反射率 = DN × 0.0001。",
+      "verdict": "正确（元数据可复核）",
+      "evidence": "gdalinfo：size=[1640, 1290]、bands=6、WKT 含 WGS 84 / UTM zone 48N、geoTransform=[392642.0278395305, 10.0, 0.0, 3399661.1896178434, 0.0, -10.0]；反射率换算来自 数据/03_遥感影像/README.md。",
+      "correction": "保留；补一句“0 为 NoData”。"
+    },
+    {
+      "id": "D5",
+      "ai_claim": "Columbus 的 area_km2 字段是街区真实面积，可直接用于计算密度。",
+      "verdict": "错误",
+      "evidence": "数据为局部坐标，area_km2/cx_m/cy_m 系误投影派生，无真实物理意义；数据说明与许可均注明不可当真实面积/距离。",
+      "correction": "数据字典标注“不可用于真实面积/距离计算”。"
+    },
+    {
+      "id": "D6",
+      "ai_claim": "数据目录里的 IO LULC 2018/2023 可以直接作为成都土地覆盖数据分析。",
+      "verdict": "错误",
+      "evidence": "两份 IO LULC 位于 数据/_unused/，文件名带 _UNUSED，且不在 MANIFEST 的 123 条登记中；交叉核对类别明显失真。",
+      "correction": "不进 MANIFEST、不进交付包；土地覆盖用 ESA WorldCover 2021。"
+    },
+    {
+      "id": "D7",
+      "ai_claim": "成都道路全量是 2081 条。",
+      "verdict": "错误（混淆图层）",
+      "evidence": "chengdu_osm.gpkg 的 roads=7685 条；roads_major.geojson 为 2081 条（另含 link 道路）。",
+      "correction": "明确写出“roads 7685 条；roads_major 2081 条（主次干道及 link）”。"
+    }
+  ],
+  "checks_passed": 23,
+  "elapsed_sec": 1.73
+}

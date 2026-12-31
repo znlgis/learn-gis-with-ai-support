@@ -1,0 +1,124 @@
+file_path,dataset_id,exists,bytes_manifest,bytes_actual,bytes_ok,sha256_ok,license,crs_or_space
+数据/01_全球底图/natural_earth_110m.gpkg,ne_110m,True,339968,339968,True,True,Public domain,EPSG:4326
+数据/02_城市OSM/chengdu_osm.gpkg,osm_chengdu,True,3403776,3403776,True,True,ODbL 1.0,EPSG:4326
+数据/02_城市OSM/hospitals.geojson,osm_chengdu,True,63021,63021,True,True,ODbL 1.0,EPSG:4326
+数据/02_城市OSM/parks.geojson,osm_chengdu,True,195326,195326,True,True,ODbL 1.0,EPSG:4326
+数据/02_城市OSM/pois.geojson,osm_chengdu,True,1749990,1749990,True,True,ODbL 1.0,EPSG:4326
+数据/02_城市OSM/qc_exercise/answer_key.csv,osm_qc,True,1241,1241,True,True,ODbL 1.0,n/a (CSV)
+数据/02_城市OSM/qc_exercise/parks_clean.geojson,osm_qc,True,22697,22697,True,True,ODbL 1.0,EPSG:4326
+数据/02_城市OSM/qc_exercise/parks_dirty.geojson,osm_qc,True,51555,51555,True,True,ODbL 1.0,EPSG:4326
+数据/02_城市OSM/roads_major.geojson,osm_chengdu,True,901132,901132,True,True,ODbL 1.0,EPSG:4326
+数据/02_城市OSM/universities.geojson,osm_chengdu,True,35802,35802,True,True,ODbL 1.0,EPSG:4326
+数据/02_城市OSM/water.geojson,osm_chengdu,True,202606,202606,True,True,ODbL 1.0,EPSG:4326
+数据/03_遥感影像/README.md,misc,True,2129,2129,True,True,see README,see README
+数据/03_遥感影像/ndvi_2019_103.92.tif,s2_ndvi_ts,True,5053768,5053768,True,True,Copernicus Sentinel Data Licence,EPSG:32648
+数据/03_遥感影像/ndvi_2019_2023_median.tif,s2_ndvi_ts,True,5002293,5002293,True,True,Copernicus Sentinel Data Licence,EPSG:32648
+数据/03_遥感影像/ndvi_2019_2023_stack.tif,s2_ndvi_ts,True,24745839,24745839,True,True,Copernicus Sentinel Data Licence,EPSG:32648
+数据/03_遥感影像/ndvi_2020_103.92.tif,s2_ndvi_ts,True,4988140,4988140,True,True,Copernicus Sentinel Data Licence,EPSG:32648
+数据/03_遥感影像/ndvi_2021_103.92.tif,s2_ndvi_ts,True,4920941,4920941,True,True,Copernicus Sentinel Data Licence,EPSG:32648
+数据/03_遥感影像/ndvi_2022_103.92.tif,s2_ndvi_ts,True,4974935,4974935,True,True,Copernicus Sentinel Data Licence,EPSG:32648
+数据/03_遥感影像/ndvi_2023_103.92.tif,s2_ndvi_ts,True,4744062,4744062,True,True,Copernicus Sentinel Data Licence,EPSG:32648
+数据/03_遥感影像/s2_S2A_20230903_B02.tif,s2_2023,True,4199389,4199389,True,True,Copernicus Sentinel Data Licence,EPSG:32648
+数据/03_遥感影像/s2_S2A_20230903_B03.tif,s2_2023,True,4190106,4190106,True,True,Copernicus Sentinel Data Licence,EPSG:32648
+数据/03_遥感影像/s2_S2A_20230903_B04.tif,s2_2023,True,4249829,4249829,True,True,Copernicus Sentinel Data Licence,EPSG:32648
+数据/03_遥感影像/s2_S2A_20230903_B08.tif,s2_2023,True,4439642,4439642,True,True,Copernicus Sentinel Data Licence,EPSG:32648
+数据/03_遥感影像/s2_S2A_20230903_B11.tif,s2_2023,True,1033237,1033237,True,True,Copernicus Sentinel Data Licence,EPSG:32648
+数据/03_遥感影像/s2_S2A_20230903_B12.tif,s2_2023,True,1036142,1036142,True,True,Copernicus Sentinel Data Licence,EPSG:32648
+数据/03_遥感影像/s2_S2A_20230903_SCL.tif,s2_2023,True,196828,196828,True,True,Copernicus Sentinel Data Licence,EPSG:32648
+数据/03_遥感影像/s2_S2A_20230903_TCI.tif,s2_2023,True,6625611,6625611,True,True,Copernicus Sentinel Data Licence,EPSG:32648
+数据/03_遥感影像/s2_l2a_20230903_stack.tif,s2_2023,True,25138337,25138337,True,True,"Copernicus Sentinel Data Licence (free/open, attribution)",EPSG:32648
+数据/04_DEM与地形/README.md,dem_srtm,True,1413,1413,True,True,CC BY 4.0 (Mapzen Terrain Tiles; SRTM public domain),EPSG:32648
+数据/04_DEM与地形/dem_chengdu_30m.tif,dem_srtm,True,5736628,5736628,True,True,CC BY 4.0 (Mapzen Terrain Tiles; SRTM public domain),EPSG:32648
+数据/04_DEM与地形/dem_dujiangyan_30m.tif,dem_srtm,True,6933905,6933905,True,True,CC BY 4.0 (Mapzen Terrain Tiles; SRTM public domain),EPSG:32648
+数据/04_DEM与地形/dem_sample_points.csv,dem_srtm,True,4780,4780,True,True,CC BY 4.0 (Mapzen Terrain Tiles; SRTM public domain),EPSG:32648
+数据/04_DEM与地形/hillshade_chengdu.tif,dem_srtm,True,1419503,1419503,True,True,CC BY 4.0 (Mapzen Terrain Tiles; SRTM public domain),EPSG:32648
+数据/04_DEM与地形/slope_chengdu.tif,dem_srtm,True,9155738,9155738,True,True,CC BY 4.0 (Mapzen Terrain Tiles; SRTM public domain),EPSG:32648
+数据/04_DEM与地形/slope_dujiangyan.tif,dem_srtm,True,9281947,9281947,True,True,CC BY 4.0 (Mapzen Terrain Tiles; SRTM public domain),EPSG:32648
+数据/05_土地覆盖/README.md,misc,True,1272,1272,True,True,see README,see README
+数据/05_土地覆盖/worldcover_2021_chengdu.tif,worldcover_2021,True,461578,461578,True,True,CC BY 4.0,EPSG:32648
+数据/06_点云与无人机/LICENSE_brighton_beach_BSD-2-Clause.txt,drone_brighton,True,1319,1319,True,True,BSD 2-Clause License (repo); images not separately licensed,n/a
+数据/06_点云与无人机/README.md,drone_lidar,True,5914,5914,True,True,see 数据/06_点云与无人机/README.md,n/a
+数据/06_点云与无人机/image_inventory.csv,drone_brighton,True,2382,2382,True,True,Repository BSD 2-Clause; images not separately licensed,n/a (CSV)
+数据/06_点云与无人机/images/DJI_0018.JPG,drone_brighton,True,631000,631000,True,True,Repository BSD 2-Clause (Piero Toffanin 2017); images not separately licensed,"WGS84 EXIF GPS (Duluth MN, USA)"
+数据/06_点云与无人机/images/DJI_0019.JPG,drone_brighton,True,650585,650585,True,True,Repository BSD 2-Clause (Piero Toffanin 2017); images not separately licensed,"WGS84 EXIF GPS (Duluth MN, USA)"
+数据/06_点云与无人机/images/DJI_0020.JPG,drone_brighton,True,682625,682625,True,True,Repository BSD 2-Clause (Piero Toffanin 2017); images not separately licensed,"WGS84 EXIF GPS (Duluth MN, USA)"
+数据/06_点云与无人机/images/DJI_0021.JPG,drone_brighton,True,695866,695866,True,True,Repository BSD 2-Clause (Piero Toffanin 2017); images not separately licensed,"WGS84 EXIF GPS (Duluth MN, USA)"
+数据/06_点云与无人机/images/DJI_0022.JPG,drone_brighton,True,699531,699531,True,True,Repository BSD 2-Clause (Piero Toffanin 2017); images not separately licensed,"WGS84 EXIF GPS (Duluth MN, USA)"
+数据/06_点云与无人机/images/DJI_0023.JPG,drone_brighton,True,676152,676152,True,True,Repository BSD 2-Clause (Piero Toffanin 2017); images not separately licensed,"WGS84 EXIF GPS (Duluth MN, USA)"
+数据/06_点云与无人机/images/DJI_0024.JPG,drone_brighton,True,519357,519357,True,True,Repository BSD 2-Clause (Piero Toffanin 2017); images not separately licensed,"WGS84 EXIF GPS (Duluth MN, USA)"
+数据/06_点云与无人机/images/DJI_0025.JPG,drone_brighton,True,497435,497435,True,True,Repository BSD 2-Clause (Piero Toffanin 2017); images not separately licensed,"WGS84 EXIF GPS (Duluth MN, USA)"
+数据/06_点云与无人机/images/DJI_0026.JPG,drone_brighton,True,541306,541306,True,True,Repository BSD 2-Clause (Piero Toffanin 2017); images not separately licensed,"WGS84 EXIF GPS (Duluth MN, USA)"
+数据/06_点云与无人机/images/DJI_0027.JPG,drone_brighton,True,556952,556952,True,True,Repository BSD 2-Clause (Piero Toffanin 2017); images not separately licensed,"WGS84 EXIF GPS (Duluth MN, USA)"
+数据/06_点云与无人机/images/DJI_0028.JPG,drone_brighton,True,542202,542202,True,True,Repository BSD 2-Clause (Piero Toffanin 2017); images not separately licensed,"WGS84 EXIF GPS (Duluth MN, USA)"
+数据/06_点云与无人机/images/DJI_0029.JPG,drone_brighton,True,507683,507683,True,True,Repository BSD 2-Clause (Piero Toffanin 2017); images not separately licensed,"WGS84 EXIF GPS (Duluth MN, USA)"
+数据/06_点云与无人机/images/DJI_0030.JPG,drone_brighton,True,431474,431474,True,True,Repository BSD 2-Clause (Piero Toffanin 2017); images not separately licensed,"WGS84 EXIF GPS (Duluth MN, USA)"
+数据/06_点云与无人机/images/DJI_0031.JPG,drone_brighton,True,506910,506910,True,True,Repository BSD 2-Clause (Piero Toffanin 2017); images not separately licensed,"WGS84 EXIF GPS (Duluth MN, USA)"
+数据/06_点云与无人机/images/DJI_0032.JPG,drone_brighton,True,581702,581702,True,True,Repository BSD 2-Clause (Piero Toffanin 2017); images not separately licensed,"WGS84 EXIF GPS (Duluth MN, USA)"
+数据/06_点云与无人机/images/DJI_0033.JPG,drone_brighton,True,533635,533635,True,True,Repository BSD 2-Clause (Piero Toffanin 2017); images not separately licensed,"WGS84 EXIF GPS (Duluth MN, USA)"
+数据/06_点云与无人机/images/DJI_0034.JPG,drone_brighton,True,486543,486543,True,True,Repository BSD 2-Clause (Piero Toffanin 2017); images not separately licensed,"WGS84 EXIF GPS (Duluth MN, USA)"
+数据/06_点云与无人机/images/DJI_0035.JPG,drone_brighton,True,522380,522380,True,True,Repository BSD 2-Clause (Piero Toffanin 2017); images not separately licensed,"WGS84 EXIF GPS (Duluth MN, USA)"
+数据/06_点云与无人机/lidar_dem.tif,lidar_potomac,True,146024,146024,True,True,Public domain (USGS),EPSG:3857 (LAZ); EPSG:3857 DEMs
+数据/06_点云与无人机/lidar_dem_smrf.tif,lidar_potomac,True,181610,181610,True,True,Public domain (USGS),EPSG:3857 (LAZ); EPSG:3857 DEMs
+数据/06_点云与无人机/lidar_plot.laz,lidar_potomac,True,5206629,5206629,True,True,Public domain (USGS),EPSG:3857 (LAZ); EPSG:3857 DEMs
+数据/06_点云与无人机/lidar_plot_raw.laz,lidar_potomac,True,5129526,5129526,True,True,Public domain (USGS),EPSG:3857 (LAZ); EPSG:3857 DEMs
+数据/07_测量控制点/LICENSE_NGS_CC0.txt,ngs_control,True,552,552,True,True,Public domain / CC0 1.0,"EPSG:4326 (NAD83), NAVD88 elevation; easting/northing NAD83 UTM 18N (EPSG:26918)"
+数据/07_测量控制点/README.md,ngs_control,True,9712,9712,True,True,Public domain / CC0 1.0,"EPSG:4326 (NAD83), NAVD88 elevation; easting/northing NAD83 UTM 18N (EPSG:26918)"
+数据/07_测量控制点/_source/arcgis_item_ngs_datasheets.json,ngs_control,True,6410,6410,True,True,Public domain / CC0 1.0,"EPSG:4326 (NAD83), NAVD88 elevation; easting/northing NAD83 UTM 18N (EPSG:26918)"
+数据/07_测量控制点/_source/ngs_datasheets_dc_downtown.geojson,ngs_control,True,1062137,1062137,True,True,Public domain / CC0 1.0,"EPSG:4326 (NAD83), NAVD88 elevation; easting/northing NAD83 UTM 18N (EPSG:26918)"
+数据/07_测量控制点/_source/ngs_service_metadata.json,ngs_control,True,4271,4271,True,True,Public domain / CC0 1.0,"EPSG:4326 (NAD83), NAVD88 elevation; easting/northing NAD83 UTM 18N (EPSG:26918)"
+数据/07_测量控制点/_source/query_info.json,ngs_control,True,646,646,True,True,Public domain / CC0 1.0,"EPSG:4326 (NAD83), NAVD88 elevation; easting/northing NAD83 UTM 18N (EPSG:26918)"
+数据/07_测量控制点/control_points.csv,ngs_control,True,222317,222317,True,True,Public domain / CC0 1.0,"EPSG:4326 (NAD83), NAVD88 elevation; easting/northing NAD83 UTM 18N (EPSG:26918)"
+数据/07_测量控制点/control_points.gpkg,ngs_control,True,397312,397312,True,True,Public domain / CC0 1.0,"EPSG:4326 (NAD83), NAVD88 elevation; easting/northing NAD83 UTM 18N (EPSG:26918)"
+数据/08_夜间灯光与热红外/README.md,landsat_st_b10,True,11010,11010,True,True,Public domain (USGS),see file
+数据/08_夜间灯光与热红外/chengdu_landsat_qa_pixel.tif,landsat_st_b10,True,7504,7504,True,True,Public domain (USGS),see file
+数据/08_夜间灯光与热红外/chengdu_landsat_st_b10.tif,landsat_st_b10,True,3586505,3586505,True,True,Public domain (USGS),EPSG:32648
+数据/08_夜间灯光与热红外/chengdu_landsat_st_b10_dn.tif,landsat_st_b10,True,980796,980796,True,True,Public domain (USGS),EPSG:32648
+数据/08_夜间灯光与热红外/chengdu_viirs_nightlight.tif,vnl_2023,True,2000511,2000511,True,True,CC BY 4.0,EPSG:4326
+数据/08_夜间灯光与热红外/metadata/LC09_L2SP_130039_20230415_20230428_02_T1_MTL.txt,landsat_st_b10,True,15260,15260,True,True,Public domain (USGS),see file
+数据/08_夜间灯光与热红外/metadata/earth_search_lowcloud_candidates.json,landsat_st_b10,True,1861,1861,True,True,Public domain (USGS),see file
+数据/08_夜间灯光与热红外/metadata/earth_search_query.json,landsat_st_b10,True,234,234,True,True,Public domain (USGS),see file
+数据/08_夜间灯光与热红外/metadata/landsat_st_b10_processing.json,landsat_st_b10,True,2486,2486,True,True,Public domain (USGS),see file
+数据/08_夜间灯光与热红外/metadata/landsat_stac_item.json,landsat_st_b10,True,31631,31631,True,True,Public domain (USGS),see file
+数据/08_夜间灯光与热红外/metadata/nightlight_viirs_processing.json,landsat_st_b10,True,2916,2916,True,True,Public domain (USGS),see file
+数据/09_社会经济统计/README.md,columbus,True,1739,1739,True,True,GeoDa sample data: free for research/education; cite Anselin (1988),Local planar coordinates (source .prj mislabels WGS84; do NOT map as lon/lat); EPSG:32617 used only for centroid/area derived columns
+数据/09_社会经济统计/columbus_neighborhoods.csv,columbus,True,7228,7228,True,True,GeoDa sample data: free for research/education; cite Anselin (1988),Local planar coordinates (source .prj mislabels WGS84; do NOT map as lon/lat); EPSG:32617 used only for centroid/area derived columns
+数据/09_社会经济统计/columbus_neighborhoods.geojson,columbus,True,66603,66603,True,True,GeoDa sample data: free for research/education; cite Anselin (1988),Local planar coordinates (source .prj mislabels WGS84; do NOT map as lon/lat); EPSG:32617 used only for centroid/area derived columns
+数据/09_社会经济统计/columbus_neighborhoods.gpkg,columbus,True,131072,131072,True,True,GeoDa sample data: free for research/education; cite Anselin (1988),Local planar coordinates (source .prj mislabels WGS84; do NOT map as lon/lat); EPSG:32617 used only for centroid/area derived columns
+数据/10_三维/3d_tiles_sample/INSTRUCTIONS.md,cesium_3d_sample,True,1117,1117,True,True,CC0 1.0,3D Tiles local (root transform)
+数据/10_三维/3d_tiles_sample/README.md,cesium_3d_sample,True,488,488,True,True,CC0 1.0,3D Tiles local (root transform)
+数据/10_三维/3d_tiles_sample/REPO_README.md,cesium_3d_sample,True,2349,2349,True,True,CC0 1.0,3D Tiles local (root transform)
+数据/10_三维/3d_tiles_sample/dragon_high.b3dm,cesium_3d_sample,True,4475008,4475008,True,True,CC0 1.0,3D Tiles local (root transform)
+数据/10_三维/3d_tiles_sample/dragon_low.b3dm,cesium_3d_sample,True,44960,44960,True,True,CC0 1.0,3D Tiles local (root transform)
+数据/10_三维/3d_tiles_sample/dragon_medium.b3dm,cesium_3d_sample,True,269432,269432,True,True,CC0 1.0,3D Tiles local (root transform)
+数据/10_三维/3d_tiles_sample/screenshot/screenshot.gif,cesium_3d_sample,True,4450626,4450626,True,True,CC0 1.0,3D Tiles local (root transform)
+数据/10_三维/3d_tiles_sample/tileset.json,cesium_3d_sample,True,1735,1735,True,True,CC0 1.0,3D Tiles local (root transform)
+数据/10_三维/ODbL-1.0.txt,campus_osm,True,51176,51176,True,True,see 数据/10_三维/README.md,n/a
+数据/10_三维/OSM_copyright.txt,campus_osm,True,21375,21375,True,True,see 数据/10_三维/README.md,n/a
+数据/10_三维/README.md,campus_osm,True,4148,4148,True,True,see 数据/10_三维/README.md,n/a
+数据/10_三维/campus_buildings.geojson,campus_osm,True,689955,689955,True,True,ODbL 1.0,EPSG:4326
+数据/10_三维/gltf/Box.glb,gltf_box,True,1664,1664,True,True,CC BY 4.0 (Cesium),glTF local
+数据/10_三维/gltf/Box_LICENSE.md,gltf_box,True,771,771,True,True,CC BY 4.0 (Cesium),glTF local
+数据/10_三维/gltf/Box_README.md,gltf_box,True,898,898,True,True,CC BY 4.0 (Cesium),glTF local
+数据/10_三维/gltf/CC-BY-4.0.txt,gltf_box,True,18657,18657,True,True,CC BY 4.0 / SCEA 1.0 (per file),n/a
+数据/10_三维/gltf/Duck.glb,gltf_duck,True,120484,120484,True,True,SCEA Shared Source License 1.0 (model); docs CC BY 4.0,glTF local
+数据/10_三维/gltf/Duck_LICENSE.md,gltf_duck,True,681,681,True,True,SCEA Shared Source License 1.0 (model); docs CC BY 4.0,glTF local
+数据/10_三维/gltf/Duck_README.md,gltf_duck,True,855,855,True,True,SCEA Shared Source License 1.0 (model); docs CC BY 4.0,glTF local
+数据/10_三维/gltf/SCEA.txt,gltf_box,True,6727,6727,True,True,CC BY 4.0 / SCEA 1.0 (per file),n/a
+数据/11_地震事件/README.md,usgs_quakes,True,1289,1289,True,True,Mirror MIT; underlying USGS data public domain,EPSG:4326
+数据/11_地震事件/usgs_earthquakes_2015_2024_m45.csv,usgs_quakes,True,7383265,7383265,True,True,Mirror MIT; underlying USGS data public domain,EPSG:4326
+数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg,usgs_quakes,True,14086144,14086144,True,True,Mirror MIT; underlying USGS data public domain,EPSG:4326
+数据/README.md,misc,True,11633,11633,True,True,see README,see README
+数据/数据字典.md,misc,True,11953,11953,True,True,see README,see README
+数据/许可/Brighton_Beach_drone_notice.txt,licenses,True,590,590,True,True,see each file,n/a
+数据/许可/Cesium_3D_Tiles_Samples_license.txt,licenses,True,209,209,True,True,see each file,n/a
+数据/许可/Copernicus_Sentinel_license.txt,licenses,True,412,412,True,True,see each file,n/a
+数据/许可/ESA_WorldCover_license.txt,licenses,True,336,336,True,True,see each file,n/a
+数据/许可/GeoDa_Columbus_notice.txt,licenses,True,214,214,True,True,see each file,n/a
+数据/许可/Khronos_glTF_notice.txt,licenses,True,247,247,True,True,see each file,n/a
+数据/许可/Mapzen_SRTM_license.txt,licenses,True,369,369,True,True,see each file,n/a
+数据/许可/NOAA_NGS_license.txt,licenses,True,245,245,True,True,see each file,n/a
+数据/许可/NaturalEarth_terms.txt,licenses,True,129,129,True,True,see each file,n/a
+数据/许可/OSM_ODbL_notice.txt,licenses,True,256,256,True,True,see each file,n/a
+数据/许可/USGS_Landsat_license.txt,licenses,True,436,436,True,True,see each file,n/a
+数据/许可/USGS_earthquake_notice.txt,licenses,True,226,226,True,True,see each file,n/a
+数据/许可/VIIRS_VNL_V2_license.txt,licenses,True,221,221,True,True,see each file,n/a

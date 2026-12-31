@@ -1,0 +1,7 @@
+weight_set,label,p90_threshold,high_suitability_pixels,high_suitability_share_pct,jaccard_top10,spearman_score
+base,基准 0.25/0.25/0.30/0.20,74.75,226216,10.69,,
+terrain_first,地形优先 0.50/0.15/0.20/0.15,81.75,253146,11.97,,
+access_first,可达优先 0.15/0.20/0.50/0.15,77.5,258428,12.22,,
+base vs terrain_first,Jaccard(top10%) / Spearman(full),,,,0.6566,0.8667
+base vs access_first,Jaccard(top10%) / Spearman(full),,,,0.632,0.8674
+terrain_first vs access_first,Jaccard(top10%) / Spearman(full),,,,0.4617,0.6518

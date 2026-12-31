@@ -1,0 +1,20 @@
+{
+  "source": "数据/04_DEM与地形/dem_chengdu_30m.tif",
+  "output": "outputs/pipeline/processed/dem_wgs84.tif",
+  "target_crs": "EPSG:4326",
+  "resampling": "bilinear",
+  "stats": {
+    "width": 1736,
+    "height": 1185,
+    "bands": 1,
+    "epsg": 4326,
+    "nodata": -9999.0,
+    "dtype": "Float32",
+    "size_bytes": 4110581,
+    "valid_ratio": 0.981648,
+    "min_m": 483.623,
+    "max_m": 544.787,
+    "mean_m": 508.866
+  },
+  "note": "统计由 gdal.Warp 输出后独立读取像元计算；重投影后像素单位为度，不可当米用。"
+}

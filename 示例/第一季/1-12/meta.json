@@ -1,0 +1,48 @@
+{
+  "episode": "1-12",
+  "season": "第一季",
+  "title": "不会前端也能做 WebGIS？用 100 行 HTML 做出能点、能开关的最小地图",
+  "summary": "本地部署 Leaflet 1.9.4 与三个课程 GeoJSON 的最小 WebGIS，自检 HTTP 响应并用 Edge 无头真实渲染截图、验证图层开关与弹窗。",
+  "kind": [
+    "webgis",
+    "map",
+    "frontend"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第一季/1-12/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/webgis_screenshot.png",
+    "outputs/webgis_screenshot_offline.png",
+    "outputs/local_server_log.txt"
+  ],
+  "data_used": [
+    "数据/02_城市OSM/parks.geojson",
+    "数据/02_城市OSM/hospitals.geojson",
+    "数据/02_城市OSM/roads_major.geojson",
+    "数据/许可/OSM_ODbL_notice.txt"
+  ],
+  "license": [
+    "© OpenStreetMap contributors（ODbL 1.0）",
+    "Leaflet 1.9.4（BSD-2-Clause）",
+    "OSM 底图瓦片 © OpenStreetMap contributors"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "geopandas",
+    "Pillow",
+    "Chromium 系浏览器（Edge/Chrome，自动查找或用 EXAMPLE_BROWSER 指定；无头自检与截图必需）",
+    "联网（仅 OSM 底图，可离线降级）"
+  ],
+  "unverified_external": [
+    "GeoServer（步骤 4 WMS/WFS 叠加）"
+  ],
+  "steps_covered": [
+    "步骤 1：核对数据与字段（已实测）",
+    "步骤 2：搭建目录与本地服务（已实测）",
+    "步骤 3：最小页面（浏览器实测）",
+    "步骤 4（需预演）：接入 GeoServer WMS/WFS",
+    "步骤 5：排错检查清单（已实测可复现）"
+  ],
+  "verified": true
+}

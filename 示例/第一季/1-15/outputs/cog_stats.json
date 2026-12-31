@@ -1,0 +1,138 @@
+{
+  "stack_check": {
+    "driver": "GTiff",
+    "size": [
+      1640,
+      1290
+    ],
+    "layout": "COG",
+    "compression": "DEFLATE",
+    "block": [
+      512,
+      512
+    ],
+    "overviews": [
+      [
+        820,
+        645
+      ],
+      [
+        410,
+        322
+      ]
+    ],
+    "bands": 6,
+    "band_names": "B02_blue,B03_green,B04_red,B08_nir,B11_swir16,B12_swir22",
+    "epsg": 32648,
+    "bytes": 25138337,
+    "origin": [
+      392642.0278395305,
+      10.0,
+      0.0
+    ],
+    "pixel_size": [
+      10.0,
+      -10.0
+    ]
+  },
+  "cog_check": {
+    "file": "outputs/b08_cog.tif",
+    "bytes": 4439950,
+    "source_bytes": 4439642,
+    "driver": "GTiff",
+    "size": [
+      1640,
+      1290
+    ],
+    "layout": "COG",
+    "compression": "DEFLATE",
+    "predictor": "2",
+    "block": [
+      512,
+      512
+    ],
+    "overviews": [
+      [
+        820,
+        645
+      ],
+      [
+        410,
+        322
+      ]
+    ],
+    "stats": {
+      "shape": [
+        1290,
+        1640
+      ],
+      "min": 47,
+      "max": 16776,
+      "valid_min": 47,
+      "valid_max": 16776,
+      "valid_mean": 2551.894,
+      "valid_pixels": 2115600,
+      "nodata": 0.0
+    },
+    "source_stats": {
+      "shape": [
+        1290,
+        1640
+      ],
+      "min": 47,
+      "max": 16776,
+      "valid_min": 47,
+      "valid_max": 16776,
+      "valid_mean": 2551.894,
+      "valid_pixels": 2115600,
+      "nodata": 0.0
+    },
+    "arrays_equal_to_source": true
+  },
+  "window_stats": {
+    "srcWin": [
+      700,
+      500,
+      200,
+      200
+    ],
+    "band": "B08 (band 4)",
+    "shape": [
+      200,
+      200
+    ],
+    "min": 390,
+    "max": 6047,
+    "mean_nonzero": 2186.1,
+    "full_min": 47,
+    "full_max": 16776,
+    "full_valid_mean": 2551.9,
+    "full_valid_mean_reflectance": 0.2552
+  },
+  "range_demo": {
+    "success": true,
+    "note": "本机自建 HTTP Range 服务 + GDAL /vsicurl/，等价演示“只取需要的字节范围”；不是云端部署，也不依赖外网",
+    "range_probe": {
+      "status": 206,
+      "bytes": 1024,
+      "content_range": "bytes 0-1023/4439950"
+    },
+    "vsicurl_size": [
+      1640,
+      1290
+    ],
+    "vsicurl_window_shape": [
+      200,
+      200
+    ],
+    "vsicurl_window_min": 390,
+    "vsicurl_window_max": 6047,
+    "vsicurl_window_mean": 2186.1,
+    "server_stats": {
+      "requests": 5,
+      "range_requests": 4,
+      "bytes_sent": 848809,
+      "status_206": 4
+    }
+  }
+}

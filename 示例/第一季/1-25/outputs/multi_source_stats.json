@@ -1,0 +1,118 @@
+{
+  "common_grid": {
+    "epsg": 32648,
+    "bounds": [
+      385230,
+      3389370,
+      400230,
+      3404370
+    ],
+    "size": [
+      1000,
+      1000
+    ],
+    "pixel_m": 15,
+    "viirs_resampling": "bilinear",
+    "s2_resampling": "near"
+  },
+  "warped_means": {
+    "viirs_on_landsat": 145.267,
+    "viirs_original": 75.287,
+    "b04_on_landsat": 305.17,
+    "b08_on_landsat": 984.321
+  },
+  "st_b10": {
+    "min": 299.427,
+    "max": 329.285,
+    "mean": 309.582,
+    "mean_celsius": 36.43,
+    "formula": "K = DN * 0.00341802 + 149.0",
+    "recalc_max_abs_diff": 4.1087,
+    "recalc_mean_abs_diff": 0.1485,
+    "note": "ST_B10 为地表亮度温度（未做发射率校正），不是 LST，也不是气温；4.109 K 差值来自 30m→15m 重采样顺序差异"
+  },
+  "qa": {
+    "unique": {
+      "21824": 999728,
+      "21952": 272
+    },
+    "clear_all": true,
+    "water_px": 272
+  },
+  "viirs_vs_k": {
+    "common_px": 1000000,
+    "pearson_r": 0.241,
+    "quartile_edges": [
+      0.0,
+      77.8,
+      126.2,
+      191.3,
+      675.3
+    ],
+    "bins": [
+      {
+        "bin": 1,
+        "viirs_min": 0.0,
+        "viirs_max": 77.8,
+        "n": 250000,
+        "k_mean": 307.95,
+        "c_mean": 34.8
+      },
+      {
+        "bin": 2,
+        "viirs_min": 77.8,
+        "viirs_max": 126.2,
+        "n": 250000,
+        "k_mean": 309.76,
+        "c_mean": 36.61
+      },
+      {
+        "bin": 3,
+        "viirs_min": 126.2,
+        "viirs_max": 191.3,
+        "n": 250000,
+        "k_mean": 310.27,
+        "c_mean": 37.12
+      },
+      {
+        "bin": 4,
+        "viirs_min": 191.3,
+        "viirs_max": 675.3,
+        "n": 250000,
+        "k_mean": 310.35,
+        "c_mean": 37.2
+      }
+    ],
+    "k_top5": {
+      "k_top5_mean": 316.66,
+      "k_top5_viirs_mean": 170.1,
+      "k_bottom5_mean": 304.69,
+      "k_bottom5_viirs_mean": 88.1
+    },
+    "note": "r 为弱正相关，受建成区/水体/裸地混合影响，不能外推因果"
+  },
+  "ndvi_vs_k": {
+    "overlap_px": 347116,
+    "ndvi_mean": 0.508,
+    "pearson_r": -0.385,
+    "note": "仅 S2 与 Landsat 15km 窗口重叠且 NDVI 有效、K>0 的 347,116 像元（约 16.4% 窗口），不代表整个成都"
+  },
+  "checks_passed": [
+    "VIIRS 元数据与统计",
+    "ST_B10 元数据与统计",
+    "DN 元数据与统计",
+    "QA 计数/位校验",
+    "三条 Warp 落盘 1000×1000 公共网格",
+    "viirs_on_landsat NoData 与均值检查",
+    "K 299.427–329.285/309.582/36.43℃",
+    "DN→K 差值 4.109/0.1485",
+    "corr(VIIRS,K)=0.241",
+    "四分位亮温 307.95/309.76/310.27/310.35 K",
+    "top5/bottom5 极值",
+    "S2 重叠 347,116/0.508/-0.385",
+    "PDAL 782,682 点与范围",
+    "lidar_dem 191×196/有效 53.6%",
+    "campus 1,097 Polygon/151 name/20 levels/无 height",
+    "glTF 与 Dragon 3D Tiles 样例"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "episode": "1-24",
+  "season": "第一季",
+  "title": "变化检测与时序遥感",
+  "summary": "读取 2019–2023 年 NDVI 五波段堆栈与中值、WorldCover，复现逐年统计、两两差值、OLS 趋势、中值对照与分层统计，输出 2.1 MB 图表与报告，并强调单景年度值不是严格变化检测；并逐个核对 2019–2023 五个单年 NDVI 文件网格一致、2023 单年与堆栈 Band5 逐像元一致。",
+  "kind": [
+    "pipeline",
+    "data-audit",
+    "map",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第一季/1-24/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/yearly_stats.csv",
+    "outputs/pairwise_change.csv",
+    "outputs/adjacent_corr.csv",
+    "outputs/strata_stats.csv",
+    "outputs/ndvi_timeseries.png",
+    "outputs/ndvi_change_trend.png",
+    "outputs/ndvi_delta_hist.png",
+    "outputs/timeseries_report.md",
+    "ops/qgis_geolibre_timeseries_preflight.md"
+  ],
+  "data_used": [
+    "数据/03_遥感影像/ndvi_2019_2023_stack.tif",
+    "数据/03_遥感影像/ndvi_2019_2023_median.tif",
+    "数据/03_遥感影像/ndvi_2023_103.92.tif",
+    "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+    "数据/许可/Copernicus_Sentinel_license.txt",
+    "数据/许可/ESA_WorldCover_license.txt",
+    "数据/03_遥感影像/ndvi_2019_103.92.tif",
+    "数据/03_遥感影像/ndvi_2020_103.92.tif",
+    "数据/03_遥感影像/ndvi_2021_103.92.tif",
+    "数据/03_遥感影像/ndvi_2022_103.92.tif"
+  ],
+  "license": [
+    "Copernicus Sentinel-2 L2A（免费开放，需署名）",
+    "ESA WorldCover 2021 v200（CC BY 4.0）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "GDAL 3.13+（osgeo）",
+    "NumPy",
+    "matplotlib（中文字体 Microsoft YaHei/SimHei 等）"
+  ],
+  "unverified_external": [
+    "QGIS 时间管理器（环境前提，未在本机实跑）",
+    "GeoLibre 时序图层（环境前提，未在本机实跑）"
+  ],
+  "steps_covered": [
+    "步骤 1（环境前提）：确认堆栈元数据",
+    "步骤 2：逐年统计 + 两两差值 + OLS 趋势（保存为 `ndvi_ts.py`）",
+    "步骤 3：中值对照",
+    "步骤 4：WorldCover 分层对齐与统计",
+    "步骤 5（环境前提，需预演）：QGIS 时间管理器 / GeoLibre 时序图层"
+  ],
+  "verified": true
+}

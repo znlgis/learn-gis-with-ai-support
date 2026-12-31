@@ -1,0 +1,7 @@
+kind,level,geometricError,uri,refine,has_transform
+tileset_level,root,1.0,dragon_low.b3dm,REPLACE,True
+tileset_level,child,0.1,dragon_medium.b3dm,,
+tileset_level,grandchild,0.0,dragon_high.b3dm,,
+b3dm_header,,,,,
+b3dm_header,,,,,
+b3dm_header,,,,,

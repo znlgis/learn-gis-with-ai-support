@@ -1,0 +1,16 @@
+{
+  "config": "pipeline/config_20m.json",
+  "s2_clip_stats": {
+    "width": 400,
+    "height": 300,
+    "bands": 6,
+    "epsg": 32648,
+    "nodata": 0.0,
+    "dtype": "UInt16",
+    "size_bytes": 1065587,
+    "valid_ratio": 1.0,
+    "expected_width": 400,
+    "expected_height": 300
+  },
+  "note": "20 m 重采样为可选项；仅保留规格校验结果，栅格体量大不纳入交付。"
+}

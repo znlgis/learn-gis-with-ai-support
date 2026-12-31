@@ -1,0 +1,35 @@
+{
+  "valid_styles": [
+    {
+      "file": "sld/parks.sld",
+      "layer": "parks",
+      "valid": true,
+      "xml_namespace": "http://www.opengis.net/sld",
+      "title": "Parks Orange",
+      "css_parameters": 4,
+      "colors": [
+        "#f59e0b",
+        "#92400e"
+      ]
+    },
+    {
+      "file": "sld/roads_major.sld",
+      "layer": "roads_major",
+      "valid": true,
+      "xml_namespace": "http://www.opengis.net/sld",
+      "title": "Roads Major",
+      "css_parameters": 8,
+      "colors": [
+        "#dc2626",
+        "#ea580c",
+        "#f59e0b",
+        "#64748b"
+      ]
+    }
+  ],
+  "invalid_example": {
+    "file": "sld/invalid_missing_namespace.sld",
+    "expected_fail": true,
+    "detected_error": "根元素缺少 SLD 命名空间：StyledLayerDescriptor"
+  }
+}

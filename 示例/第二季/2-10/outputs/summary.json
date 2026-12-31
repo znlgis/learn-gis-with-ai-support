@@ -1,0 +1,305 @@
+{
+  "episode": "2-10",
+  "title": "空间建模：CA/Markov 推演与医院选址",
+  "ndvi_stack": {
+    "bands": 5,
+    "height": 1008,
+    "width": 1159,
+    "cell_m": 10,
+    "crs": "EPSG:32648",
+    "aoi_pixels": 1168272
+  },
+  "raster_storage": {
+    "ndvi_trend.tif": "Int16, slope*1000, nodata=-32768, restore /1000",
+    "ca_2028_state.tif": "Float32 state 0/1/2, nodata=-1",
+    "ca_instability.tif": "Float32 changed_steps/5, nodata=-1"
+  },
+  "yearly": [
+    {
+      "year": 2019,
+      "valid_frac": 1.0,
+      "mean_ndvi": 0.3874,
+      "nodata_pixels": 0
+    },
+    {
+      "year": 2020,
+      "valid_frac": 0.9888,
+      "mean_ndvi": 0.3303,
+      "nodata_pixels": 13084
+    },
+    {
+      "year": 2021,
+      "valid_frac": 0.9694,
+      "mean_ndvi": 0.3678,
+      "nodata_pixels": 35764
+    },
+    {
+      "year": 2022,
+      "valid_frac": 1.0,
+      "mean_ndvi": 0.3419,
+      "nodata_pixels": 0
+    },
+    {
+      "year": 2023,
+      "valid_frac": 0.9269,
+      "mean_ndvi": 0.4058,
+      "nodata_pixels": 85348
+    }
+  ],
+  "valid_all_pixels": 1041264,
+  "valid_all_pct": 89.13,
+  "state_shares": [
+    {
+      "year": 2019,
+      "valid_pixels": 1168272,
+      "share_state0": 26.39,
+      "share_state1": 39.92,
+      "share_state2": 33.69
+    },
+    {
+      "year": 2020,
+      "valid_pixels": 1155188,
+      "share_state0": 31.89,
+      "share_state1": 45.0,
+      "share_state2": 23.11
+    },
+    {
+      "year": 2021,
+      "valid_pixels": 1132508,
+      "share_state0": 28.57,
+      "share_state1": 41.11,
+      "share_state2": 30.32
+    },
+    {
+      "year": 2022,
+      "valid_pixels": 1168272,
+      "share_state0": 27.47,
+      "share_state1": 49.43,
+      "share_state2": 23.11
+    },
+    {
+      "year": 2023,
+      "valid_pixels": 1082924,
+      "share_state0": 24.13,
+      "share_state1": 39.22,
+      "share_state2": 36.65
+    },
+    {
+      "year": "valid_all(2019-2023)",
+      "valid_pixels": 1041264,
+      "share_state0": 26.3,
+      "share_state1": 39.1,
+      "share_state2": 34.6
+    }
+  ],
+  "markov": {
+    "first_last_counts": [
+      [
+        170839,
+        80421,
+        22571
+      ],
+      [
+        53562,
+        255822,
+        97721
+      ],
+      [
+        27532,
+        67374,
+        265422
+      ]
+    ],
+    "first_last_prob": [
+      [
+        0.6239,
+        0.2937,
+        0.0824
+      ],
+      [
+        0.1316,
+        0.6284,
+        0.24
+      ],
+      [
+        0.0764,
+        0.187,
+        0.7366
+      ]
+    ],
+    "yearly_pooled_counts": [
+      [
+        875535,
+        267391,
+        39096
+      ],
+      [
+        208775,
+        1280126,
+        313611
+      ],
+      [
+        75814,
+        251507,
+        853201
+      ]
+    ],
+    "yearly_pooled_prob": [
+      [
+        0.7407,
+        0.2262,
+        0.0331
+      ],
+      [
+        0.1158,
+        0.7102,
+        0.174
+      ],
+      [
+        0.0642,
+        0.213,
+        0.7227
+      ]
+    ],
+    "low_to_high_2019_2023_pct": 8.24,
+    "high_to_low_2019_2023_pct": 7.64,
+    "rows_sum_to_1": true
+  },
+  "trend": {
+    "mean_slope_per_year": 0.00333,
+    "valid_pct": 100.0,
+    "greening_pct_gt_0.01": 41.8,
+    "browning_pct_lt_-0.01": 30.01,
+    "flat_pct_abs_le_0.01": 28.19,
+    "p05": -0.0767,
+    "p50": 0.0044,
+    "p95": 0.0766
+  },
+  "ca": {
+    "seed": 20261227,
+    "steps": 5,
+    "rules": [
+      "R1 按当前状态行概率抽样候选",
+      "R2 候选=当前或3x3邻域高绿度比例>=0.5则接受",
+      "R3 水体像元冻结不转换"
+    ],
+    "neighborhood": "3x3",
+    "water_frozen": true,
+    "step_records": [
+      {
+        "step": 1,
+        "year": 2024,
+        "changed_pixels": 100398,
+        "low_pct": 27.05,
+        "mid_pct": 44.69,
+        "high_pct": 28.26
+      },
+      {
+        "step": 2,
+        "year": 2025,
+        "changed_pixels": 84535,
+        "low_pct": 28.62,
+        "mid_pct": 47.55,
+        "high_pct": 23.83
+      },
+      {
+        "step": 3,
+        "year": 2026,
+        "changed_pixels": 62892,
+        "low_pct": 29.51,
+        "mid_pct": 49.15,
+        "high_pct": 21.34
+      },
+      {
+        "step": 4,
+        "year": 2027,
+        "changed_pixels": 45791,
+        "low_pct": 30.05,
+        "mid_pct": 50.12,
+        "high_pct": 19.83
+      },
+      {
+        "step": 5,
+        "year": 2028,
+        "changed_pixels": 34270,
+        "low_pct": 30.39,
+        "mid_pct": 50.79,
+        "high_pct": 18.82
+      }
+    ],
+    "reproducible": true,
+    "changed_pixels_total": 230835
+  },
+  "hospital": {
+    "hospitals_total": 129,
+    "hospitals_area_ha": 241.9,
+    "parks_total": 352,
+    "parks_area_ha": 1344.5,
+    "parks_centroid_within_aoi": 106,
+    "parks_intersecting_aoi": 111,
+    "aoi_hospitals_centroid_inside": 36,
+    "raster_hits_pixels": 35,
+    "coverage_pct": {
+      "1000m": 50.77,
+      "2000m": 75.84,
+      "3000m": 89.5
+    },
+    "distance_p50_p90_p99_max_m": [
+      984.0,
+      3041.0,
+      4229.0,
+      5191.0
+    ],
+    "candidate_sites": [
+      {
+        "order": 1,
+        "row": 570,
+        "col": 150,
+        "x_utm48n": 397992.1,
+        "y_utm48n": 3392256.2,
+        "new_pixels_2km": 99938,
+        "cum_coverage_pct_2km": 84.39,
+        "gain_pct_points": 8.55
+      },
+      {
+        "order": 2,
+        "row": 170,
+        "col": 170,
+        "x_utm48n": 398192.1,
+        "y_utm48n": 3396256.2,
+        "new_pixels_2km": 93497,
+        "cum_coverage_pct_2km": 92.39,
+        "gain_pct_points": 8.0
+      },
+      {
+        "order": 3,
+        "row": 30,
+        "col": 470,
+        "x_utm48n": 401192.1,
+        "y_utm48n": 3397656.2,
+        "new_pixels_2km": 43215,
+        "cum_coverage_pct_2km": 96.09,
+        "gain_pct_points": 3.7
+      }
+    ],
+    "greedy_radius_m": 2000,
+    "objective_note": "贪心最大覆盖=效率目标；未考虑公平（如低覆盖人群/脆弱区优先），直线距离≠路网时间/急救到达时间。"
+  },
+  "checks": {
+    "valid_all_1041264": true,
+    "valid_pct_89.13": true,
+    "markov_matrix_matches": true,
+    "rows_sum_to_1": true,
+    "low_to_high_8.24": true,
+    "trend_mean_0.00333": true,
+    "coverage_50.77_75.84_89.50": true,
+    "aoi_hospitals_36": true,
+    "ca_reproducible": true
+  },
+  "boundary_notes": [
+    "年度 NDVI 为 7–9 月单景，受物候、残余云/阴影影响；低 NDVI ≠ 建成区，不能用本结果证明城市扩张。",
+    "WorldCover 仅 2021 单期；CA 为教学情景模拟，5 步随机推演不是预测。",
+    "医院覆盖为 10 m 栅格直线距离近似，仅统计 AOI 内 36 家医院质心，不代表路网或急救到达时间。"
+  ],
+  "elapsed_sec": 3.92
+}

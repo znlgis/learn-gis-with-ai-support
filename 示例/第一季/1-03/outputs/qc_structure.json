@@ -1,0 +1,61 @@
+{
+  "parks_dirty": {
+    "file": "数据/02_城市OSM/qc_exercise/parks_dirty.geojson",
+    "feature_count": 22,
+    "crs": "EPSG:4326",
+    "columns": [
+      "park_id",
+      "osm_type",
+      "osm_id",
+      "name",
+      "leisure",
+      "access",
+      "opening_hours",
+      "area_m2",
+      "geometry"
+    ],
+    "geometry_types": [
+      "MultiPolygon",
+      "Polygon"
+    ],
+    "bounds": [
+      103.980948,
+      30.598847,
+      104.126734,
+      30.752841
+    ]
+  },
+  "parks_clean": {
+    "file": "数据/02_城市OSM/qc_exercise/parks_clean.geojson",
+    "feature_count": 21,
+    "crs": "EPSG:4326",
+    "columns": [
+      "park_id",
+      "osm_type",
+      "osm_id",
+      "name",
+      "leisure",
+      "access",
+      "opening_hours",
+      "area_m2",
+      "geometry"
+    ],
+    "geometry_types": [
+      "MultiPolygon"
+    ],
+    "bounds": [
+      103.980948,
+      30.598847,
+      104.126734,
+      30.748203
+    ]
+  },
+  "chengdu_osm_parks": {
+    "file": "数据/02_城市OSM/chengdu_osm.gpkg",
+    "layer": "parks",
+    "feature_count": 352,
+    "crs": "EPSG:4326",
+    "note": "原始 OSM 公园面，不是练习数据"
+  },
+  "schema_same": true
+}

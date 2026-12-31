@@ -1,0 +1,7 @@
+case,payload,payload_len,vulnerable_rows,parameterized_rows,safe_escaped_rows,parameterized_error,vulnerable_error,vulnerable_sql_preview,note
+normal,凤凰,2,1,1,1,,,SELECT name FROM parks WHERE name LIKE '%凤凰%',参数化把输入当字面量；通配符转义避免 % 查全表
+or_true,' OR '1'='1,11,352,0,0,,,SELECT name FROM parks WHERE name LIKE '%' OR '1'='1%',OR 恒真导致全表返回
+drop_table,'; DROP TABLE parks; --,23,0,0,0,,ProgrammingError: You can only execute one statement at a time.,SELECT name FROM parks WHERE name LIKE '%'; DROP TABLE parks; --%',参数化后作为普通字符串，0 行；表未受影响
+union,' UNION SELECT sql FROM sqlite_master --,40,131,0,0,,,SELECT name FROM parks WHERE name LIKE '%' UNION SELECT sql FROM sqlite_master --%',参数化把输入当字面量；通配符转义避免 % 查全表
+wildcard_percent,%,1,352,352,0,,,SELECT name FROM parks WHERE name LIKE '%%%',参数化把输入当字面量；通配符转义避免 % 查全表
+long_string,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...,5000,0,0,0,,,SELECT name FROM parks WHERE name LIKE '%AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,参数化把输入当字面量；通配符转义避免 % 查全表

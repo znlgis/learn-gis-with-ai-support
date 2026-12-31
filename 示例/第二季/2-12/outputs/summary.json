@@ -1,0 +1,250 @@
+{
+  "episode": "2-12",
+  "title": "空间回归与 GWR：相关不是因果",
+  "n": 49,
+  "bounds_local": [
+    5.8749,
+    10.7886,
+    11.2874,
+    14.7424
+  ],
+  "crs_note": "EPSG:4326 标签但数值为局部平面坐标；禁止真实位置图",
+  "seed_moran": 42,
+  "n_permutations": 999,
+  "ols": {
+    "formula": "CRIME ~ INC + HOVAL + PLUMB + DISCBD",
+    "r2": 0.6855,
+    "adj_r2": 0.6569,
+    "rss": 4225.8,
+    "aicc": 315.46,
+    "aicc_formula": "n*ln(RSS/n)+n*ln(2pi)+n*(k+2)/(n-k-3), k=4",
+    "coefficients": [
+      {
+        "term": "const",
+        "coef": 67.2748,
+        "se_classic": 4.769,
+        "t_classic": 14.107,
+        "p_classic": 0.0,
+        "se_hc1": 4.5862,
+        "t_hc1": 14.669,
+        "p_hc1": 0.0
+      },
+      {
+        "term": "INC",
+        "coef": -0.9805,
+        "se_classic": 0.325,
+        "t_classic": -3.017,
+        "p_classic": 0.0042,
+        "se_hc1": 0.4418,
+        "t_hc1": -2.219,
+        "p_hc1": 0.0317
+      },
+      {
+        "term": "HOVAL",
+        "coef": -0.2175,
+        "se_classic": 0.0975,
+        "t_classic": -2.231,
+        "p_classic": 0.0308,
+        "se_hc1": 0.1842,
+        "t_hc1": -1.181,
+        "p_hc1": 0.2441
+      },
+      {
+        "term": "PLUMB",
+        "coef": 0.6381,
+        "se_classic": 0.4752,
+        "t_classic": 1.343,
+        "p_classic": 0.1862,
+        "se_hc1": 0.555,
+        "t_hc1": 1.15,
+        "p_hc1": 0.2564
+      },
+      {
+        "term": "DISCBD",
+        "coef": -3.9272,
+        "se_classic": 1.5929,
+        "t_classic": -2.465,
+        "p_classic": 0.0177,
+        "se_hc1": 1.231,
+        "t_hc1": -3.19,
+        "p_hc1": 0.0026
+      }
+    ],
+    "hoval_significance_flip": {
+      "classic_p": 0.0308,
+      "hc1_p": 0.2441
+    }
+  },
+  "moran": {
+    "rows": [
+      {
+        "k": 6,
+        "variable": "CRIME",
+        "I": 0.5172,
+        "p_perm_two_sided": 0.001,
+        "p_upper": 0.001,
+        "sim_mean": -0.021,
+        "sim_std": 0.0737
+      },
+      {
+        "k": 6,
+        "variable": "OLS_residual",
+        "I": 0.0756,
+        "p_perm_two_sided": 0.339,
+        "p_upper": 0.114,
+        "sim_mean": -0.0185,
+        "sim_std": 0.0731
+      },
+      {
+        "k": 8,
+        "variable": "CRIME",
+        "I": 0.3967,
+        "p_perm_two_sided": 0.001,
+        "p_upper": 0.001,
+        "sim_mean": -0.0223,
+        "sim_std": 0.0615
+      },
+      {
+        "k": 8,
+        "variable": "OLS_residual",
+        "I": 0.0258,
+        "p_perm_two_sided": 0.705,
+        "p_upper": 0.193,
+        "sim_mean": -0.0203,
+        "sim_std": 0.0585
+      },
+      {
+        "k": 12,
+        "variable": "CRIME",
+        "I": 0.2723,
+        "p_perm_two_sided": 0.002,
+        "p_upper": 0.002,
+        "sim_mean": -0.0215,
+        "sim_std": 0.0482
+      },
+      {
+        "k": 12,
+        "variable": "OLS_residual",
+        "I": -0.0623,
+        "p_perm_two_sided": 0.229,
+        "p_upper": 0.824,
+        "sim_mean": -0.0213,
+        "sim_std": 0.0454
+      }
+    ],
+    "weights": "kNN k=8 (cx_m/cy_m, row-standardized), 999 permutations, seed=42; p_perm_two_sided=(#{|sim|>=|I|}+1)/(nperm+1) 对齐文案 0.705，p_upper 为上尾 p",
+    "crime_I_k8": 0.3967,
+    "crime_p_perm_two_sided_k8": 0.001,
+    "crime_p_upper_k8": 0.001,
+    "resid_I_k8": 0.0258,
+    "resid_p_perm_two_sided_k8": 0.705,
+    "resid_p_upper_k8": 0.193,
+    "resid_sim_mean_k8": -0.0203,
+    "resid_sim_std_k8": 0.0585
+  },
+  "gwr": {
+    "models": [
+      {
+        "k": 8,
+        "R2": 0.9832,
+        "AICc": 236.53,
+        "RSS": 225.8,
+        "max_cond_XtWX": 45257333.7,
+        "sig_const": 37,
+        "sig_INC": 9,
+        "sig_HOVAL": 14,
+        "sig_PLUMB": 9,
+        "sig_DISCBD": 16,
+        "coef_const_min": -52.76,
+        "coef_INC_min": -6.79,
+        "coef_HOVAL_min": -1.97,
+        "coef_PLUMB_min": -15.28,
+        "coef_DISCBD_min": -29.13,
+        "coef_const_max": 131.79,
+        "coef_INC_max": 3.28,
+        "coef_HOVAL_max": 1.92,
+        "coef_PLUMB_max": 125.9,
+        "coef_DISCBD_max": 25.73
+      },
+      {
+        "k": 12,
+        "R2": 0.9521,
+        "AICc": 301.65,
+        "RSS": 643.6,
+        "max_cond_XtWX": 679432.2,
+        "sig_const": 43,
+        "sig_INC": 9,
+        "sig_HOVAL": 11,
+        "sig_PLUMB": 0,
+        "sig_DISCBD": 10,
+        "coef_const_min": 30.78,
+        "coef_INC_min": -4.95,
+        "coef_HOVAL_min": -1.29,
+        "coef_PLUMB_min": -8.04,
+        "coef_DISCBD_min": -26.25,
+        "coef_const_max": 120.56,
+        "coef_INC_max": 1.22,
+        "coef_HOVAL_max": 1.4,
+        "coef_PLUMB_max": 21.02,
+        "coef_DISCBD_max": 19.86
+      },
+      {
+        "k": 20,
+        "R2": 0.8883,
+        "AICc": 382.96,
+        "RSS": 1501.0,
+        "max_cond_XtWX": 233427.5,
+        "sig_const": 49,
+        "sig_INC": 10,
+        "sig_HOVAL": 11,
+        "sig_PLUMB": 0,
+        "sig_DISCBD": 6,
+        "coef_const_min": 49.0,
+        "coef_INC_min": -2.85,
+        "coef_HOVAL_min": -0.79,
+        "coef_PLUMB_min": -2.39,
+        "coef_DISCBD_min": -17.02,
+        "coef_const_max": 95.29,
+        "coef_INC_max": 0.46,
+        "coef_HOVAL_max": 0.48,
+        "coef_PLUMB_max": 5.73,
+        "coef_DISCBD_max": -0.33
+      },
+      {
+        "k": 30,
+        "R2": 0.831,
+        "AICc": 505.73,
+        "RSS": 2271.0,
+        "max_cond_XtWX": 97039.3,
+        "sig_const": 49,
+        "sig_INC": 14,
+        "sig_HOVAL": 14,
+        "sig_PLUMB": 0,
+        "sig_DISCBD": 8,
+        "coef_const_min": 58.4,
+        "coef_INC_min": -1.9,
+        "coef_HOVAL_min": -0.67,
+        "coef_PLUMB_min": -0.19,
+        "coef_DISCBD_min": -12.77,
+        "coef_const_max": 85.13,
+        "coef_INC_max": 0.1,
+        "coef_HOVAL_max": 0.08,
+        "coef_PLUMB_max": 2.05,
+        "coef_DISCBD_max": -1.56
+      }
+    ],
+    "selected_k": 12,
+    "distance_note": "自适应 bisquare 距离矩阵基于 cx_m/cy_m（沿用文案口径，仅表示相对邻近，无真实米制含义）；k 仅决定带宽，回归用全部 49 个观测加权。"
+  },
+  "checks": {
+    "n_49": true,
+    "ols_r2_0.6855": true,
+    "ols_adj_r2_0.6569": true,
+    "hoval_flip": true,
+    "crime_moran_0.3967": true,
+    "resid_moran_0.0258": true,
+    "gwr_k12_r2_0.9521": true,
+    "gwr_k45_approaches_ols": true
+  },
+  "elapsed_sec": 4.2
+}

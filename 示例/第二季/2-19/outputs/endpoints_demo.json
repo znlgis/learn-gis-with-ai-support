@@ -1,0 +1,425 @@
+{
+  "healthz": {
+    "path": "/healthz",
+    "params": null,
+    "status_code": 200,
+    "body": {
+      "status": "ok",
+      "data": {
+        "parks": 352,
+        "hospitals": 129,
+        "quake_cells": 5432
+      }
+    }
+  },
+  "parks_limit2": {
+    "path": "/parks",
+    "params": {
+      "limit": 2,
+      "offset": 0
+    },
+    "status_code": 200,
+    "body": {
+      "total": 352,
+      "limit": 2,
+      "offset": 0,
+      "q": null,
+      "items": [
+        {
+          "osm_id": 82882897,
+          "name": null,
+          "area_m2": 3777.7,
+          "lon": 104.119708,
+          "lat": 30.610464
+        },
+        {
+          "osm_id": 103295076,
+          "name": "人民公园",
+          "area_m2": 114196.3,
+          "lon": 104.055244,
+          "lat": 30.659315
+        }
+      ]
+    }
+  },
+  "parks_q_fenghuangshan": {
+    "path": "/parks",
+    "params": {
+      "q": "凤凰山"
+    },
+    "status_code": 200,
+    "body": {
+      "total": 1,
+      "limit": 20,
+      "offset": 0,
+      "q": "凤凰山",
+      "items": [
+        {
+          "osm_id": 492007818,
+          "name": "凤凰山公园",
+          "area_m2": 1503010.4,
+          "lon": 104.079417,
+          "lat": 30.740841
+        }
+      ]
+    }
+  },
+  "parks_near_tianfu": {
+    "path": "/parks/near",
+    "params": {
+      "lon": 104.0657,
+      "lat": 30.657,
+      "radius_m": 1000,
+      "limit": 3
+    },
+    "status_code": 200,
+    "body": {
+      "center": {
+        "lon": 104.0657,
+        "lat": 30.657
+      },
+      "radius_m": 1000.0,
+      "count": 10,
+      "items": [
+        {
+          "osm_id": 993208574,
+          "name": null,
+          "area_m2": 11682.7,
+          "lon": 104.065736,
+          "lat": 30.66149,
+          "dist_m": 496.4
+        },
+        {
+          "osm_id": 653685145,
+          "name": null,
+          "area_m2": 3208.2,
+          "lon": 104.072183,
+          "lat": 30.653497,
+          "dist_m": 731.6
+        },
+        {
+          "osm_id": 1204383950,
+          "name": "成都东华门遗址公园(外场遗址区)",
+          "area_m2": 14875.9,
+          "lon": 104.064782,
+          "lat": 30.664192,
+          "dist_m": 799.9
+        }
+      ],
+      "distance_note": "质心等距近似距离（111320*cos(lat) m/度经度、110540 m/度纬度），不代表边界或步行距离"
+    }
+  },
+  "earthquakes_default": {
+    "path": "/earthquakes",
+    "params": null,
+    "status_code": 200,
+    "body": {
+      "bbox": {
+        "west": 102.5,
+        "south": 29.5,
+        "east": 105.0,
+        "north": 31.5
+      },
+      "min_mag": 0.0,
+      "limit": 50,
+      "total": 14,
+      "items": [
+        {
+          "event_id": "us7000he1h",
+          "lon": 102.9582,
+          "lat": 30.3951,
+          "mag": 5.8,
+          "depth_km": 12.0,
+          "place": "48 km W of Linqiong, China",
+          "time_utc": "2022-06-01T09:00:08Z"
+        },
+        {
+          "event_id": "us7000hfbu",
+          "lon": 102.8724,
+          "lat": 30.3896,
+          "mag": 5.3,
+          "depth_km": 10.0,
+          "place": "Western Sichuan, China",
+          "time_utc": "2022-06-01T09:03:08Z"
+        },
+        {
+          "event_id": "us7000elwm",
+          "lon": 103.4915,
+          "lat": 30.9335,
+          "mag": 5.0,
+          "depth_km": 10.0,
+          "place": "43 km W of Tianpeng, China",
+          "time_utc": "2021-07-14T15:36:07Z"
+        },
+        {
+          "event_id": "us70005dar",
+          "lon": 104.9309,
+          "lat": 29.5295,
+          "mag": 5.0,
+          "depth_km": 10.0,
+          "place": "14 km WSW of Neijiang, China",
+          "time_utc": "2019-09-07T22:42:14Z"
+        },
+        {
+          "event_id": "us6000hmi0",
+          "lon": 102.7017,
+          "lat": 29.8899,
+          "mag": 4.9,
+          "depth_km": 10.0,
+          "place": "72 km E of Kangding, China",
+          "time_utc": "2022-05-20T00:36:37Z"
+        },
+        {
+          "event_id": "us60006sxj",
+          "lon": 104.9557,
+          "lat": 29.6115,
+          "mag": 4.9,
+          "depth_km": 10.0,
+          "place": "10 km WNW of Neijiang, China",
+          "time_utc": "2019-12-18T00:14:06Z"
+        },
+        {
+          "event_id": "us60007mte",
+          "lon": 104.536,
+          "lat": 30.7564,
+          "mag": 4.8,
+          "depth_km": 10.04,
+          "place": "43 km SSE of Deyang, China",
+          "time_utc": "2020-02-02T16:05:42Z"
+        },
+        {
+          "event_id": "us10008ju1",
+          "lon": 104.1057,
+          "lat": 31.4786,
+          "mag": 4.8,
+          "depth_km": 10.0,
+          "place": "46 km NW of Deyang, China",
+          "time_utc": "2017-04-22T21:26:57Z"
+        },
+        {
+          "event_id": "us70003fk8",
+          "lon": 103.1619,
+          "lat": 30.4709,
+          "mag": 4.7,
+          "depth_km": 10.0,
+          "place": "29 km WNW of Linqiong, China",
+          "time_utc": "2019-05-02T07:57:58Z"
+        },
+        {
+          "event_id": "us2000gbgk",
+          "lon": 104.5491,
+          "lat": 29.5219,
+          "mag": 4.7,
+          "depth_km": 10.0,
+          "place": "29 km NW of Zigong, China",
+          "time_utc": "2018-07-22T23:02:03Z"
+        },
+        {
+          "event_id": "us7000kpfg",
+          "lon": 104.9421,
+          "lat": 29.533,
+          "mag": 4.7,
+          "depth_km": 10.0,
+          "place": "12 km WSW of Neijiang, China",
+          "time_utc": "2023-08-19T07:31:49Z"
+        },
+        {
+          "event_id": "us7000fptc",
+          "lon": 104.2041,
+          "lat": 30.0278,
+          "mag": 4.7,
+          "depth_km": 10.0,
+          "place": "44 km WSW of Yanjiang, China",
+          "time_utc": "2021-10-26T02:00:59Z"
+        },
+        {
+          "event_id": "us20002m9n",
+          "lon": 102.9311,
+          "lat": 30.8684,
+          "mag": 4.5,
+          "depth_km": 17.72,
+          "place": "71 km NW of Linqiong, China",
+          "time_utc": "2015-06-05T10:30:49Z"
+        },
+        {
+          "event_id": "us20008mfi",
+          "lon": 103.652,
+          "lat": 31.0068,
+          "mag": 4.5,
+          "depth_km": 10.0,
+          "place": "27 km W of Tianpeng, China",
+          "time_utc": "2017-02-25T19:24:52Z"
+        }
+      ]
+    }
+  },
+  "earthquakes_default_min5": {
+    "path": "/earthquakes",
+    "params": {
+      "min_mag": 5.0
+    },
+    "status_code": 200,
+    "body": {
+      "bbox": {
+        "west": 102.5,
+        "south": 29.5,
+        "east": 105.0,
+        "north": 31.5
+      },
+      "min_mag": 5.0,
+      "limit": 50,
+      "total": 4,
+      "items": [
+        {
+          "event_id": "us7000he1h",
+          "lon": 102.9582,
+          "lat": 30.3951,
+          "mag": 5.8,
+          "depth_km": 12.0,
+          "place": "48 km W of Linqiong, China",
+          "time_utc": "2022-06-01T09:00:08Z"
+        },
+        {
+          "event_id": "us7000hfbu",
+          "lon": 102.8724,
+          "lat": 30.3896,
+          "mag": 5.3,
+          "depth_km": 10.0,
+          "place": "Western Sichuan, China",
+          "time_utc": "2022-06-01T09:03:08Z"
+        },
+        {
+          "event_id": "us7000elwm",
+          "lon": 103.4915,
+          "lat": 30.9335,
+          "mag": 5.0,
+          "depth_km": 10.0,
+          "place": "43 km W of Tianpeng, China",
+          "time_utc": "2021-07-14T15:36:07Z"
+        },
+        {
+          "event_id": "us70005dar",
+          "lon": 104.9309,
+          "lat": 29.5295,
+          "mag": 5.0,
+          "depth_km": 10.0,
+          "place": "14 km WSW of Neijiang, China",
+          "time_utc": "2019-09-07T22:42:14Z"
+        }
+      ]
+    }
+  },
+  "earthquakes_maincity": {
+    "path": "/earthquakes",
+    "params": {
+      "west": 104.0,
+      "south": 30.5,
+      "east": 104.2,
+      "north": 30.8
+    },
+    "status_code": 200,
+    "body": {
+      "bbox": {
+        "west": 104.0,
+        "south": 30.5,
+        "east": 104.2,
+        "north": 30.8
+      },
+      "min_mag": 0.0,
+      "limit": 50,
+      "total": 0,
+      "items": []
+    }
+  },
+  "earthquakes_invalid_bbox": {
+    "path": "/earthquakes",
+    "params": {
+      "west": 105.0,
+      "south": 29.5,
+      "east": 103.0,
+      "north": 31.5
+    },
+    "status_code": 422,
+    "body": {
+      "detail": "invalid bbox"
+    }
+  },
+  "parks_limit0": {
+    "path": "/parks",
+    "params": {
+      "limit": 0
+    },
+    "status_code": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "greater_than_equal",
+          "loc": [
+            "query",
+            "limit"
+          ],
+          "msg": "Input should be greater than or equal to 1",
+          "input": "0",
+          "ctx": {
+            "ge": 1
+          }
+        }
+      ]
+    }
+  },
+  "parks_limit101": {
+    "path": "/parks",
+    "params": {
+      "limit": 101
+    },
+    "status_code": 422,
+    "body": {
+      "detail": "limit exceeds max_park_limit"
+    }
+  },
+  "parks_near_radius_too_large": {
+    "path": "/parks/near",
+    "params": {
+      "lon": 104.0657,
+      "lat": 30.657,
+      "radius_m": 999999
+    },
+    "status_code": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "less_than_equal",
+          "loc": [
+            "query",
+            "radius_m"
+          ],
+          "msg": "Input should be less than or equal to 10000",
+          "input": "999999",
+          "ctx": {
+            "le": 10000.0
+          }
+        }
+      ]
+    }
+  },
+  "park_by_id_ok": {
+    "path": "/parks/993208574",
+    "params": null,
+    "status_code": 200,
+    "body": {
+      "osm_id": 993208574,
+      "name": null,
+      "area_m2": 11682.7,
+      "lon": 104.065736,
+      "lat": 30.66149
+    }
+  },
+  "park_by_id_404": {
+    "path": "/parks/1",
+    "params": null,
+    "status_code": 404,
+    "body": {
+      "detail": "park not found"
+    }
+  }
+}

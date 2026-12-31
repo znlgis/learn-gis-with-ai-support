@@ -1,0 +1,200 @@
+{
+  "episode": "2-08",
+  "title": "地统计：变异函数与克里金——90 个平缓样点能告诉我们什么",
+  "n_points": 90,
+  "elev_min_m": 491.24,
+  "elev_max_m": 532.0,
+  "elev_mean_m": 508.761,
+  "dem": {
+    "width": 1640,
+    "height": 1290,
+    "cell_m": 10.0,
+    "crs": "EPSG:32648",
+    "dtype": "Float32",
+    "nodata": -9999,
+    "min": 483.364,
+    "max": 544.958,
+    "mean": 508.864,
+    "std": 9.532
+  },
+  "same_source_check": {
+    "max_abs_resid_m": 0.0049,
+    "rms_resid_m": 0.0027,
+    "n_points": 90
+  },
+  "pairs": 4005,
+  "empirical_variogram": [
+    {
+      "bin": 1,
+      "h_low_km": 0.0,
+      "h_high_km": 1.008,
+      "h_center_km": 0.504,
+      "semivariance": 3.37,
+      "pairs": 46
+    },
+    {
+      "bin": 2,
+      "h_low_km": 1.008,
+      "h_high_km": 2.016,
+      "h_center_km": 1.512,
+      "semivariance": 9.82,
+      "pairs": 144
+    },
+    {
+      "bin": 3,
+      "h_low_km": 2.016,
+      "h_high_km": 3.024,
+      "h_center_km": 2.52,
+      "semivariance": 13.08,
+      "pairs": 261
+    },
+    {
+      "bin": 4,
+      "h_low_km": 3.024,
+      "h_high_km": 4.031,
+      "h_center_km": 3.528,
+      "semivariance": 23.71,
+      "pairs": 311
+    },
+    {
+      "bin": 5,
+      "h_low_km": 4.031,
+      "h_high_km": 5.039,
+      "h_center_km": 4.535,
+      "semivariance": 30.8,
+      "pairs": 374
+    },
+    {
+      "bin": 6,
+      "h_low_km": 5.039,
+      "h_high_km": 6.047,
+      "h_center_km": 5.543,
+      "semivariance": 45.89,
+      "pairs": 409
+    },
+    {
+      "bin": 7,
+      "h_low_km": 6.047,
+      "h_high_km": 7.055,
+      "h_center_km": 6.551,
+      "semivariance": 67.0,
+      "pairs": 404
+    },
+    {
+      "bin": 8,
+      "h_low_km": 7.055,
+      "h_high_km": 8.063,
+      "h_center_km": 7.559,
+      "semivariance": 78.03,
+      "pairs": 364
+    },
+    {
+      "bin": 9,
+      "h_low_km": 8.063,
+      "h_high_km": 9.071,
+      "h_center_km": 8.567,
+      "semivariance": 105.38,
+      "pairs": 398
+    },
+    {
+      "bin": 10,
+      "h_low_km": 9.071,
+      "h_high_km": 10.079,
+      "h_center_km": 9.575,
+      "semivariance": 131.38,
+      "pairs": 327
+    },
+    {
+      "bin": 11,
+      "h_low_km": 10.079,
+      "h_high_km": 11.086,
+      "h_center_km": 10.583,
+      "semivariance": 153.9,
+      "pairs": 292
+    }
+  ],
+  "exponential_fit": {
+    "nugget": 0,
+    "partial_sill": 400,
+    "range_km": 30,
+    "sill": 400,
+    "sse": 4011.21,
+    "hit_range_bound": true,
+    "hit_psill_bound": false
+  },
+  "loocv": {
+    "kriging_rmse_m": 2.26,
+    "kriging_mae_m": 1.773,
+    "mean_baseline_rmse_m": 9.485,
+    "idw_rmse_m": {
+      "k4_p1": 2.225,
+      "k4_p2": 2.344,
+      "k4_p3": 2.491,
+      "k8_p1": 2.484,
+      "k8_p2": 2.429,
+      "k8_p3": 2.516
+    },
+    "trend_surface": {
+      "in_sample_r2": 0.9488,
+      "random_5fold_rmse_m": 2.223,
+      "spatial_20blocks_rmse_m": 2.369,
+      "random_seed": 20261227,
+      "split": "random 5-fold vs 20 quantile blocks"
+    }
+  },
+  "surface": {
+    "grid": "164x129 @ 100 m (DEM extent, EPSG:32648)",
+    "valid_cells": 21156,
+    "pred_min_m": 491.32,
+    "pred_max_m": 532.08,
+    "var_min_m2": 0.19,
+    "var_max_m2": 42.38,
+    "rmse_vs_dem_100m_m": 2.51,
+    "note": "预测范围限制在样点包围盒外扩 2 km；Δ 100 m 降采样教学演示，方差仅插值方差项；不外推都江堰山区。"
+  },
+  "trend_removed_and_sensitivity": {
+    "residual_variogram_first_last": [
+      2.71,
+      4.47
+    ],
+    "residual_fit": {
+      "nugget": 0,
+      "partial_sill": 50,
+      "range_km": 30,
+      "sill": 50,
+      "sse": 347.93,
+      "hit_range_bound": true,
+      "hit_psill_bound": false
+    },
+    "residual_kriging_plus_trend_loocv_rmse_m": 2.198,
+    "range_capped_15km_fit": {
+      "nugget": 0,
+      "partial_sill": 200,
+      "range_km": 13,
+      "sill": 200,
+      "sse": 5440.59,
+      "hit_range_bound": false,
+      "hit_psill_bound": false
+    },
+    "range_capped_15km_loocv_rmse_m": 2.284
+  },
+  "checks": {
+    "n90": true,
+    "elev_range_491.24_532.00": true,
+    "mean_508.761": true,
+    "pairs_4005": true,
+    "bins_11": true,
+    "fit_expected": true,
+    "kriging_2.26": true,
+    "idw_k4p1_2.23": true,
+    "mean_9.48": true,
+    "trend_r2_0.949": true
+  },
+  "notes": [
+    "样点由课程 DEM 采样派生（同源），LOOCV 只反映 90 点重建平滑场的相对方法差异。",
+    "range=30 km 触及搜索上界；partial sill=400 为基台；不能把 range 当真实空间相关尺度。",
+    "本脚本箱中心为 0.50/1.51/.../10.58 km（由 h.max()*0.6 12 等分取中点），与文案 0.58/1.61/... 的小数位差异来自分箱边界实现，半方差值与箱内点对一致。",
+    "趋势面随机 5 折为单次随机划分（种子 20261227），与文案 2.44 的 ±0.2 m 差异属划分口径差异；空间块按 4x5 分位块（20 块）。"
+  ],
+  "elapsed_sec": 4.91
+}

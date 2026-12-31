@@ -1,0 +1,215 @@
+{
+  "structure": {
+    "feature_count": 681,
+    "crs": "EPSG:4326",
+    "geometry_types": [
+      "Point"
+    ],
+    "columns": [
+      "id",
+      "name",
+      "lat",
+      "lon",
+      "easting",
+      "northing",
+      "elev_m",
+      "horizontal_datum",
+      "vertical_datum",
+      "source",
+      "source_url",
+      "utm_zone",
+      "utm_epsg",
+      "ellipsoid_height_m",
+      "geoid_height_m",
+      "geoid_model",
+      "state",
+      "county",
+      "quad",
+      "data_src_url",
+      "data_date",
+      "pos_order",
+      "vert_order",
+      "marker",
+      "stability",
+      "geometry"
+    ],
+    "bounds_lon_min": -77.07957,
+    "bounds_lat_min": 38.86028,
+    "bounds_lon_max": -76.96,
+    "bounds_lat_max": 38.93944,
+    "csv_rows": 681,
+    "csv_matches_gpkg_count": true,
+    "unique_ids": 681,
+    "is_washington_dc": true
+  },
+  "stats": {
+    "horizontal_datum": {
+      "NAD 83": 681
+    },
+    "vertical_datum": {
+      "NAVD 88": 648,
+      "missing": 33
+    },
+    "county": {
+      "DISTRICT OF COLUMBIA": 605,
+      "ARLINGTON": 72,
+      "PRINCE GEORGES": 3,
+      "C OF ALEXANDRIA": 1
+    },
+    "elev_m": {
+      "non_null": 648,
+      "missing": 33,
+      "min": -25.058,
+      "max": 181.3,
+      "mean": 18.861
+    },
+    "geoid_height_m": {
+      "non_null": 681,
+      "min": -32.254,
+      "max": -31.964,
+      "mean": -32.093,
+      "models": {
+        "GEOID18": 681
+      }
+    },
+    "ellipsoid_height_m_non_null": 34,
+    "both_elev_and_ellipsoid": {
+      "count": 33,
+      "diff_h_minus_H_min": -32.211,
+      "diff_h_minus_H_max": -31.987,
+      "diff_h_minus_H_mean": -32.086
+    },
+    "pos_order": {
+      "": 387,
+      "2": 159,
+      "3": 128,
+      "1": 7
+    },
+    "vert_order": {
+      "": 338,
+      "1": 248,
+      "2": 83,
+      "3": 12
+    }
+  },
+  "forward_inverse": {
+    "pid": "AH7372",
+    "lat": 38.892800719,
+    "lon": -77.036550903,
+    "easting_recorded": 323377.741,
+    "northing_recorded": 4306851.99,
+    "easting_recomputed": 323377.7411,
+    "northing_recomputed": 4306851.9902,
+    "delta_e_m": 0.0001,
+    "delta_n_m": 0.0002,
+    "inverse_lon_delta_deg": -1.2892087397631258e-09,
+    "inverse_lat_delta_deg": -1.9265868900220084e-09,
+    "elev_m": 3.144,
+    "geoid_height_m": -32.08,
+    "geoid_model": "GEOID18",
+    "marker": "DD = SURVEY DISK",
+    "all_points_max_abs_delta_e_m": 0.0005,
+    "all_points_max_abs_delta_n_m": 0.0005,
+    "dc_to_tianfu_km": 12303.5
+  },
+  "wrong_crs": {
+    "input_lon_lat_as_3857": {
+      "lon": -77.036550903,
+      "lat": 38.892800719
+    },
+    "wrong_result_lon": -0.000692,
+    "wrong_result_lat": 0.000349,
+    "correct_lon": -77.036550903,
+    "correct_lat": 38.892800719,
+    "distance_from_correct_km": 8891.0,
+    "note": "把经纬度数值直接当 EPSG:3857 坐标再转回 4326，落点移到几内亚湾“零点”附近（约 0°E, 0°N）",
+    "easting_as_lon_range": [
+      319583.809,
+      330027.154
+    ],
+    "northing_as_lat_range": [
+      4303112.618,
+      4312057.565
+    ]
+  },
+  "height_relation": {
+    "formula": "h ≈ H + N（h 椭球高，H 正高 NAVD 88，N 大地水准面差距 GEOID18）",
+    "both_count": 33,
+    "h_minus_H_mean_m": -32.086,
+    "geoid_mean_m": -32.093,
+    "geoid_range_m": [
+      -32.254,
+      -31.964
+    ],
+    "example_rows": [
+      {
+        "id": "AH7372",
+        "elev_m": 3.144,
+        "ellipsoid_height_m": -28.927,
+        "geoid_height_m": -32.08,
+        "h_minus_H": -32.071
+      },
+      {
+        "id": "AI4420",
+        "elev_m": 8.157,
+        "ellipsoid_height_m": -23.945,
+        "geoid_height_m": -32.096,
+        "h_minus_H": -32.102
+      },
+      {
+        "id": "AI4421",
+        "elev_m": 2.116,
+        "ellipsoid_height_m": -29.956,
+        "geoid_height_m": -32.084,
+        "h_minus_H": -32.072
+      },
+      {
+        "id": "AI4422",
+        "elev_m": 1.54,
+        "ellipsoid_height_m": -30.454,
+        "geoid_height_m": -32.095,
+        "h_minus_H": -31.994
+      },
+      {
+        "id": "AI7405",
+        "elev_m": 81.54,
+        "ellipsoid_height_m": 49.527,
+        "geoid_height_m": -31.988,
+        "h_minus_H": -32.013
+      }
+    ],
+    "interpretation": "N 为负（约 -32 m），椭球高比正高低约 32 m；GEOID18 仅适用美国区域，不可套用成都"
+  },
+  "rtk_simulation": {
+    "csv_file": "outputs/rtk_demo.csv",
+    "gpkg_file": "outputs/rtk_points.gpkg",
+    "layer": "rtk_points",
+    "feature_count": 3,
+    "crs": "EPSG:4326",
+    "columns": [
+      "point_id",
+      "lat",
+      "lon",
+      "elev_m",
+      "datum",
+      "crs",
+      "fix_status",
+      "time_utc",
+      "note",
+      "geometry"
+    ],
+    "bounds": [
+      104.0618,
+      30.6521,
+      104.0702,
+      30.6605
+    ],
+    "fix_status": [
+      "FIXED",
+      "FLOAT",
+      "SINGLE"
+    ],
+    "is_teaching_simulation": true,
+    "disclaimer": "教学模拟数据，不是真实外业 RTK 成果；坐标与高程为示例值"
+  }
+}

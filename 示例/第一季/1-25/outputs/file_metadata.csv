@@ -1,0 +1,5 @@
+file,size_x,size_y,dtype,epsg,pixel_x,pixel_y,nodata,min,max,mean,valid_px,total_px,note
+chengdu_viirs_nightlight.tif,1000,686,Float32,4326,0.0010999999999999942,-0.0010993683187560735,-9999.0,0.0,2569.965,75.287,686000,686000,VNL V2 2023 年均夜光，原生约 500m，展示网格 1000×686
+chengdu_landsat_st_b10.tif,1000,1000,Float32,32648,15.0,-15.0,-9999.0,299.427,329.285,309.582,1000000,1000000,Landsat 9 C2 L2 地表亮度温度（K，未做发射率校正），30m 原生→15m 展示网格
+chengdu_landsat_st_b10_dn.tif,1000,1000,UInt16,32648,15.0,-15.0,0.0,43982.0,52794.0,46981.074,1000000,1000000,同窗口原始 DN，30m 原生→15m 最近邻展示网格
+chengdu_landsat_qa_pixel.tif,1000,1000,UInt16,32648,15.0,-15.0,,21824.0,21952.0,21824.035,1000000,1000000,"QA_PIXEL：21824 Clear 999,728 个；21952 Clear+Water 272 个"

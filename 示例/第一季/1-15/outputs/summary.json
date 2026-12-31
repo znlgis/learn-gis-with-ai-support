@@ -1,0 +1,309 @@
+{
+  "episode": "1-15",
+  "title": "COG + STAC：遥感影像的云原生打开方式",
+  "stack": {
+    "driver": "GTiff",
+    "size": [
+      1640,
+      1290
+    ],
+    "layout": "COG",
+    "compression": "DEFLATE",
+    "block": [
+      512,
+      512
+    ],
+    "overviews": [
+      [
+        820,
+        645
+      ],
+      [
+        410,
+        322
+      ]
+    ],
+    "bands": 6,
+    "band_names": "B02_blue,B03_green,B04_red,B08_nir,B11_swir16,B12_swir22",
+    "epsg": 32648,
+    "bytes": 25138337,
+    "origin": [
+      392642.0278395305,
+      10.0,
+      0.0
+    ],
+    "pixel_size": [
+      10.0,
+      -10.0
+    ]
+  },
+  "cog_generated": {
+    "file": "outputs/b08_cog.tif",
+    "bytes": 4439950,
+    "source_bytes": 4439642,
+    "layout": "COG",
+    "compression": "DEFLATE",
+    "predictor": "2",
+    "block": [
+      512,
+      512
+    ],
+    "overviews": [
+      [
+        820,
+        645
+      ],
+      [
+        410,
+        322
+      ]
+    ],
+    "stats": {
+      "shape": [
+        1290,
+        1640
+      ],
+      "min": 47,
+      "max": 16776,
+      "valid_min": 47,
+      "valid_max": 16776,
+      "valid_mean": 2551.894,
+      "valid_pixels": 2115600,
+      "nodata": 0.0
+    },
+    "arrays_equal_to_source": true
+  },
+  "window": {
+    "srcWin": [
+      700,
+      500,
+      200,
+      200
+    ],
+    "band": "B08 (band 4)",
+    "shape": [
+      200,
+      200
+    ],
+    "min": 390,
+    "max": 6047,
+    "mean_nonzero": 2186.1,
+    "full_min": 47,
+    "full_max": 16776,
+    "full_valid_mean": 2551.9,
+    "full_valid_mean_reflectance": 0.2552
+  },
+  "range_demo": {
+    "success": true,
+    "note": "本机自建 HTTP Range 服务 + GDAL /vsicurl/，等价演示“只取需要的字节范围”；不是云端部署，也不依赖外网",
+    "range_probe": {
+      "status": 206,
+      "bytes": 1024,
+      "content_range": "bytes 0-1023/4439950"
+    },
+    "vsicurl_size": [
+      1640,
+      1290
+    ],
+    "vsicurl_window_shape": [
+      200,
+      200
+    ],
+    "vsicurl_window_min": 390,
+    "vsicurl_window_max": 6047,
+    "vsicurl_window_mean": 2186.1,
+    "server_stats": {
+      "requests": 5,
+      "range_requests": 4,
+      "bytes_sent": 848809,
+      "status_206": 4
+    }
+  },
+  "stac_search": {
+    "endpoint": "https://earth-search.aws.element84.com/v1/search",
+    "method": "POST",
+    "request": {
+      "collections": [
+        "sentinel-2-l2a"
+      ],
+      "bbox": [
+        103.88,
+        30.61,
+        104.05,
+        30.725
+      ],
+      "datetime": "2023-09-01T00:00:00Z/2023-09-05T00:00:00Z",
+      "limit": 3
+    },
+    "source": "live",
+    "note": "HTTP 200，实时检索成功",
+    "numberMatched": 8,
+    "numberReturned": 3,
+    "features": [
+      {
+        "id": "S2A_48RUU_20230903_1_L2A",
+        "datetime": "2023-09-03T03:49:52.616000Z",
+        "eo:cloud_cover": 0.87074,
+        "platform": "sentinel-2a",
+        "grid:code": "MGRS-48RUU",
+        "bbox": [
+          103.55456310731739,
+          30.36678735106932,
+          104.06131708680557,
+          30.72964115316273
+        ],
+        "assets_count": 35,
+        "asset_names_sample": [
+          "aot",
+          "blue",
+          "coastal",
+          "granule_metadata",
+          "green",
+          "nir",
+          "nir08",
+          "nir09",
+          "red",
+          "rededge1"
+        ]
+      },
+      {
+        "id": "S2A_48RVU_20230903_1_L2A",
+        "datetime": "2023-09-03T03:49:51.326000Z",
+        "eo:cloud_cover": 27.336818,
+        "platform": "sentinel-2a",
+        "grid:code": "MGRS-48RVU",
+        "bbox": [
+          103.95507166144824,
+          30.168707349478716,
+          105.10194188171681,
+          30.733020973424
+        ],
+        "assets_count": 35,
+        "asset_names_sample": [
+          "aot",
+          "blue",
+          "coastal",
+          "granule_metadata",
+          "green",
+          "nir",
+          "nir08",
+          "nir09",
+          "red",
+          "rededge1"
+        ]
+      },
+      {
+        "id": "S2A_48RUV_20230903_0_L2A",
+        "datetime": "2023-09-03T03:49:44.840000Z",
+        "eo:cloud_cover": 5.943634,
+        "platform": "sentinel-2a",
+        "grid:code": "MGRS-48RUV",
+        "bbox": [
+          103.60340266099786,
+          30.637325921643544,
+          104.05867558354932,
+          31.631995105161806
+        ],
+        "assets_count": 35,
+        "asset_names_sample": [
+          "aot",
+          "blue",
+          "coastal",
+          "granule_metadata",
+          "green",
+          "nir",
+          "nir08",
+          "nir09",
+          "red",
+          "rededge1"
+        ]
+      }
+    ],
+    "raw_response": "outputs/es_search.json",
+    "fallback_snapshot": "config/es_search_snapshot.json"
+  },
+  "stac_item": {
+    "type_ok": true,
+    "stac_version_ok": true,
+    "id": "s2_l2a_20230903_chengdu_stack",
+    "bbox_west_south_east_north": [
+      103.878673,
+      30.608605,
+      104.051083,
+      30.726355
+    ],
+    "bbox_covers_chengdu_aoi": true,
+    "geometry_closed": true,
+    "datetime": "2023-09-03T03:49:52.616000Z",
+    "proj_epsg": 32648,
+    "license": "Copernicus Sentinel Data Licence",
+    "assets": {
+      "b08_cog": {
+        "href": "b08_cog.tif",
+        "exists": true
+      },
+      "stack": {
+        "href": "../../../../数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+        "exists": true
+      }
+    },
+    "hrefs_exist": true,
+    "json_readback_ok": true,
+    "file": "outputs/s2_20230903_item.json"
+  },
+  "external_preflight": {
+    "rio_cli": false,
+    "uvicorn_cli": false,
+    "docker_cli": false,
+    "python_modules": {
+      "rio_cogeo": false,
+      "titiler": false,
+      "pystac": false,
+      "pystac_client": false,
+      "rasterio": false,
+      "uvicorn": false
+    },
+    "external_status": "环境前提，未在本机实跑：rio-cogeo / TiTiler / uvicorn / Docker 均不可用",
+    "preview_artifacts": [
+      "ops/rio_cogeo_and_titiler.ps1",
+      "config/titiler_compose.yml"
+    ],
+    "local_equivalent": "COG 由 GDAL COG driver 生成并用 gdal.Info 校验；按范围取数由本地 HTTP Range 服务 + GDAL /vsicurl/ 实测（见 cog_stats.json.range_demo）"
+  },
+  "landsat_check": {
+    "id": "LC09_L2SP_130039_20230415_02_T1",
+    "collection": "landsat-c2-l2",
+    "datetime": "2023-04-15T03:39:24.760483Z",
+    "bbox": [
+      101.75010573,
+      29.21308475,
+      104.21079764,
+      31.38195525
+    ],
+    "stac_version": "1.0.0",
+    "stac_extensions_count": 7,
+    "links_count": 5,
+    "assets_count": 25,
+    "required_assets_present": true,
+    "is_whole_scene_bbox": true
+  },
+  "landsat_comparison_differences": [
+    "Landsat Item 是整景范围（bbox 约 2.46°×2.17°），不是成都小 AOI；本示例 Item 由 1640×1290 堆栈实际边界反算，覆盖成都 AOI",
+    "Landsat Item 含 7 个 STAC 扩展、5 个 links、25 个资产与完整 proj:shape/proj:transform；最小 Item 只保留 projection 扩展与 2 个本地资产",
+    "Landsat 的 bbox 与 datetime 来自真实 STAC API；本示例 Item 的 href 指向本集 outputs/b08_cog.tif 与课程数据相对路径，均为本地可核验文件"
+  ],
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/results.md",
+    "outputs/cog_stac_overview.png",
+    "outputs/b08_cog.tif",
+    "outputs/es_search.json",
+    "outputs/stac_search_summary.json",
+    "outputs/s2_20230903_item.json",
+    "outputs/landsat_item_check.json",
+    "outputs/external_preflight.json",
+    "outputs/cog_stats.json"
+  ],
+  "checks_passed": true,
+  "elapsed_sec": 2.91
+}

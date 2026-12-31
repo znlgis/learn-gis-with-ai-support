@@ -1,0 +1,290 @@
+{
+  "episode": "2-13",
+  "title": "时空分析：时序、时空立方体与新兴热点",
+  "data": {
+    "stack": "数据/03_遥感影像/ndvi_2019_2023_stack.tif",
+    "stack_sha256": "32e1df4996986738c4f2fe0e0aef6111d63dd5eafb8143c345d438cb5f58e776",
+    "width": 1159,
+    "height": 1008,
+    "bands": 5,
+    "crs": "EPSG:32648",
+    "pixel_m": 10.0,
+    "nodata": -9999.0,
+    "band_descriptions": [
+      "NDVI_2019",
+      "NDVI_2020",
+      "NDVI_2021",
+      "NDVI_2022",
+      "NDVI_2023"
+    ],
+    "aoi_lonlat": [
+      103.92,
+      30.62,
+      104.04,
+      30.71
+    ],
+    "years": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "acquisition_dates": [
+      "2019-08-23",
+      "2020-08-27",
+      "2021-09-28",
+      "2022-07-08",
+      "2023-09-03"
+    ]
+  },
+  "valid_mask": {
+    "valid_pixels": 1041264,
+    "total_pixels": 1168272,
+    "valid_pct": 89.13
+  },
+  "year_stats": [
+    {
+      "year": 2019,
+      "clear_pct": 100.0,
+      "valid_pixels": 1168272,
+      "mean": 0.3874,
+      "std": 0.2341,
+      "se": 0.000217,
+      "ci95_half": 0.00042
+    },
+    {
+      "year": 2020,
+      "clear_pct": 98.88,
+      "valid_pixels": 1155188,
+      "mean": 0.3303,
+      "std": 0.2055,
+      "se": 0.000191,
+      "ci95_half": 0.00037
+    },
+    {
+      "year": 2021,
+      "clear_pct": 96.94,
+      "valid_pixels": 1132508,
+      "mean": 0.3678,
+      "std": 0.2245,
+      "se": 0.000211,
+      "ci95_half": 0.00041
+    },
+    {
+      "year": 2022,
+      "clear_pct": 100.0,
+      "valid_pixels": 1168272,
+      "mean": 0.3419,
+      "std": 0.1858,
+      "se": 0.000172,
+      "ci95_half": 0.00034
+    },
+    {
+      "year": 2023,
+      "clear_pct": 92.69,
+      "valid_pixels": 1082924,
+      "mean": 0.4058,
+      "std": 0.2413,
+      "se": 0.000232,
+      "ci95_half": 0.00045
+    }
+  ],
+  "median_composite_mean": 0.3672,
+  "trend": {
+    "min_valid_years": 3,
+    "valid_pixels": 1168272,
+    "mean_all_map": 0.00357,
+    "median_all_map": 0.0041,
+    "mean_full_valid_subset": 0.00446,
+    "median_full_valid_subset": 0.0055,
+    "bins_pct": [
+      {
+        "bin": ">+0.02",
+        "pct": 28.88
+      },
+      {
+        "bin": "+0.01~+0.02",
+        "pct": 12.1
+      },
+      {
+        "bin": "±0.01",
+        "pct": 29.9
+      },
+      {
+        "bin": "-0.02~-0.01",
+        "pct": 9.09
+      },
+      {
+        "bin": "<-0.02",
+        "pct": 20.03
+      }
+    ]
+  },
+  "hotspots": {
+    "threshold": 0.5,
+    "classes": 8,
+    "is_esri_official": false,
+    "denominator": 1041264,
+    "counts": {
+      "no_pattern": 138634,
+      "persistent_hot": 128485,
+      "persistent_cold": 532463,
+      "new_hot": 87844,
+      "intensifying": 32448,
+      "historical_hot": 61161,
+      "diminishing": 33745,
+      "oscillating": 26484
+    },
+    "pcts": {
+      "no_pattern": 13.31,
+      "persistent_hot": 12.34,
+      "persistent_cold": 51.14,
+      "new_hot": 8.44,
+      "intensifying": 3.12,
+      "historical_hot": 5.87,
+      "diminishing": 3.24,
+      "oscillating": 2.54
+    },
+    "count_sum": 1041264
+  },
+  "high_year_distribution": [
+    {
+      "high_years": 0,
+      "count": 532463,
+      "pct": 51.14
+    },
+    {
+      "high_years": 1,
+      "count": 114388,
+      "pct": 10.99
+    },
+    {
+      "high_years": 2,
+      "count": 83419,
+      "pct": 8.01
+    },
+    {
+      "high_years": 3,
+      "count": 87451,
+      "pct": 8.4
+    },
+    {
+      "high_years": 4,
+      "count": 95058,
+      "pct": 9.13
+    },
+    {
+      "high_years": 5,
+      "count": 128485,
+      "pct": 12.34
+    }
+  ],
+  "sensitivity": [
+    {
+      "threshold": 0.45,
+      "new_hot": 87584,
+      "new_hot_pct": 8.41,
+      "persistent_hot": 174985,
+      "persistent_hot_pct": 16.81,
+      "diminishing": 37165,
+      "diminishing_pct": 3.57,
+      "oscillating": 24847,
+      "oscillating_pct": 2.39
+    },
+    {
+      "threshold": 0.5,
+      "new_hot": 87844,
+      "new_hot_pct": 8.44,
+      "persistent_hot": 128485,
+      "persistent_hot_pct": 12.34,
+      "diminishing": 33745,
+      "diminishing_pct": 3.24,
+      "oscillating": 26484,
+      "oscillating_pct": 2.54
+    },
+    {
+      "threshold": 0.55,
+      "new_hot": 87406,
+      "new_hot_pct": 8.39,
+      "persistent_hot": 88016,
+      "persistent_hot_pct": 8.45,
+      "diminishing": 29857,
+      "diminishing_pct": 2.87,
+      "oscillating": 27397,
+      "oscillating_pct": 2.63
+    }
+  ],
+  "zoom_checks": [
+    {
+      "class_code": "new_hot",
+      "class_zh": "新增热点",
+      "lon": 103.95886,
+      "lat": 30.6491,
+      "row": 678,
+      "col": 375,
+      "high_years": 1,
+      "worldcover_2021": "建成区",
+      "component_pixels": 1304,
+      "ndvi_2019": 0.1603,
+      "ndvi_2023": 0.6638,
+      "check_note": "影像目视对照，不等同实地核查"
+    },
+    {
+      "class_code": "diminishing",
+      "class_zh": "减弱热点",
+      "lon": 103.94697,
+      "lat": 30.70612,
+      "row": 45,
+      "col": 267,
+      "high_years": 4,
+      "worldcover_2021": "农田",
+      "component_pixels": 1664,
+      "ndvi_2019": 0.885,
+      "ndvi_2023": 0.1439,
+      "check_note": "影像目视对照，不等同实地核查"
+    },
+    {
+      "class_code": "persistent_hot",
+      "class_zh": "持续热点",
+      "lon": 103.92809,
+      "lat": 30.65715,
+      "row": 586,
+      "col": 81,
+      "high_years": 5,
+      "worldcover_2021": "树木",
+      "component_pixels": 3896,
+      "ndvi_2019": 0.7941,
+      "ndvi_2023": 0.8584,
+      "check_note": "影像目视对照，不等同实地核查"
+    }
+  ],
+  "checks": [
+    {
+      "name": "valid_mask",
+      "passed": true,
+      "detail": "1041264 (89.13%)"
+    },
+    {
+      "name": "hotspot_sum",
+      "passed": true,
+      "detail": "1041264 == 1041264"
+    },
+    {
+      "name": "threshold_sensitivity",
+      "passed": true,
+      "detail": "0.45/0.50/0.55 all reproduced"
+    },
+    {
+      "name": "geotiff_written",
+      "passed": true,
+      "detail": "outputs/hotspot_categories.tif"
+    },
+    {
+      "name": "zoom_checks",
+      "passed": true,
+      "detail": "3 samples"
+    }
+  ],
+  "runtime_seconds": 4.4
+}

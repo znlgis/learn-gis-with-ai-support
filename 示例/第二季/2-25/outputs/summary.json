@@ -1,0 +1,390 @@
+{
+  "episode": "2-25",
+  "title": "结营作品集与路演（第二季结营）",
+  "environment": {
+    "python": "3.12.16",
+    "gdal": "GDAL 3.13.4 \"Iowa City\", released 2026/12/07"
+  },
+  "core_facts": {
+    "parks": {
+      "count": 352,
+      "named": 135,
+      "area_total_ha": 1344.49,
+      "area_named_ha": 993.03
+    },
+    "hospitals": {
+      "count": 129,
+      "emergency_yes": 16
+    },
+    "pois": {
+      "count": 6942
+    },
+    "roads_major": {
+      "count": 2081
+    },
+    "st_b10": {
+      "width": 1000,
+      "height": 1000,
+      "bands": 1,
+      "min": 299.4268493652344,
+      "max": 329.28472900390625,
+      "mean": 309.58224813916013,
+      "valid_pixels": 1000000,
+      "total_pixels": 1000000,
+      "nodata": -9999.0
+    },
+    "viirs": {
+      "width": 1000,
+      "height": 686,
+      "bands": 1,
+      "min": 0.0,
+      "max": 2569.965087890625,
+      "mean": 75.28691851768937,
+      "valid_pixels": 686000,
+      "total_pixels": 686000,
+      "nodata": -9999.0
+    },
+    "worldcover": {
+      "width": 1640,
+      "height": 1290,
+      "shares_pct": {
+        "10": 25.56,
+        "30": 4.44,
+        "40": 11.16,
+        "50": 54.91,
+        "60": 3.5,
+        "80": 0.43
+      },
+      "built_up_pct": 54.91,
+      "tree_pct": 25.56,
+      "cropland_pct": 11.16,
+      "grassland_pct": 4.44,
+      "bare_pct": 3.5,
+      "water_pct": 0.43
+    },
+    "ndvi": {
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "means": [
+        0.3874,
+        0.3303,
+        0.3678,
+        0.3419,
+        0.4058
+      ]
+    },
+    "earthquakes": {
+      "count": 66453,
+      "min_mag": 4.5,
+      "max_mag": 8.3,
+      "year_min": 2015,
+      "year_max": 2024
+    },
+    "dem": {
+      "min": 483.36,
+      "max": 544.96,
+      "mean": 508.86
+    },
+    "slope": {
+      "mean_deg": 2.41,
+      "max_deg": 24.71
+    },
+    "ngs": {
+      "count": 681,
+      "crs": "EPSG:4326"
+    },
+    "campus_buildings": {
+      "count": 1097,
+      "named": 151
+    },
+    "lidar_dem": {
+      "width": 191,
+      "height": 196,
+      "min": 108.85,
+      "max": 118.78,
+      "valid_pct": 53.6
+    }
+  },
+  "tianfu_square_1km_parks": {
+    "origin": {
+      "lon": 104.0657,
+      "lat": 30.657,
+      "name": "天府广场（教学参考点）"
+    },
+    "radius_m": 1000.0,
+    "count": 10,
+    "nearest_m": 496.39,
+    "hits": [
+      {
+        "osm_id": "993208574",
+        "name": null,
+        "area_m2": 11682.7,
+        "dist_m": 496.39,
+        "centroid_lon": 104.065736,
+        "centroid_lat": 30.66149
+      },
+      {
+        "osm_id": "653685145",
+        "name": null,
+        "area_m2": 3208.2,
+        "dist_m": 731.64,
+        "centroid_lon": 104.072183,
+        "centroid_lat": 30.653497
+      },
+      {
+        "osm_id": "1204383950",
+        "name": "成都东华门遗址公园(外场遗址区)",
+        "area_m2": 14875.9,
+        "dist_m": 799.9,
+        "centroid_lon": 104.064782,
+        "centroid_lat": 30.664192
+      },
+      {
+        "osm_id": "239424751",
+        "name": "后子门游园",
+        "area_m2": 3847.5,
+        "dist_m": 839.94,
+        "centroid_lon": 104.063245,
+        "centroid_lat": 30.664295
+      },
+      {
+        "osm_id": "653685146",
+        "name": null,
+        "area_m2": 3212.4,
+        "dist_m": 843.28,
+        "centroid_lon": 104.073167,
+        "centroid_lat": 30.652956
+      },
+      {
+        "osm_id": "653121228",
+        "name": "熊猫广场",
+        "area_m2": 2409.3,
+        "dist_m": 885.68,
+        "centroid_lon": 104.073467,
+        "centroid_lat": 30.66135
+      },
+      {
+        "osm_id": "277941106",
+        "name": "君平园",
+        "area_m2": 1502.7,
+        "dist_m": 925.51,
+        "centroid_lon": 104.056045,
+        "centroid_lat": 30.657376
+      },
+      {
+        "osm_id": "1252894006",
+        "name": "滨江公园",
+        "area_m2": 14951.8,
+        "dist_m": 943.66,
+        "centroid_lon": 104.060809,
+        "centroid_lat": 30.649589
+      },
+      {
+        "osm_id": "1332883452",
+        "name": "滨江路安全文化广场",
+        "area_m2": 1471.2,
+        "dist_m": 964.15,
+        "centroid_lon": 104.072063,
+        "centroid_lat": 30.65024
+      },
+      {
+        "osm_id": "308534333",
+        "name": null,
+        "area_m2": 1483.0,
+        "dist_m": 975.69,
+        "centroid_lon": 104.055784,
+        "centroid_lat": 30.654972
+      }
+    ]
+  },
+  "tianfu_distance_note": "视频文案写最近约 496.3 m；本机按 2-19 同口径（EPSG:32648 取质心→WGS84→等距近似）算得 496.4 m，差异 0.1 m 为质心/舍入差异，不硬编码凑数。",
+  "portfolio_matrix": [
+    {
+      "案例": "案例 1（分析）",
+      "问题": "公园 1 km 可达性 / 空间统计",
+      "数据与许可": "成都 OSM（ODbL 1.0）；Columbus（教学使用，局部坐标）",
+      "方法": "EPSG:32648 缓冲并集；Moran's I / LISA；空间交叉验证",
+      "核心数字": "parks 352；天府广场 1 km 内 10 个公园质心、最近约 496.4 m",
+      "限制（不能得出什么）": "质心/直线口径不等于步行可达；Columbus 不作位置图；相关不等于因果",
+      "个人贡献": "数据清洗、统计、脚本与图件",
+      "链接": "示例/第一季/1-07、第二季/2-06、2-07"
+    },
+    {
+      "案例": "案例 2（工程/Web）",
+      "问题": "成都公园/医院最小 WebGIS 与空间 API",
+      "数据与许可": "成都 OSM（ODbL 1.0）",
+      "方法": "Leaflet/MapLibre 页面；FastAPI TestClient；参数化查询与 CORS/鉴权",
+      "核心数字": "parks 352、hospitals 129、pois 6,942；API 测试通过",
+      "限制（不能得出什么）": "本地演示不等于公网部署；Docker/GeoServer 未在本机实跑；不提供真实密钥",
+      "个人贡献": "页面、接口、测试与安全清单",
+      "链接": "示例/第一季/1-12、第二季/2-19、2-20、2-22"
+    },
+    {
+      "案例": "案例 3（三维/行业）",
+      "问题": "校园建筑三维与 LiDAR/热红外多源演示",
+      "数据与许可": "OSM（ODbL）；USGS LiDAR（公有领域）；Landsat（公有领域）；VNL V2（CC BY 4.0）；WorldCover（CC BY 4.0）",
+      "方法": "3D Tiles 头信息与 b3dm 检查；校园建筑挤出；多源栅格统计与口径核对",
+      "核心数字": "校园建筑 1,097 栋；ST_B10 均值 309.58 K；VIIRS 均值 75.29；地震 66,453 条",
+      "限制（不能得出什么）": "校园挤出为估算、非实景三维/BIM；ST_B10 非 LST；单景不做多年趋势；夜光非 120 m",
+      "个人贡献": "数据核对、三维页面与行业案例整理",
+      "链接": "示例/第二季/2-23、2-24"
+    }
+  ],
+  "pitch_5min": {
+    "chars": 1341,
+    "target_seconds": 300,
+    "safe_range_seconds": [
+      280,
+      310
+    ],
+    "sections": [
+      "0:00–1:00 问题与对象",
+      "1:00–2:00 数据与许可",
+      "2:00–3:30 方法与演示",
+      "3:30–4:30 结果与边界",
+      "4:30–5:00 复盘与下一步"
+    ]
+  },
+  "rubric": {
+    "total": 31,
+    "max": 35,
+    "pass_score": 24,
+    "zero_rule": "任一项 0 分退回修改",
+    "verdict": "可进入路演",
+    "items": [
+      {
+        "criterion": "问题具体、可验证",
+        "score": 4,
+        "evidence": "对象=天府广场/成都 OSM；问题=1 km 质心口径公园数；可复算"
+      },
+      {
+        "criterion": "数据真实、许可清楚",
+        "score": 5,
+        "evidence": "课程数据包；OSM ODbL、USGS、CC BY 等逐项署名；快照日期明确"
+      },
+      {
+        "criterion": "方法匹配问题",
+        "score": 4,
+        "evidence": "EPSG:32648 缓冲 + 质心口径 + 路网对照；不用 4326 缓冲"
+      },
+      {
+        "criterion": "结果有数字和图、可复现",
+        "score": 5,
+        "evidence": "352/135/10/496.4 m；run.py 一键复现；evidence_card.png"
+      },
+      {
+        "criterion": "限制与不确定性诚实",
+        "score": 5,
+        "evidence": "质心≠边界≠步行；直线≠路网；Columbus 局部坐标；ST_B10 非 LST"
+      },
+      {
+        "criterion": "表达与可视化清楚",
+        "score": 4,
+        "evidence": "证据卡 6 行结构；地图/表格/图例齐全；图面署名"
+      },
+      {
+        "criterion": "AI 使用可审计",
+        "score": 4,
+        "evidence": "AI_AUDIT.md 模板；数字均回到原始数据复核；AI 不编经历"
+      }
+    ]
+  },
+  "sensitive_scan": {
+    "targets": [
+      "outputs/sample_portfolio.md",
+      "outputs/portfolio_matrix.md",
+      "outputs/pitch_5min.md"
+    ],
+    "hits": 11,
+    "items": [
+      {
+        "file": "outputs/sample_portfolio.md",
+        "line": 3,
+        "match": "落地",
+        "context": "> 说明：以下三张作品卡是课程教学虚构样本，用于演示“作品集七项证据链”与敏感措辞扫描；不是真实学员成果，也不是真实落地项目。"
+      },
+      {
+        "file": "outputs/sample_portfolio.md",
+        "line": 11,
+        "match": "独立完成",
+        "context": "- 个人贡献：独立完成数据清洗、缓冲统计与前端页面搭建；AI 辅助生成初始页面骨架，已逐项复核数据与交互。"
+      },
+      {
+        "file": "outputs/sample_portfolio.md",
+        "line": 18,
+        "match": "54.91%",
+        "context": "- 结果：ST_B10 亮度温度 299.43–329.28 K，均值 309.58 K；VIIRS 夜光均值 75.29（2023 年年均、原生约 500 m、展示网格 1000×686）；WorldCover 建成区 54.91%。"
+      },
+      {
+        "file": "outputs/sample_portfolio.md",
+        "line": 33,
+        "match": "主导",
+        "context": "- 原句（不应直接使用）：我主导了成都智慧城市项目并独立完成 99% 精度的分类模型，已在多个部门落地上线。"
+      },
+      {
+        "file": "outputs/sample_portfolio.md",
+        "line": 33,
+        "match": "独立完成",
+        "context": "- 原句（不应直接使用）：我主导了成都智慧城市项目并独立完成 99% 精度的分类模型，已在多个部门落地上线。"
+      },
+      {
+        "file": "outputs/sample_portfolio.md",
+        "line": 33,
+        "match": "99%",
+        "context": "- 原句（不应直接使用）：我主导了成都智慧城市项目并独立完成 99% 精度的分类模型，已在多个部门落地上线。"
+      },
+      {
+        "file": "outputs/sample_portfolio.md",
+        "line": 33,
+        "match": "落地",
+        "context": "- 原句（不应直接使用）：我主导了成都智慧城市项目并独立完成 99% 精度的分类模型，已在多个部门落地上线。"
+      },
+      {
+        "file": "outputs/sample_portfolio.md",
+        "line": 33,
+        "match": "上线",
+        "context": "- 原句（不应直接使用）：我主导了成都智慧城市项目并独立完成 99% 精度的分类模型，已在多个部门落地上线。"
+      },
+      {
+        "file": "outputs/sample_portfolio.md",
+        "line": 34,
+        "match": "99%",
+        "context": "- 改写建议：我完成了课程数据的参考分类练习，随机交叉验证总体精度 99% 不能代表空间泛化；项目仅作教学演示，未上线、未被采纳。"
+      },
+      {
+        "file": "outputs/sample_portfolio.md",
+        "line": 34,
+        "match": "上线",
+        "context": "- 改写建议：我完成了课程数据的参考分类练习，随机交叉验证总体精度 99% 不能代表空间泛化；项目仅作教学演示，未上线、未被采纳。"
+      },
+      {
+        "file": "outputs/portfolio_matrix.md",
+        "line": 15,
+        "match": "主导",
+        "context": "3. **个人贡献是什么？** 写清自己完成的数据、方法、代码与图件；AI 参与部分写入 `AI_AUDIT.md`，不夸大、不写成“主导”。"
+      }
+    ]
+  },
+  "external_notes": {
+    "WebGIS_API_Cesium_demo_recording": "视频文案步骤 6 为环境前提：本机未录制 WebGIS/API/Cesium 界面演示，未声称已上线；示例提供本地可运行页面与数据核对，录屏需预演或使用备用素材。"
+  },
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/evidence_card.png",
+    "outputs/portfolio_matrix.md",
+    "outputs/pitch_5min.md",
+    "outputs/rubric.md",
+    "outputs/rubric.png",
+    "outputs/sensitive_scan.csv",
+    "outputs/sensitive_scan.md",
+    "outputs/checklist.md",
+    "outputs/AI_AUDIT.md",
+    "outputs/sample_portfolio.md",
+    "outputs/resume_template.md"
+  ]
+}

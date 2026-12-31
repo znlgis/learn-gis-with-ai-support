@@ -1,0 +1,28 @@
+{
+  "command": "gdalwarp -t_srs EPSG:3857 -te 11570000 3560000 11600000 3585000 数据/03_遥感影像/s2_S2A_20230903_B04.tif <temp>/b04_3857.tif -overwrite",
+  "source_size": [
+    1640,
+    1290
+  ],
+  "source_pixel_size_m": [
+    10.0,
+    -10.0
+  ],
+  "target_crs": "EPSG:3857",
+  "target_bounds": [
+    11570000,
+    3560000,
+    11600000,
+    3585000
+  ],
+  "target_size": [
+    2582,
+    2151
+  ],
+  "target_pixel_size_m": [
+    11.6189,
+    -11.6225
+  ],
+  "target_valid_pixels": 273091,
+  "note": "从 10 m UTM 网格换到 Web Mercator 后像元变为约 11.62 m（该纬度尺度放大）；重投影会重采样，面积/距离分析不应在 3857 上直接做。"
+}

@@ -1,0 +1,129 @@
+{
+  "episode": "1-02",
+  "title": "为什么你的地图会歪？10 分钟讲透坐标系和投影",
+  "status": "ok",
+  "steps_verified_locally": [
+    "步骤 1：读取四份数据的 CRS 与坐标范围",
+    "步骤 2：核对 NGS 控制点的属性与基准",
+    "步骤 3：用 pyproj 复现 NGS 的 easting/northing",
+    "步骤 4：成都中心点转换与“错误示范”",
+    "步骤 5：量一量 0.01 度到底多大"
+  ],
+  "steps_environment_only": [
+    "步骤 6（选做）：QGIS 叠加目视复核（环境前提，未在本机实跑；提供 qgis/overlay_check.md 预演说明）"
+  ],
+  "audit_layer_count": 12,
+  "columbus_note": {
+    "crs_label": "EPSG:4326",
+    "bounds": [
+      5.874907,
+      10.78863,
+      11.28742,
+      14.74245
+    ],
+    "conclusion": "Columbus 标签 EPSG:4326 但数值为局部平面坐标；不得作位置图，不得据此计算真实面积/距离。"
+  },
+  "ngs_control_points": {
+    "count": 681,
+    "horizontal_datum": {
+      "NAD 83": 681
+    },
+    "vertical_datum": {
+      "NAVD 88": 648,
+      "缺失": 33
+    },
+    "elev_m_nonnull": 648,
+    "elev_m_min": -25.058,
+    "elev_m_max": 181.3,
+    "ellipsoid_height_m_nonnull": 34,
+    "first_row": {
+      "id": "AH7372",
+      "easting": 323377.741,
+      "northing": 4306851.99
+    },
+    "second_row_pyproj": {
+      "id": "AI4420",
+      "easting": 324117.584,
+      "northing": 4306588.745
+    },
+    "max_abs_diff_easting_m": 0.000535,
+    "max_abs_diff_northing_m": 0.00053,
+    "rounding_note": "最大残差约 0.0005 m，来自 NGS 表值三位小数舍入，属毫米级/亚毫米级一致。"
+  },
+  "chengdu_center_transforms": [
+    {
+      "target_crs": "EPSG:32648",
+      "note": "WGS 84 / UTM zone 48N（成都正确带）",
+      "x": 410514.47,
+      "y": 3382629.69,
+      "back_lon": 104.0668,
+      "back_lat": 30.5728,
+      "roundtrip_ok": true
+    },
+    {
+      "target_crs": "EPSG:3857",
+      "note": "WGS 84 / Web Mercator（展示用，非面积/距离统计）",
+      "x": 11584663.18,
+      "y": 3577392.49,
+      "back_lon": 104.0668,
+      "back_lat": 30.5728,
+      "roundtrip_ok": true
+    },
+    {
+      "target_crs": "EPSG:26918",
+      "note": "NAD83 / UTM zone 18N（错误示范：北美带）",
+      "x": 589485.53,
+      "y": 16613300.19,
+      "back_lon": 104.0668,
+      "back_lat": 30.5728,
+      "roundtrip_ok": true
+    }
+  ],
+  "buffer_001deg": {
+    "center_lon": 104.0,
+    "center_lat": 30.67,
+    "buffer_deg": 0.01,
+    "bounds": [
+      103.99,
+      30.66,
+      104.01,
+      30.68
+    ],
+    "east_km": 0.958,
+    "north_km": 1.109,
+    "square_area_km2": 3.332,
+    "deg_lon_per_km": 0.010435,
+    "deg_lat_per_km": 0.009019,
+    "note": "在 30.67°N，0.01° 经度约 0.958 km，0.01° 纬度约 1.109 km；0.01° 不是 1 km，也不是正圆。"
+  },
+  "files": [
+    {
+      "path": "outputs/crs_audit.csv",
+      "bytes": 3547
+    },
+    {
+      "path": "outputs/ngs_attributes.json",
+      "bytes": 1051
+    },
+    {
+      "path": "outputs/ngs_easting_northing_check.csv",
+      "bytes": 85042
+    },
+    {
+      "path": "outputs/chengdu_transforms.csv",
+      "bytes": 378
+    },
+    {
+      "path": "outputs/coordinate_measurements.json",
+      "bytes": 403
+    },
+    {
+      "path": "outputs/coordinate_checklist.md",
+      "bytes": 4954
+    },
+    {
+      "path": "outputs/crs_projection_overview.png",
+      "bytes": 207050
+    }
+  ]
+}

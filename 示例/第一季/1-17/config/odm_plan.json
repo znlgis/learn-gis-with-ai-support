@@ -1,0 +1,40 @@
+{
+  "note": "ODM 重建预演配置（环境前提，未在本机实跑）",
+  "docker_check": "docker --version",
+  "project_path": "/datasets",
+  "dataset_name": "brighton",
+  "mount": "数据/06_点云与无人机 -> /datasets/brighton（其下直接含 images/）",
+  "positional_args": [
+    "brighton"
+  ],
+  "options": {
+    "orthophoto_resolution": 5,
+    "dsm": true,
+    "dtm": true,
+    "feature_quality": "medium",
+    "pc_quality": "medium",
+    "max_concurrency": 4
+  },
+  "expected_outputs_if_success": [
+    "odm_orthophoto/odm_orthophoto.tif",
+    "odm_dem/dsm.tif",
+    "odm_dem/dtm.tif",
+    "odm_georeferencing/odm_georeferenced_model.laz",
+    "odm_texturing/odm_textured_model_geo.obj"
+  ],
+  "failure_checks": [
+    "照片数量不足 / 覆盖不足（本子集仅 18 张连续航片，无 GCP/RTK）",
+    "弱纹理、运动模糊或过曝",
+    "无相机内参/地面控制，绝对精度无保证",
+    "内存不足（调小 max-concurrency）",
+    "路径含中文/空格导致挂载失败（可先复制到纯英文路径）"
+  ],
+  "downgrade_order": [
+    "先核对照片覆盖与重叠（见 outputs/spacing.csv 与 outputs/photo_geometry.png）",
+    "降低 --pc-quality 与 --feature-quality 保证跑通",
+    "不建议一上来调高参数或把正射分辨率调到 1",
+    "仍失败则改用 1-19 的 PDAL 点云读取与 DEM 对照展示链路，但必须标注二者非本航片重建结果"
+  ],
+  "executed": false,
+  "disclaimer": "不承诺重建成功；不报未实测的正射/DSM 精度；输出只能说“若运行成功预计生成”，不得写“已生成”。"
+}

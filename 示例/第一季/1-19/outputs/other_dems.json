@@ -1,0 +1,55 @@
+{
+  "dem_chengdu_30m": {
+    "size": [
+      1640,
+      1290
+    ],
+    "pixel_size": [
+      10.0,
+      10.0
+    ],
+    "origin": [
+      392642.028,
+      3399661.19
+    ],
+    "dtype": "float64",
+    "nodata": -9999.0,
+    "min": 483.364,
+    "max": 544.958,
+    "mean": 508.864,
+    "std": 9.532,
+    "valid_pixels": 2115600,
+    "total_pixels": 2115600,
+    "valid_fraction_pct": 100.0,
+    "epsg": 32648,
+    "compression": "DEFLATE",
+    "bytes": 5736628
+  },
+  "dem_dujiangyan_30m": {
+    "size": [
+      1550,
+      1463
+    ],
+    "pixel_size": [
+      10.0,
+      10.0
+    ],
+    "origin": [
+      339338.856,
+      3427487.838
+    ],
+    "dtype": "float64",
+    "nodata": -9999.0,
+    "min": 839.505,
+    "max": 2862.285,
+    "mean": 1539.312,
+    "std": 364.343,
+    "valid_pixels": 2267650,
+    "total_pixels": 2267650,
+    "valid_fraction_pct": 100.0,
+    "epsg": 32648,
+    "compression": "DEFLATE",
+    "bytes": 6933905
+  },
+  "note": "Mapzen/SRTMGL1（CC BY 4.0），成都/都江堰，与马里兰 LiDAR 样区地点、类型、来源均不同，仅作对照"
+}

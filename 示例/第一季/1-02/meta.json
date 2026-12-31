@@ -1,0 +1,54 @@
+{
+  "episode": "1-02",
+  "season": "第一季",
+  "title": "为什么你的地图会歪？10 分钟讲透坐标系和投影",
+  "summary": "对四份课程数据做 CRS 体检（识破 Columbus 局部坐标陷阱），用 pyproj 复现 681 个 NGS 控制点 easting/northing（亚毫米级），演示成都中心点在 EPSG:32648/3857/26918 的转换与 0.01° 实测（东西 0.958 km、南北 1.109 km），并生成图件与作业体检表。",
+  "kind": [
+    "data-audit",
+    "map",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第一季/1-02/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/crs_audit.csv",
+    "outputs/coordinate_checklist.md",
+    "outputs/ngs_attributes.json",
+    "outputs/ngs_easting_northing_check.csv",
+    "outputs/chengdu_transforms.csv",
+    "outputs/coordinate_measurements.json",
+    "outputs/crs_projection_overview.png"
+  ],
+  "data_used": [
+    "数据/01_全球底图/natural_earth_110m.gpkg",
+    "数据/02_城市OSM/chengdu_osm.gpkg",
+    "数据/07_测量控制点/control_points.gpkg",
+    "数据/09_社会经济统计/columbus_neighborhoods.gpkg"
+  ],
+  "license": [
+    "Natural Earth 110m（公有领域）",
+    "© OpenStreetMap contributors（ODbL 1.0）",
+    "NOAA/NGS（CC0 1.0，华盛顿特区 NAD83/NAVD88）",
+    "GeoDa Columbus（教学研究使用，引用 Anselin 1988；局部坐标，不作位置图）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "geopandas 1.2+",
+    "pyproj 3.8+",
+    "shapely 2.2+",
+    "matplotlib（中文字体）"
+  ],
+  "unverified_external": [
+    "QGIS 叠加目视复核（步骤 6 选做；环境前提，未在本机实跑，仅提供 qgis/overlay_check.md 预演说明）"
+  ],
+  "steps_covered": [
+    "步骤 1：读取四份数据的 CRS 与坐标范围",
+    "步骤 2：核对 NGS 控制点的属性与基准",
+    "步骤 3：用 pyproj 复现 NGS 的 easting/northing",
+    "步骤 4：成都中心点转换与“错误示范”",
+    "步骤 5：量一量 0.01 度到底多大",
+    "步骤 6（选做）：在 QGIS 里叠一遍，看“歪”在哪里（环境前提，未在本机实跑）"
+  ],
+  "verified": true
+}

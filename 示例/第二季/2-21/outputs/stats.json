@@ -1,0 +1,48 @@
+{
+  "stats": {
+    "parks": 352,
+    "parks_named": 135,
+    "parks_ge_100k_m2": 26,
+    "parks_median_area_m2": 9459.5,
+    "parks_max_area_m2": 1503010.4,
+    "pois": 6942,
+    "hospitals": 129,
+    "roads_major": 2081,
+    "tianfu_1km_poi": 341,
+    "chunxi_1km_poi": 414,
+    "nearest_park_centroid_median_m": 389.7,
+    "poi_within_500m_of_park": 4683,
+    "poi_within_1000m_of_park": 6858,
+    "poi_types": {
+      "restaurant": 996,
+      "cafe": 385,
+      "hotel": 219,
+      "museum": 14,
+      "attraction": 40,
+      "artwork": 50
+    },
+    "amenity_null": 2546,
+    "shop_null": 4789,
+    "api_parks_near_count": 10,
+    "api_nearest_m": 496.4,
+    "api_nearest_osm_id": 993208574,
+    "earthquakes_default_bbox": 14,
+    "earthquakes_maincity_bbox": 0
+  },
+  "copy_expected_diff": {
+    "nearest_park_median_m": 389.7,
+    "copy_expected_median_m": 390.5,
+    "within_500m": 4683,
+    "copy_expected_within_500m": 4665,
+    "within_1000m": 6858,
+    "copy_expected_within_1000m": 6844,
+    "note": "本机用 shapely 质心 + haversine（R=6371008.8）实测为 389.7 m / 4,683 / 6,858；视频文案为 390.5 m / 4,665 / 6,844，差异小于 0.5%，源于质心/距离实现口径，不硬凑数字。"
+  },
+  "file_bytes": {
+    "parks.geojson": 195326,
+    "pois.geojson": 1749990,
+    "hospitals.geojson": 63021,
+    "roads_major.geojson": 901132,
+    "usgs_earthquakes_2015_2024_m45.gpkg": 14086144
+  }
+}

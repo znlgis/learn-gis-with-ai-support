@@ -1,0 +1,30 @@
+{
+  "inputs": {
+    "s2": "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+    "scl": "数据/03_遥感影像/s2_S2A_20230903_SCL.tif",
+    "dem": "数据/04_DEM与地形/dem_chengdu_30m.tif"
+  },
+  "outputs": {
+    "raw": "示例/第二季/2-01/outputs/pipeline_20m/raw",
+    "processed": "示例/第二季/2-01/outputs/pipeline_20m/processed",
+    "logs": "示例/第二季/2-01/outputs/logs_20m",
+    "manifest": "示例/第二季/2-01/outputs/pipeline_20m/manifest.json"
+  },
+  "s2_clip": {
+    "bounds": [395000, 3393000, 403000, 3399000],
+    "width": null,
+    "height": null,
+    "pixel_size_m": 20,
+    "resampling": "near",
+    "nodata": 0,
+    "output_type": "UInt16"
+  },
+  "dem_wgs84": {
+    "target_crs": "EPSG:4326",
+    "resampling": "bilinear",
+    "nodata": -9999,
+    "output_type": "Float32"
+  },
+  "valid_ratio_min": 0.99,
+  "force": false
+}

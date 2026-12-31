@@ -1,0 +1,448 @@
+{
+  "episode": "2-11",
+  "title": "机器学习与空间交叉验证：99% 的精度，可能只是“自己考自己”",
+  "data": {
+    "s2_stack": "s2_l2a_20230903_stack.tif",
+    "bands": "B02_blue,B03_green,B04_red,B08_nir,B11_swir16,B12_swir22",
+    "scene": "S2A_48RUU_20230903_1_L2A",
+    "source_date": "2023-09-03T03:49:52.616000Z",
+    "worldcover": "worldcover_2021_chengdu.tif",
+    "scl": "s2_S2A_20230903_SCL.tif",
+    "width": 1640,
+    "height": 1290,
+    "cell_m": 10,
+    "crs": "EPSG:32648"
+  },
+  "valid_pixels": 2115599,
+  "sample_size": 30000,
+  "features": [
+    "B02_blue",
+    "B03_green",
+    "B04_red",
+    "B08_nir",
+    "B11_swir16",
+    "B12_swir22",
+    "NDVI",
+    "NDWI",
+    "NDBI"
+  ],
+  "class_distribution": {
+    "10": 7592,
+    "30": 1330,
+    "40": 3445,
+    "50": 16438,
+    "60": 1071,
+    "80": 124
+  },
+  "n_blocks_1km": 221,
+  "seed": 20261227,
+  "sklearn_version": "1.10.0",
+  "adjacent_same_class_rate": {
+    "horizontal": 0.8693,
+    "vertical": 0.8688
+  },
+  "metrics": {
+    "kNN_random": {
+      "OA": 0.6542,
+      "macro_recall": 0.3834,
+      "macro_precision": 0.4725,
+      "macro_F1": 0.406,
+      "macro_IoU": 0.288
+    },
+    "kNN_spatial_1km": {
+      "OA": 0.6486,
+      "macro_recall": 0.3792,
+      "macro_precision": 0.4493,
+      "macro_F1": 0.3993,
+      "macro_IoU": 0.284
+    },
+    "RF_random": {
+      "OA": 0.6895,
+      "macro_recall": 0.4058,
+      "macro_precision": 0.5289,
+      "macro_F1": 0.4274,
+      "macro_IoU": 0.3108
+    },
+    "RF_spatial_1km": {
+      "OA": 0.6846,
+      "macro_recall": 0.3944,
+      "macro_precision": 0.4803,
+      "macro_F1": 0.4136,
+      "macro_IoU": 0.3013
+    }
+  },
+  "per_class_RF_spatial_1km": [
+    {
+      "class": 10,
+      "class_cn": "树木",
+      "support": 7592,
+      "recall": 0.5458,
+      "precision": 0.618,
+      "f1": 0.5797,
+      "iou": 0.4081
+    },
+    {
+      "class": 30,
+      "class_cn": "草地",
+      "support": 1330,
+      "recall": 0.0722,
+      "precision": 0.3491,
+      "f1": 0.1196,
+      "iou": 0.0636
+    },
+    {
+      "class": 40,
+      "class_cn": "农田",
+      "support": 3445,
+      "recall": 0.3478,
+      "precision": 0.4485,
+      "f1": 0.3918,
+      "iou": 0.2436
+    },
+    {
+      "class": 50,
+      "class_cn": "建成区",
+      "support": 16438,
+      "recall": 0.9149,
+      "precision": 0.7441,
+      "f1": 0.8207,
+      "iou": 0.696
+    },
+    {
+      "class": 60,
+      "class_cn": "裸地",
+      "support": 1071,
+      "recall": 0.0019,
+      "precision": 0.04,
+      "f1": 0.0036,
+      "iou": 0.0018
+    },
+    {
+      "class": 80,
+      "class_cn": "水体",
+      "support": 124,
+      "recall": 0.4839,
+      "precision": 0.6818,
+      "f1": 0.566,
+      "iou": 0.3947
+    }
+  ],
+  "per_class_RF_random": [
+    {
+      "class": 10,
+      "class_cn": "树木",
+      "support": 7592,
+      "recall": 0.5516,
+      "precision": 0.6243,
+      "f1": 0.5857,
+      "iou": 0.4142
+    },
+    {
+      "class": 30,
+      "class_cn": "草地",
+      "support": 1330,
+      "recall": 0.0865,
+      "precision": 0.4093,
+      "f1": 0.1428,
+      "iou": 0.0769
+    },
+    {
+      "class": 40,
+      "class_cn": "农田",
+      "support": 3445,
+      "recall": 0.3666,
+      "precision": 0.4699,
+      "f1": 0.4119,
+      "iou": 0.2593
+    },
+    {
+      "class": 50,
+      "class_cn": "建成区",
+      "support": 16438,
+      "recall": 0.915,
+      "precision": 0.7458,
+      "f1": 0.8217,
+      "iou": 0.6974
+    },
+    {
+      "class": 60,
+      "class_cn": "裸地",
+      "support": 1071,
+      "recall": 0.0149,
+      "precision": 0.25,
+      "f1": 0.0282,
+      "iou": 0.0143
+    },
+    {
+      "class": 80,
+      "class_cn": "水体",
+      "support": 124,
+      "recall": 0.5,
+      "precision": 0.6739,
+      "f1": 0.5741,
+      "iou": 0.4026
+    }
+  ],
+  "confusion_matrix_RF_spatial_1km": {
+    "labels": [
+      10,
+      30,
+      40,
+      50,
+      60,
+      80
+    ],
+    "matrix": [
+      [
+        4144,
+        44,
+        834,
+        2555,
+        5,
+        10
+      ],
+      [
+        288,
+        96,
+        316,
+        626,
+        3,
+        1
+      ],
+      [
+        1142,
+        92,
+        1198,
+        1006,
+        7,
+        0
+      ],
+      [
+        1049,
+        34,
+        281,
+        15039,
+        29,
+        6
+      ],
+      [
+        62,
+        9,
+        42,
+        945,
+        2,
+        11
+      ],
+      [
+        21,
+        0,
+        0,
+        39,
+        4,
+        60
+      ]
+    ]
+  },
+  "confusion_matrix_RF_random": {
+    "labels": [
+      10,
+      30,
+      40,
+      50,
+      60,
+      80
+    ],
+    "matrix": [
+      [
+        4188,
+        43,
+        812,
+        2527,
+        10,
+        12
+      ],
+      [
+        282,
+        115,
+        306,
+        621,
+        5,
+        1
+      ],
+      [
+        1102,
+        78,
+        1263,
+        996,
+        5,
+        1
+      ],
+      [
+        1067,
+        36,
+        267,
+        15040,
+        23,
+        5
+      ],
+      [
+        51,
+        9,
+        40,
+        944,
+        16,
+        11
+      ],
+      [
+        18,
+        0,
+        0,
+        39,
+        5,
+        62
+      ]
+    ]
+  },
+  "extra_features_experiment": {
+    "added": [
+      "3x3 texture (std of mean DN)",
+      "B11/B12 ratio"
+    ],
+    "kNN_spatial_1km": {
+      "OA": 0.658,
+      "macro_recall": 0.3867,
+      "macro_precision": 0.4474,
+      "macro_F1": 0.4036,
+      "macro_IoU": 0.2878
+    },
+    "RF_spatial_1km_120trees": {
+      "OA": 0.6907,
+      "macro_recall": 0.4093,
+      "macro_precision": 0.5105,
+      "macro_F1": 0.4286,
+      "macro_IoU": 0.3143
+    },
+    "RF_small_class_recall_base": {
+      "30": 0.0722,
+      "60": 0.0019,
+      "80": 0.4839
+    },
+    "RF_small_class_recall_ext": {
+      "30": 0.0797,
+      "60": 0.0084,
+      "80": 0.5323
+    }
+  },
+  "block_scale_sensitivity": [
+    {
+      "block_km": "0.5km",
+      "n_blocks": 858,
+      "rf_OA": 0.6867,
+      "rf_macro_F1": 0.4188,
+      "kNN_OA": 0.6527,
+      "kNN_macro_F1": 0.4012
+    },
+    {
+      "block_km": "1km",
+      "n_blocks": 221,
+      "rf_OA": 0.6852,
+      "rf_macro_F1": 0.4166,
+      "kNN_OA": 0.6486,
+      "kNN_macro_F1": 0.3993
+    },
+    {
+      "block_km": "2km",
+      "n_blocks": 63,
+      "rf_OA": 0.6839,
+      "rf_macro_F1": 0.4114,
+      "kNN_OA": 0.6474,
+      "kNN_macro_F1": 0.3894
+    }
+  ],
+  "buffer_sensitivity": [
+    {
+      "buffer_m": 0,
+      "n_blocks_1km": 221,
+      "rf_OA": 0.6852,
+      "rf_macro_F1": 0.4166,
+      "removed_training_samples": 0,
+      "min_train_size": 23894
+    },
+    {
+      "buffer_m": 200,
+      "n_blocks_1km": 221,
+      "rf_OA": 0.6842,
+      "rf_macro_F1": 0.4177,
+      "removed_training_samples": 15683,
+      "min_train_size": 20686
+    }
+  ],
+  "scl_distribution": [
+    {
+      "scl_code": 2,
+      "meaning": "dark_area",
+      "pixels": 4,
+      "pct": 0.0
+    },
+    {
+      "scl_code": 3,
+      "meaning": "cloud_shadow",
+      "pixels": 95832,
+      "pct": 4.53
+    },
+    {
+      "scl_code": 4,
+      "meaning": "vegetation",
+      "pixels": 783620,
+      "pct": 37.04
+    },
+    {
+      "scl_code": 5,
+      "meaning": "not_vegetated",
+      "pixels": 1183268,
+      "pct": 55.931
+    },
+    {
+      "scl_code": 6,
+      "meaning": "water",
+      "pixels": 1844,
+      "pct": 0.087
+    },
+    {
+      "scl_code": 7,
+      "meaning": "unclassified",
+      "pixels": 3012,
+      "pct": 0.142
+    },
+    {
+      "scl_code": 8,
+      "meaning": "cloud_medium",
+      "pixels": 13264,
+      "pct": 0.627
+    },
+    {
+      "scl_code": 9,
+      "meaning": "cloud_high",
+      "pixels": 34756,
+      "pct": 1.643
+    }
+  ],
+  "checks": {
+    "valid_2115599": true,
+    "sample_30000": true,
+    "blocks_221": true,
+    "kNN_random_0.6542": true,
+    "kNN_spatial_0.6486": true,
+    "RF_random_0.6894": true,
+    "RF_spatial_0.6846": true,
+    "cm_spatial_matches": true,
+    "block_disjoint": true
+  },
+  "boundary_notes": [
+    "标签为 WorldCover 2021 参考，不是 2023-09-03 的真值；水体和裸地样本少（124/1071），OA 受类别不平衡影响。",
+    "本演示 OA 约 68–69%，不是 99%：随机与 1 km 空间块 CV 仅差约 0.5 个百分点，说明本数据/本模型下泄漏不是精度虚高主因，但仍须以空间块 CV 为主报告。",
+    "标准化使用全样本均值/方差（含测试折），属轻微泄漏；作业可改为仅用训练折统计并说明差异。",
+    "2 km 块与 200 m 缓冲实验使用 120 棵树（控制耗时），主结果 200 棵；块尺度与缓冲会影响结果。"
+  ],
+  "elapsed_sec": 37.17
+}

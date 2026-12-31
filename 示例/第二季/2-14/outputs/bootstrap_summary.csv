@@ -1,0 +1,2 @@
+n,mean,sd,bootstrap_iterations,bootstrap_seed_rule,ci95_low,ci95_high,ci95_halfwidth,analytic_halfwidth,samples_inside_dem,max_abs_diff_dem_pixel
+90,508.761,9.538,2000,"pandas sample(random_state=i), i=0..1999",506.8,510.76,1.98,1.97,90,0.004938

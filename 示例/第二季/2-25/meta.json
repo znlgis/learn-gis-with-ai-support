@@ -1,0 +1,72 @@
+{
+  "episode": "2-25",
+  "season": "第二季",
+  "title": "结营作品集与路演（第二季结营）",
+  "summary": "逐项复核 2-25 核心数字（352/129/ST_B10/VIIRS/地震/WorldCover/NDVI 等），生成作品矩阵、证据卡、5 分钟路演稿、七项评分表、敏感措辞扫描与提交前自检包。",
+  "kind": [
+    "report",
+    "data-audit",
+    "portfolio"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-25/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/evidence_card.png",
+    "outputs/portfolio_matrix.md",
+    "outputs/pitch_5min.md",
+    "outputs/rubric.md",
+    "outputs/rubric.png",
+    "outputs/sensitive_scan.csv",
+    "outputs/sensitive_scan.md",
+    "outputs/checklist.md",
+    "outputs/AI_AUDIT.md",
+    "outputs/sample_portfolio.md",
+    "outputs/resume_template.md"
+  ],
+  "data_used": [
+    "数据/02_城市OSM/parks.geojson",
+    "数据/02_城市OSM/hospitals.geojson",
+    "数据/02_城市OSM/pois.geojson",
+    "数据/02_城市OSM/roads_major.geojson",
+    "数据/08_夜间灯光与热红外/chengdu_landsat_st_b10.tif",
+    "数据/08_夜间灯光与热红外/chengdu_viirs_nightlight.tif",
+    "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+    "数据/03_遥感影像/ndvi_2019_2023_stack.tif",
+    "数据/04_DEM与地形/dem_chengdu_30m.tif",
+    "数据/04_DEM与地形/slope_chengdu.tif",
+    "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg",
+    "数据/07_测量控制点/control_points.gpkg",
+    "数据/10_三维/campus_buildings.geojson",
+    "数据/06_点云与无人机/lidar_dem.tif"
+  ],
+  "license": [
+    "© OpenStreetMap contributors（ODbL 1.0，2026-12-27 快照）",
+    "Copernicus Sentinel-2 L2A（免费开放，需署名）",
+    "ESA WorldCover 2021 v200（CC BY 4.0）",
+    "Mapzen Terrain Tiles / SRTMGL1（CC BY 4.0）",
+    "USGS/NASA Landsat（公有领域）",
+    "Hengl (2025) / VNL V2（CC BY 4.0）",
+    "USGS 地震目录（公有领域）",
+    "NOAA/NGS（CC0 1.0）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "GDAL 3.13+",
+    "geopandas 1.2+",
+    "matplotlib 3.11+"
+  ],
+  "unverified_external": [
+    "WebGIS / API / Cesium 演示录屏（步骤 6 环境前提，本机未录制界面演示；需预演或备用素材）"
+  ],
+  "steps_covered": [
+    "步骤 1：确认环境与工作目录",
+    "步骤 2：逐项核对作品集里会引用的核心数字",
+    "步骤 3：扫描作品集里的敏感措辞与百分比",
+    "步骤 4：写作品矩阵与证据卡",
+    "步骤 5：计时演练 5 分钟路演",
+    "步骤 6（环境前提，需预演）：WebGIS / API / Cesium 演示录屏（未实跑，提供本地示例与说明）",
+    "步骤 7：提交前自检（文件、隐私与 AI 审计）"
+  ],
+  "verified": true
+}

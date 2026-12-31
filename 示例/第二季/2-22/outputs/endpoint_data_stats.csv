@@ -1,0 +1,16 @@
+metric,value
+tianfu_1km_parks_centroid,10
+tianfu_1km_nearest_park_m,497.7
+tianfu_1km_pois_centroid,339
+chunxi_1km_pois_centroid,404
+tianfu_3km_hospitals_centroid,32
+tianfu_3km_hospitals_emergency_yes,9
+hospitals_total,129
+hospitals_emergency_nonnull,16
+hospitals_emergency_yes_total,16
+parks_total,352
+parks_area_ha,1344.5
+pois_total,6942
+earthquakes_total,66453
+eq_chengdu_around_bbox_count,15
+eq_main_city_bbox_count,0

@@ -1,0 +1,4 @@
+item,size_x,size_y,origin_x,origin_y,pixel_x,pixel_y,crs
+source_stack,1640,1290,392642.028,3399661.19,10.0,-10.0,EPSG:32648
+worldcover_2021,1640,1290,392642.028,3399661.19,10.0,-10.0,EPSG:32648
+s2_aoi_mem_warp,1640,1290,392642.028,3399661.19,10.0,-10.0,EPSG:32648

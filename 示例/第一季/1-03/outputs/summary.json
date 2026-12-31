@@ -1,0 +1,166 @@
+{
+  "episode": "1-03",
+  "title": "Shapefile 又坏了？矢量数据质检 5 步法",
+  "status": "ok",
+  "steps_verified_locally": [
+    "步骤 1：查看脏数据与干净数据的结构",
+    "步骤 2：几何有效性与问题清单（核心脚本）",
+    "步骤 3：修复、重算与复验",
+    "步骤 4：一步自检与交付前终检"
+  ],
+  "steps_environment_only": [
+    "步骤 5（选做，环境前提）：在 QGIS 里目视复核（环境前提，未在本机实跑；提供 qgis/qc_visual_check.md）"
+  ],
+  "structure": {
+    "dirty_features": 22,
+    "clean_features": 21,
+    "osm_parks_features": 352,
+    "schema_same": true
+  },
+  "validity": {
+    "total": 22,
+    "valid": 19,
+    "invalid": 3,
+    "invalid_reasons": {
+      "P01": "Self-intersection[104.079416576372 30.740840691725]",
+      "P02": "Hole lies outside shell[104.984674087757 31.6937288091343]",
+      "P03": "Ring Self-intersection[104.0731349 30.7330461]"
+    },
+    "issue_park_ids": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P22"
+    ],
+    "answer_key_all_matched": true
+  },
+  "repair_area_comparison": [
+    {
+      "park_id": "P01",
+      "name": "凤凰山公园",
+      "injected_defect": "self_intersection_bowtie",
+      "reason": "Self-intersection[104.079416576372 30.740840691725]",
+      "geom_type_raw_make_valid": "MultiPolygon",
+      "geom_type_after_extract": "MultiPolygon",
+      "valid_after": true,
+      "field_area_ha": 150.3,
+      "invalid_geom_area_ha": 0.0,
+      "fixed_area_ha": 305.57,
+      "buffer0_area_ha": 152.79,
+      "diff_fixed_minus_field_ha": 155.27,
+      "diff_pct": 103.3,
+      "field_consistent": false,
+      "handling": "旗标 area_review_required：修复后面积与字段差异显著，不直接写回字段，交付前需业务复核"
+    },
+    {
+      "park_id": "P02",
+      "name": "百仁城市文化公园",
+      "injected_defect": "hole_outside_shell",
+      "reason": "Hole lies outside shell[104.984674087757 31.6937288091343]",
+      "geom_type_raw_make_valid": "MultiPolygon",
+      "geom_type_after_extract": "MultiPolygon",
+      "valid_after": true,
+      "field_area_ha": 112.55,
+      "invalid_geom_area_ha": 45.33,
+      "fixed_area_ha": 179.77,
+      "buffer0_area_ha": 112.55,
+      "diff_fixed_minus_field_ha": 67.22,
+      "diff_pct": 59.7,
+      "field_consistent": false,
+      "handling": "旗标 area_review_required：修复后面积与字段差异显著，不直接写回字段，交付前需业务复核"
+    },
+    {
+      "park_id": "P03",
+      "name": "成都露天音乐公园",
+      "injected_defect": "duplicate_vertex_spike",
+      "reason": "Ring Self-intersection[104.0731349 30.7330461]",
+      "geom_type_raw_make_valid": "GeometryCollection",
+      "geom_type_after_extract": "Polygon",
+      "valid_after": true,
+      "field_area_ha": 38.48,
+      "invalid_geom_area_ha": 38.37,
+      "fixed_area_ha": 38.37,
+      "buffer0_area_ha": 38.37,
+      "diff_fixed_minus_field_ha": -0.11,
+      "diff_pct": -0.3,
+      "field_consistent": true,
+      "handling": "重算面部件面积并记录微差（<1%），可复核后写回"
+    }
+  ],
+  "reverify": {
+    "total_features": 21,
+    "invalid_geometries": 0,
+    "missing_name": 0,
+    "duplicate_osm_id_extra_rows": 0,
+    "negative_or_missing_area": 0,
+    "crs": "EPSG:4326",
+    "area_review_required_ids": [
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "clean_reference_total_ha": 638.34,
+    "repaired_total_recomputed_ha": 860.73,
+    "p05_area_m2": 285109.4,
+    "p04_name": "天府艺术公园",
+    "duplicate_removed": "P22（与 P06 同为 osm_id=299412561）"
+  },
+  "one_liner_self_check": {
+    "total": 22,
+    "invalid": 3,
+    "missing_name": 1,
+    "duplicate_osm_id": 1
+  },
+  "repair_policy": {
+    "P01": "make_valid 后面积 305.6 ha 与字段 150.3 ha 差异显著 → 保留原字段并旗标 area_review_required，不直接改字段交付",
+    "P02": "make_valid 后面积 179.8 ha 与字段 112.6 ha 差异显著 → 保留原字段并旗标 area_review_required，不直接改字段交付",
+    "P03": "GeometryCollection 提取面部件为 Polygon，重算 38.4 ha，与字段 38.5 ha 差 -0.3% → 记录微差并复核",
+    "P04": "用 parks_clean 同 osm_id 参考补 name=天府艺术公园",
+    "P05": "area_m2 哨兵 -999 替换为 EPSG:32648 重算 285109.4 m²",
+    "P22": "与 P06 重复 osm_id=299412561，删除重复行保留 P06"
+  },
+  "files": [
+    {
+      "path": "outputs/qc_structure.json",
+      "bytes": 1236
+    },
+    {
+      "path": "outputs/qc_geometry_report.csv",
+      "bytes": 2078
+    },
+    {
+      "path": "outputs/qc_issues.csv",
+      "bytes": 1441
+    },
+    {
+      "path": "outputs/answer_key_check.csv",
+      "bytes": 331
+    },
+    {
+      "path": "outputs/repair_area_comparison.csv",
+      "bytes": 1057
+    },
+    {
+      "path": "outputs/qc_reverify.json",
+      "bytes": 461
+    },
+    {
+      "path": "outputs/final_check.json",
+      "bytes": 1400
+    },
+    {
+      "path": "outputs/parks_repaired.geojson",
+      "bytes": 27263
+    },
+    {
+      "path": "outputs/qc_defects.png",
+      "bytes": 454582
+    },
+    {
+      "path": "outputs/qc_report.md",
+      "bytes": 4526
+    }
+  ]
+}

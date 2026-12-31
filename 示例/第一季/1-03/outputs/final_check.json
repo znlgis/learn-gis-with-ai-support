@@ -1,0 +1,45 @@
+{
+  "one_liner": {
+    "command": "python -c \"import geopandas as gpd; d=gpd.read_file('数据/02_城市OSM/qc_exercise/parks_dirty.geojson'); print(len(d), int((~d.geometry.is_valid).sum()), int(d['name'].isna().sum()), int(d['osm_id'].duplicated().sum()))\"",
+    "expected_stdout": "22 3 1 1",
+    "measured": {
+      "total": 22,
+      "invalid": 3,
+      "missing_name": 1,
+      "duplicate_osm_id": 1
+    }
+  },
+  "repaired_one_liner_expected": "21 0 0 0",
+  "repaired_measured": {
+    "total": 21,
+    "invalid": 0,
+    "missing_name": 0,
+    "duplicate_osm_id": 0
+  },
+  "final_checks": [
+    "另存新文件 outputs/parks_repaired.geojson，未改写课程原始数据",
+    "复验 CRS=EPSG:4326、要素数 21、字段包含原始 9 列 + 审计列",
+    "复跑有效性 / 空值 / 重复三项统计均为 0",
+    "报告写明复验时间、复验人（运行脚本者）、复验命令",
+    "answer_key.csv 仅作自查对照，不随练习包公开"
+  ],
+  "delivery_fields": [
+    "park_id",
+    "osm_type",
+    "osm_id",
+    "name",
+    "leisure",
+    "access",
+    "opening_hours",
+    "area_m2",
+    "geometry",
+    "geom_valid_before",
+    "geom_type_before",
+    "qc_action",
+    "area_review_required",
+    "area_m2_field_original",
+    "area_m2_recomputed",
+    "area_ha_recomputed",
+    "area_diff_pct_field_vs_recomputed"
+  ]
+}

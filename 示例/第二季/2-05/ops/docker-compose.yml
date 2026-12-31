@@ -1,0 +1,29 @@
+# 2-05 目标环境预演：PostgreSQL 17 + PostGIS 3.5（环境前提，未在本机实跑；本机无 Docker）
+# 用法（预演机）：
+#   1) 在本地 shell 设置强密码环境变量（不要写入本文件/不提交）：
+#        PowerShell:  $env:POSTGRES_PASSWORD = "<本地强密码>"
+#        bash:        export POSTGRES_PASSWORD='<本地强密码>'
+#   2) docker compose -f 示例/第二季/2-05/ops/docker-compose.yml up -d
+#   3) 等待 healthy 后执行 sql/01_setup.sql、sql/02_import.sh、sql/03_queries.sql、sql/04_verify.sql
+# 注意：端口只绑定 127.0.0.1，不要改成 0.0.0.0；密码仅从环境变量注入。
+services:
+  pg-gis:
+    image: postgis/postgis:17-3.5
+    container_name: pg-gis
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: gis
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请先在本地环境设置 POSTGRES_PASSWORD，不要写入仓库}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pg_gis_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d gis"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pg_gis_data:

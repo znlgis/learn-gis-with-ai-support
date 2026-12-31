@@ -1,0 +1,127 @@
+{
+  "episode": "1-06",
+  "title": "PostGIS 第一次跑通：10 条 SQL 解决空间问题",
+  "generated_at": "2026-12-31T04:00:38",
+  "environment": {
+    "python": "3.12.16",
+    "geopandas": "1.2.1",
+    "postgis_service": "not available (local verification only)"
+  },
+  "counts": {
+    "parks": 352,
+    "hospitals": 129,
+    "pois": 6942,
+    "eq": 66453
+  },
+  "filters": {
+    "emergency_yes": 16,
+    "parks_area_gt_100000": 26,
+    "parks_name_contains_gongyuan": 80
+  },
+  "s2_bbox": {
+    "actual_raster_extent_epsg4326": {
+      "west": 103.8787,
+      "south": 30.6086,
+      "east": 104.0511,
+      "north": 30.7264
+    },
+    "sql_envelope": [
+      103.8787,
+      30.61,
+      104.0511,
+      30.725
+    ],
+    "parks_intersects": 153,
+    "hospitals_intersects": 48,
+    "pois_within": 2175
+  },
+  "huaxi": {
+    "pois_500m": 21,
+    "parks_1km": 8,
+    "hospitals_1km": 8
+  },
+  "buffer_1km": {
+    "union_km2": 246.51,
+    "sum_km2": 1385.07,
+    "hosp_inside": 107,
+    "pois_inside": 6921,
+    "universities_inside": 28,
+    "water_inside_km2": 2.91
+  },
+  "hospital_to_nearest_park_m": {
+    "median_m": 397.5,
+    "max_m": 5096.6,
+    "le_500": 84,
+    "le_1000": 107
+  },
+  "hospital_top_parks_1km": [
+    {
+      "name": "成都市第七人民医院",
+      "parks_1km": 12
+    },
+    {
+      "name": "新世纪妇儿医院",
+      "parks_1km": 8
+    },
+    {
+      "name": "通用医疗三六三医院（武侯院区）",
+      "parks_1km": 8
+    },
+    {
+      "name": "金牛区妇幼保健院",
+      "parks_1km": 7
+    },
+    {
+      "name": "四川赫尔森康复医院",
+      "parks_1km": 7
+    },
+    {
+      "name": "四川省妇幼保健院",
+      "parks_1km": 6
+    },
+    {
+      "name": "成都军区联勤部机关医院",
+      "parks_1km": 6
+    },
+    {
+      "name": "四川省人民医院",
+      "parks_1km": 6
+    },
+    {
+      "name": "成都市第六人民医院（沙河院区）",
+      "parks_1km": 6
+    },
+    {
+      "name": "成都市妇女儿童中心医院实业街院区",
+      "parks_1km": 6
+    }
+  ],
+  "earthquake": {
+    "mag_ge_6": 1237,
+    "mag_ge_7": 128,
+    "depth_lt_10": 1937,
+    "year_counts": {
+      "2015": 7121,
+      "2016": 7423,
+      "2017": 6356,
+      "2018": 7484,
+      "2019": 7188,
+      "2020": 6493,
+      "2021": 8936,
+      "2022": 7765,
+      "2023": 7546,
+      "2024": 141
+    },
+    "nearest": {
+      "place": "43 km SSE of Deyang, China",
+      "mag": 4.8,
+      "year": 2020,
+      "depth_km": 10.04,
+      "dist_km": 49.342
+    }
+  },
+  "postgis_explain_executed": false,
+  "postgis_explain_note": "环境前提，未在本机实跑；计划节点与耗时需在 PostGIS 环境记录，不承诺固定值。",
+  "checks_passed": 11,
+  "elapsed_sec": 1.97
+}

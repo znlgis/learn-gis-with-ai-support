@@ -1,0 +1,8 @@
+2026-12-31 04:01:03 [INFO] 配置: 示例/第二季/2-01/pipeline/config.json
+2026-12-31 04:01:03 [INFO] 仓库根: .
+2026-12-31 04:01:03 [START] 步骤 s2_clip -> 示例/第二季/2-01/outputs/pipeline/raw/s2_clip.tif
+2026-12-31 04:01:03 [SKIP] 步骤 s2_clip 未重跑（manifest=verified 且输出校验通过）: 800x600, EPSG:32648, bands=6, valid=100.00%; 耗时 0.10s
+2026-12-31 04:01:03 [START] 步骤 dem_wgs84 -> 示例/第二季/2-01/outputs/pipeline/processed/dem_wgs84.tif
+2026-12-31 04:01:03 [INFO] dem_wgs84 参数摘要: target_crs=EPSG:4326, resampling=bilinear, nodata=-9999
+2026-12-31 04:01:03 [OK] 步骤 dem_wgs84 -> 示例/第二季/2-01/outputs/pipeline/processed/dem_wgs84.tif (1736x1185, EPSG:4326, valid=98.16%, min=483.623 m, max=544.787 m, mean=508.866 m); 耗时 0.68s; 退出码 0
+2026-12-31 04:01:03 [INFO] 流水线结束: failures=0, 总耗时 0.78s

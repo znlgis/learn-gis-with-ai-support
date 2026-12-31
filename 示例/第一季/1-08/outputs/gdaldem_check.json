@@ -1,0 +1,33 @@
+{
+  "commands": [
+    "gdaldem slope 数据/04_DEM与地形/dem_dujiangyan_30m.tif <temp>/slope_dj.tif -compute_edges",
+    "gdaldem hillshade 数据/04_DEM与地形/dem_chengdu_30m.tif <temp>/hill_cd.tif -az 315 -alt 45 -compute_edges"
+  ],
+  "slope_reproduced": {
+    "min": 0.0,
+    "max": 84.872,
+    "mean": 27.809,
+    "std": 11.419,
+    "median": 27.245,
+    "valid_pixels": 2267650,
+    "total_pixels": 2267650,
+    "valid_percent": 100.0
+  },
+  "slope_max_abs_diff_vs_shipped": 0.0,
+  "slope_identical": true,
+  "hillshade_reproduced": {
+    "min": 101.0,
+    "max": 238.0,
+    "mean": 180.006,
+    "std": 6.349,
+    "median": 180.0,
+    "valid_pixels": 2115600,
+    "total_pixels": 2115600,
+    "valid_percent": 100.0
+  },
+  "hillshade_valid_mask_identical": false,
+  "hillshade_max_abs_diff_on_shipped_valid": 0,
+  "hillshade_edge_pixels_shipped_nodata": 5856,
+  "hillshade_edge_reproduced_mean": 180.24,
+  "hillshade_note": "复现命令带 -compute_edges 时全部 2,115,600 像元有效，同参数在随带 hillshade_chengdu.tif 的有效区（不含 5,856 个边缘 NoData）逐像元差 0；随带文件边缘 5,856 个 NoData（复现均值 180.24）是生成时边界处理不同，不是算法差异。统计口径：随带文件 min 101 / max 238 / 有效均值 180.005；复现文件有效 2,115,600（100%），全图均值 180.006。"
+}

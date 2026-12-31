@@ -1,0 +1,25 @@
+# GeoServer 3.0.2 预演编排（环境前提；本机无 Docker，未实跑）
+# 启动前在 shell 中设置强密码环境变量（不要写入仓库）：
+#   $env:GS_PASS = Read-Host -AsSecureString ... 或由密钥管理注入 GS_ADMIN_PASSWORD
+# 参考：docker.osgeo.org/geoserver:3.0.2 需要 Java 17/21；本机 OpenJDK 25 不能直接替代镜像。
+services:
+  geoserver:
+    image: docker.osgeo.org/geoserver:3.0.2
+    container_name: gis2-geoserver
+    ports:
+      - "127.0.0.1:8080:8080"   # 仅绑定本机回环，不对公网暴露 8080
+    environment:
+      SKIP_DEMO_DATA: "true"
+      EXTRA_JAVA_OPTS: "-Xms512m -Xmx2g"
+      GEOSERVER_ADMIN_PASSWORD: "${GS_ADMIN_PASSWORD:?set GS_ADMIN_PASSWORD in environment}"
+      GEOSERVER_ADMIN_USER: "admin"
+    volumes:
+      - ./gsdata:/opt/geoserver_data
+      - ../publish/roads.zip:/opt/publish/roads.zip:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -u admin:$GEOSERVER_ADMIN_PASSWORD http://localhost:8080/geoserver/rest/about/version.json >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    restart: unless-stopped

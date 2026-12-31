@@ -1,0 +1,59 @@
+{
+  "episode": "1-07",
+  "season": "第一季",
+  "title": "缓冲区不是随便画：矢量空间分析",
+  "summary": "用成都 OSM 公园/医院/POI/高校/道路数据演示 4326 buffer(1000) 陷阱与 0.01° 实测（东西 0.958 km、南北 1.109 km），在 EPSG:32648 完成 352 个公园 1 km 缓冲并集（246.51 km²，求和 1385.07 km²）、覆盖统计（医院 107/129、POI 6921/6942、高校 28/37）与医院到最近公园距离中位 397.5 m，并输出地图与 500/1000 m 对比。",
+  "kind": [
+    "spatial-analysis",
+    "map",
+    "data-audit",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第一季/1-07/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/reach_metrics.json",
+    "outputs/accessibility_table.csv",
+    "outputs/comparison_500_vs_1000.csv",
+    "outputs/hospital_distance_to_park.csv",
+    "outputs/reach_map.png",
+    "outputs/buffer_trap.png",
+    "outputs/distance_histogram.png",
+    "outputs/single_park_and_thresholds.png",
+    "outputs/reach_notes.md"
+  ],
+  "data_used": [
+    "数据/02_城市OSM/chengdu_osm.gpkg",
+    "数据/02_城市OSM/parks.geojson",
+    "数据/02_城市OSM/hospitals.geojson",
+    "数据/02_城市OSM/pois.geojson",
+    "数据/02_城市OSM/universities.geojson",
+    "数据/02_城市OSM/roads_major.geojson",
+    "数据/03_遥感影像/s2_l2a_20230903_stack.tif"
+  ],
+  "license": [
+    "© OpenStreetMap contributors（ODbL 1.0）",
+    "Copernicus Sentinel-2 L2A（免费开放，需署名）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "geopandas 1.2+",
+    "shapely 2.2+",
+    "pyproj 3.8+",
+    "matplotlib（中文字体）"
+  ],
+  "unverified_external": [
+    "OSMnx 路网分析（步骤 6；环境前提，未在本机实跑，本机无 osmnx；参考脚本 pipeline/osmnx_reference.py）",
+    "QGIS 交互出图（步骤 6；环境前提，未在本机实跑，说明见 config/osmnx_qgis_reference.md）"
+  ],
+  "steps_covered": [
+    "步骤 1：确认数据与 CRS",
+    "步骤 2：验证 4326 缓冲陷阱与 0.01 度真实距离",
+    "步骤 3：正确的 1 公里缓冲并集与覆盖统计",
+    "步骤 4：单公园缓冲与体积感检查",
+    "步骤 5：裁剪/范围筛选（S2 范围）",
+    "步骤 6（环境前提）：网络分析与交互出图（未在本机实跑）"
+  ],
+  "verified": true
+}

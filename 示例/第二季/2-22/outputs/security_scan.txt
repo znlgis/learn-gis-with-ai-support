@@ -1,0 +1,3 @@
+安全扫描结果（仅教学示例）：
+run.py | fstring_sql | hits=0 | 
+说明：run.py 中 bad_search 的 f-string 拼接 SQL 是注入对照函数，仅用于演示漏洞，不用于任何端点；该扫描正则只匹配 f-string 字面量，故 hits=0。

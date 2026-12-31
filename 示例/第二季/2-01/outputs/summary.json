@@ -1,0 +1,213 @@
+{
+  "episode": "2-01",
+  "generated_at": "2026-12-31T04:01:00",
+  "input_checks": {
+    "s2": {
+      "path": "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+      "width": 1640,
+      "height": 1290,
+      "bands": 6,
+      "epsg": 32648,
+      "pixel_size_m": [
+        10.0,
+        10.0
+      ],
+      "dtype": "UInt16",
+      "nodata": 0.0,
+      "valid_ratio_all_bands": 1.0,
+      "dn_max": 18966,
+      "scale_factor": 0.0001
+    },
+    "dem": {
+      "path": "数据/04_DEM与地形/dem_chengdu_30m.tif",
+      "width": 1640,
+      "height": 1290,
+      "epsg": 32648,
+      "dtype": "Float32",
+      "nodata": -9999.0,
+      "valid_ratio": 1.0,
+      "min_m": 483.364,
+      "max_m": 544.958,
+      "mean_m": 508.864,
+      "std_m": 9.532
+    },
+    "scl": {
+      "path": "数据/03_遥感影像/s2_S2A_20230903_SCL.tif",
+      "width": 1640,
+      "height": 1290,
+      "epsg": 32648,
+      "total_pixels": 2115600,
+      "classes": [
+        {
+          "scl_code": 2,
+          "label": "暗区/其他",
+          "pixels": 4,
+          "percent": 0.0
+        },
+        {
+          "scl_code": 3,
+          "label": "云影",
+          "pixels": 95832,
+          "percent": 4.53
+        },
+        {
+          "scl_code": 4,
+          "label": "植被",
+          "pixels": 783620,
+          "percent": 37.04
+        },
+        {
+          "scl_code": 5,
+          "label": "非植被(建成/裸地)",
+          "pixels": 1183268,
+          "percent": 55.931
+        },
+        {
+          "scl_code": 6,
+          "label": "水体",
+          "pixels": 1844,
+          "percent": 0.087
+        },
+        {
+          "scl_code": 7,
+          "label": "未分类",
+          "pixels": 3012,
+          "percent": 0.142
+        },
+        {
+          "scl_code": 8,
+          "label": "中概率云",
+          "pixels": 13264,
+          "percent": 0.627
+        },
+        {
+          "scl_code": 9,
+          "label": "高概率云",
+          "pixels": 34756,
+          "percent": 1.643
+        }
+      ],
+      "cloud_related_percent": 2.27
+    }
+  },
+  "pipeline": {
+    "config": "pipeline/config.json",
+    "entry": "pipeline/run.py",
+    "first_run": {
+      "elapsed_s": 1.95,
+      "steps": {
+        "s2_clip": {
+          "status": "verified",
+          "output": "示例/第二季/2-01/outputs/pipeline/raw/s2_clip.tif",
+          "elapsed_s": 0.676,
+          "verified_at": "2026-12-31T04:01:01+08:00",
+          "verify_message": "800x600, EPSG:32648, bands=6, valid=100.00%",
+          "stats": {
+            "width": 800,
+            "height": 600,
+            "bands": 6,
+            "epsg": 32648,
+            "nodata": 0.0,
+            "dtype": "UInt16",
+            "size_bytes": 4041591,
+            "valid_ratio": 1.0,
+            "expected_width": 800,
+            "expected_height": 600
+          }
+        },
+        "dem_wgs84": {
+          "status": "verified",
+          "output": "示例/第二季/2-01/outputs/pipeline/processed/dem_wgs84.tif",
+          "elapsed_s": 0.698,
+          "verified_at": "2026-12-31T04:01:02+08:00",
+          "verify_message": "1736x1185, EPSG:4326, valid=98.16%, min=483.623 m, max=544.787 m, mean=508.866 m",
+          "stats": {
+            "width": 1736,
+            "height": 1185,
+            "bands": 1,
+            "epsg": 4326,
+            "nodata": -9999.0,
+            "dtype": "Float32",
+            "size_bytes": 4110581,
+            "valid_ratio": 0.981648,
+            "min_m": 483.623,
+            "max_m": 544.787,
+            "mean_m": 508.866
+          }
+        }
+      }
+    },
+    "second_run": {
+      "all_skip": true,
+      "s2_mtime_unchanged": true,
+      "dem_mtime_unchanged": true,
+      "steps": {
+        "s2_clip": {
+          "status": "verified",
+          "output": "示例/第二季/2-01/outputs/pipeline/raw/s2_clip.tif",
+          "verify_message": "800x600, EPSG:32648, bands=6, valid=100.00%"
+        },
+        "dem_wgs84": {
+          "status": "verified",
+          "output": "示例/第二季/2-01/outputs/pipeline/processed/dem_wgs84.tif",
+          "verify_message": "1736x1185, EPSG:4326, valid=98.16%, min=483.623 m, max=544.787 m, mean=508.866 m"
+        }
+      }
+    },
+    "self_heal": {
+      "deleted": "outputs/pipeline/processed/dem_wgs84.tif",
+      "s2_skipped": true,
+      "dem_rebuilt": true,
+      "s2_mtime_unchanged": true,
+      "steps": {
+        "s2_clip": {
+          "status": "verified",
+          "elapsed_s": 0.676,
+          "verify_message": "800x600, EPSG:32648, bands=6, valid=100.00%"
+        },
+        "dem_wgs84": {
+          "status": "verified",
+          "elapsed_s": 0.681,
+          "verify_message": "1736x1185, EPSG:4326, valid=98.16%, min=483.623 m, max=544.787 m, mean=508.866 m"
+        }
+      }
+    },
+    "bad_config": {
+      "exit_code": 2,
+      "log": "outputs/logs/run_bad_config.log",
+      "failed_marker": true
+    },
+    "tests": {
+      "command": "python -m unittest discover -s 示例/第二季/2-01/pipeline -v",
+      "ran": 6,
+      "result": "OK",
+      "output": "outputs/tests_output.txt"
+    },
+    "resample_20m": {
+      "config": "pipeline/config_20m.json",
+      "s2_width": 400,
+      "s2_height": 300,
+      "epsg": 32648
+    }
+  },
+  "scl_cloud_related_percent": 2.27,
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/input_checks.json",
+    "outputs/scl_stats.csv",
+    "outputs/pipeline/raw/s2_clip.tif",
+    "outputs/pipeline/processed/dem_wgs84.tif",
+    "outputs/pipeline/processed/dem_wgs84_stats.json",
+    "outputs/pipeline/manifest.json",
+    "outputs/logs/run_first.log",
+    "outputs/logs/run_second.log",
+    "outputs/logs/run_selfheal.log",
+    "outputs/logs/run_bad_config.log",
+    "outputs/tests_output.txt",
+    "outputs/resample_20m_check.json",
+    "outputs/pipeline_demo.png"
+  ],
+  "checks": {
+    "all_passed": true
+  }
+}

@@ -1,0 +1,4 @@
+﻿park_id,name,injected_defect,reason,geom_type_raw_make_valid,geom_type_after_extract,valid_after,field_area_ha,invalid_geom_area_ha,fixed_area_ha,buffer0_area_ha,diff_fixed_minus_field_ha,diff_pct,field_consistent,handling
+P01,凤凰山公园,self_intersection_bowtie,Self-intersection[104.079416576372 30.740840691725],MultiPolygon,MultiPolygon,True,150.3,0.0,305.57,152.79,155.27,103.3,False,旗标 area_review_required：修复后面积与字段差异显著，不直接写回字段，交付前需业务复核
+P02,百仁城市文化公园,hole_outside_shell,Hole lies outside shell[104.984674087757 31.6937288091343],MultiPolygon,MultiPolygon,True,112.55,45.33,179.77,112.55,67.22,59.7,False,旗标 area_review_required：修复后面积与字段差异显著，不直接写回字段，交付前需业务复核
+P03,成都露天音乐公园,duplicate_vertex_spike,Ring Self-intersection[104.0731349 30.7330461],GeometryCollection,Polygon,True,38.48,38.37,38.37,38.37,-0.11,-0.3,True,重算面部件面积并记录微差（<1%），可复核后写回

@@ -1,0 +1,23 @@
+{
+  "seedRequest": {
+    "name": "gis2:roads",
+    "bounds": {
+      "coords": {
+        "double": [
+          103.95,
+          30.58,
+          104.17,
+          30.76
+        ]
+      }
+    },
+    "srs": {
+      "number": 4326
+    },
+    "zoomStart": 10,
+    "zoomStop": 12,
+    "format": "application/vnd.mapbox-vector-tile",
+    "type": "truncate",
+    "threadCount": 2
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "episode": "1-16",
+  "season": "第一季",
+  "title": "GIS 里的坐标从哪来？测量学与 GNSS 入门",
+  "summary": "用 NOAA/NGS 华盛顿 681 个控制点复现基准/高程/等级统计、EPSG:4326↔26918 毫米级正反算、错用 CRS 落点与高程基准关系，并以教学模拟 RTK 点走通 CSV→GPKG→落图与 AI 审计。",
+  "kind": [
+    "data-audit",
+    "map",
+    "report",
+    "gnss",
+    "pipeline"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第一季/1-16/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/results.md",
+    "outputs/control_points_stats.json",
+    "outputs/ai_audit.md",
+    "outputs/dc_control_points_map.png",
+    "outputs/elevation_datum.png",
+    "outputs/wrong_crs_world.png",
+    "outputs/rtk_map.png",
+    "outputs/rtk_demo.csv",
+    "outputs/rtk_points.gpkg"
+  ],
+  "data_used": [
+    "数据/07_测量控制点/control_points.gpkg",
+    "数据/07_测量控制点/control_points.csv",
+    "数据/07_测量控制点/README.md",
+    "数据/02_城市OSM/chengdu_osm.gpkg",
+    "数据/01_全球底图/natural_earth_110m.gpkg"
+  ],
+  "license": [
+    "NOAA/NGS Datasheets（公有领域 / CC0 1.0）",
+    "© OpenStreetMap contributors（ODbL 1.0）",
+    "Natural Earth 110m（公有领域）",
+    "RTK 教学模拟数据（课程自造，非外业成果）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "geopandas 1.2+、pyproj 3.8+、pandas、numpy、shapely",
+    "matplotlib（中文字体）",
+    "无需联网；QGIS 可选（本示例未使用）"
+  ],
+  "unverified_external": [
+    "QGIS GUI 叠加 OSM 底图（环境前提，未安装/未在本机实跑；以 geopandas + matplotlib 落图替代）"
+  ],
+  "steps_covered": [
+    "步骤 1：核对控制点结构与范围",
+    "步骤 2：基准、高程与等级统计",
+    "步骤 3：坐标正反算（到毫米级）",
+    "步骤 4：故意用错 CRS，观察落点",
+    "步骤 5：高程基准关系",
+    "步骤 6：RTK → CSV → GPKG → 落图（教学模拟）",
+    "步骤 7：AI 审计（流程）"
+  ],
+  "verified": true
+}

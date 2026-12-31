@@ -1,0 +1,60 @@
+{
+  "episode": "1-15",
+  "season": "第一季",
+  "title": "COG + STAC：遥感影像的云原生打开方式",
+  "summary": "验证课程堆栈 COG、由 B08 生成并校验 COG、只读窗口与本地 HTTP Range 等价读取、真实 STAC 检索、最小 STAC Item 与 Landsat Item 核对；rio-cogeo/TiTiler/Docker 预检并保留预演配置。",
+  "kind": [
+    "data-audit",
+    "pipeline",
+    "stac",
+    "map",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第一季/1-15/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/results.md",
+    "outputs/b08_cog.tif",
+    "outputs/es_search.json",
+    "outputs/stac_search_summary.json",
+    "outputs/s2_20230903_item.json",
+    "outputs/landsat_item_check.json",
+    "outputs/external_preflight.json",
+    "outputs/cog_stats.json",
+    "outputs/cog_stac_overview.png"
+  ],
+  "data_used": [
+    "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+    "数据/03_遥感影像/s2_S2A_20230903_B08.tif",
+    "数据/_staging/core_imagery_meta.json",
+    "数据/08_夜间灯光与热红外/metadata/landsat_stac_item.json"
+  ],
+  "license": [
+    "Copernicus Sentinel Data Licence（免费开放，需署名）",
+    "USGS/NASA Landsat Collection 2 Level-2（公有领域；STAC 元数据经 Planetary Computer 获取）",
+    "Earth Search（Element84）STAC API 检索结果（license=proprietary 为占位字段）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "GDAL 3.13+（COG 驱动、/vsicurl/）",
+    "pyproj、numpy、matplotlib",
+    "联网可选：Earth Search STAC API（失败自动回退本地快照）",
+    "pytest（可选，运行 tests/test_stac_item.py）"
+  ],
+  "unverified_external": [
+    "rio-cogeo（环境前提，未安装，未在本机实跑；仅保留预演脚本）",
+    "TiTiler / uvicorn（环境前提，未安装，未在本机实跑；仅保留预演配置与脚本）",
+    "Docker（环境前提，未安装，未在本机实跑；TiTiler Compose 仅作预演）"
+  ],
+  "steps_covered": [
+    "步骤 1：验证课程堆栈已是 COG",
+    "步骤 2：从单波段生成 COG",
+    "步骤 3：只读窗口，验证“按范围取数”",
+    "步骤 4：STAC 检索",
+    "步骤 5：写一个最小 STAC Item",
+    "步骤 6：rio cogeo 与 TiTiler（环境前提，预演配置 + 本地 Range 等价）",
+    "步骤 7：用 STAC 元数据核对 Landsat 样例"
+  ],
+  "verified": true
+}

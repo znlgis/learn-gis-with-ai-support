@@ -1,0 +1,8 @@
+layer,count,geometry_types,crs
+roads,7685,LineString,EPSG:4326
+hospitals,129,Polygon,EPSG:4326
+parks,352,MultiPolygon,EPSG:4326
+pois,6942,Point,EPSG:4326
+water,160,MultiPolygon,EPSG:4326
+universities,37,MultiPolygon,EPSG:4326
+roads_major(geojson),2081,LineString,EPSG:4326

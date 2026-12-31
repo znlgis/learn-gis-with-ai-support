@@ -1,0 +1,255 @@
+{
+  "episode": "1-09",
+  "title": "数据会骗人：空间统计与不确定性：同一份数据，为什么结论会变",
+  "generated_at": "2026-12-31T04:00:41",
+  "columbus": {
+    "n": 49,
+    "declared_crs": "EPSG:4326",
+    "actual_bounds": [
+      5.8749,
+      10.7886,
+      11.2874,
+      14.7424
+    ],
+    "coordinate_note": "局部平面坐标；文件标签为 EPSG:4326 但范围不是经纬度，不可作位置图",
+    "mean": {
+      "HOVAL": 38.436,
+      "INC": 14.375,
+      "CRIME": 35.129
+    },
+    "median": {
+      "HOVAL": 33.5,
+      "INC": 13.38,
+      "CRIME": 34.001
+    },
+    "pearson": {
+      "HOVAL_INC": 0.5,
+      "HOVAL_CRIME": -0.574,
+      "INC_CRIME": -0.696
+    },
+    "spearman": {
+      "HOVAL_INC": 0.591,
+      "HOVAL_CRIME": -0.614,
+      "INC_CRIME": -0.735
+    },
+    "polyid1": {
+      "HOVAL": 80.47,
+      "INC": 19.531,
+      "CRIME": 15.726
+    }
+  },
+  "moran": {
+    "method": "kNN row-standardized, centroid coords, 999 permutations, two-sided",
+    "seed": 42,
+    "permutations": 999,
+    "results": [
+      {
+        "k": 5,
+        "variable": "HOVAL",
+        "morans_I": 0.157,
+        "p_perm": 0.041,
+        "permutations": 999,
+        "seed": 42,
+        "weights": "kNN k=5, row-standardized"
+      },
+      {
+        "k": 5,
+        "variable": "INC",
+        "morans_I": 0.425,
+        "p_perm": 0.001,
+        "permutations": 999,
+        "seed": 42,
+        "weights": "kNN k=5, row-standardized"
+      },
+      {
+        "k": 5,
+        "variable": "CRIME",
+        "morans_I": 0.578,
+        "p_perm": 0.001,
+        "permutations": 999,
+        "seed": 42,
+        "weights": "kNN k=5, row-standardized"
+      },
+      {
+        "k": 3,
+        "variable": "HOVAL",
+        "morans_I": 0.219,
+        "p_perm": 0.023,
+        "permutations": 999,
+        "seed": 42,
+        "weights": "kNN k=3, row-standardized"
+      },
+      {
+        "k": 3,
+        "variable": "INC",
+        "morans_I": 0.435,
+        "p_perm": 0.001,
+        "permutations": 999,
+        "seed": 42,
+        "weights": "kNN k=3, row-standardized"
+      },
+      {
+        "k": 3,
+        "variable": "CRIME",
+        "morans_I": 0.584,
+        "p_perm": 0.001,
+        "permutations": 999,
+        "seed": 42,
+        "weights": "kNN k=3, row-standardized"
+      },
+      {
+        "k": 8,
+        "variable": "HOVAL",
+        "morans_I": 0.136,
+        "p_perm": 0.012,
+        "permutations": 999,
+        "seed": 42,
+        "weights": "kNN k=8, row-standardized"
+      },
+      {
+        "k": 8,
+        "variable": "INC",
+        "morans_I": 0.303,
+        "p_perm": 0.001,
+        "permutations": 999,
+        "seed": 42,
+        "weights": "kNN k=8, row-standardized"
+      },
+      {
+        "k": 8,
+        "variable": "CRIME",
+        "morans_I": 0.392,
+        "p_perm": 0.001,
+        "permutations": 999,
+        "seed": 42,
+        "weights": "kNN k=8, row-standardized"
+      }
+    ]
+  },
+  "maup": {
+    "split": {
+      "x_median": 8.9735,
+      "y_median": 12.2569
+    },
+    "quadrants": [
+      {
+        "quadrant": "东北",
+        "n": 11,
+        "HOVAL_mean": 42.44,
+        "CRIME_mean": 32.03,
+        "INC_mean": 15.1
+      },
+      {
+        "quadrant": "东南",
+        "n": 14,
+        "HOVAL_mean": 33.67,
+        "CRIME_mean": 35.66,
+        "INC_mean": 15.15
+      },
+      {
+        "quadrant": "西北",
+        "n": 14,
+        "HOVAL_mean": 41.08,
+        "CRIME_mean": 41.51,
+        "INC_mean": 11.23
+      },
+      {
+        "quadrant": "西南",
+        "n": 10,
+        "HOVAL_mean": 37.01,
+        "CRIME_mean": 28.85,
+        "INC_mean": 16.9
+      }
+    ],
+    "r_neighborhood_HOVAL_CRIME": -0.574,
+    "r_quadrant_HOVAL_CRIME": 0.172
+  },
+  "dem_error": {
+    "n_samples": 90,
+    "sample_elev_mean_m": 508.761,
+    "dem_global_mean_m": 508.864,
+    "rules": [
+      {
+        "rule": "nearest",
+        "label": "最近邻 / 整数截断（样点位于像元中心）",
+        "n": 90,
+        "mean_diff_m": -0.0004,
+        "mae_m": 0.0022,
+        "max_abs_m": 0.0049
+      },
+      {
+        "rule": "bilinear_center",
+        "label": "像元中心校正双线性",
+        "n": 90,
+        "mean_diff_m": -0.0007,
+        "mae_m": 0.0023,
+        "max_abs_m": 0.0058
+      },
+      {
+        "rule": "bilinear_naive",
+        "label": "未做半像元偏移的朴素双线性（错误示范）",
+        "n": 90,
+        "mean_diff_m": 0.0482,
+        "mae_m": 0.1724,
+        "max_abs_m": 0.8294
+      },
+      {
+        "rule": "mean_3x3",
+        "label": "3×3 像元均值",
+        "n": 90,
+        "mean_diff_m": -0.0123,
+        "mae_m": 0.0647,
+        "max_abs_m": 0.3589
+      },
+      {
+        "rule": "mean_5x5",
+        "label": "5×5 像元均值",
+        "n": 90,
+        "mean_diff_m": -0.0155,
+        "mae_m": 0.1644,
+        "max_abs_m": 0.7303
+      }
+    ],
+    "independence_note": "样点由同一份 DEM 抽取且 elev_m 仅两位小数；只验证坐标与取像元规则，不能作为独立精度检验。"
+  },
+  "ai_claims_audit": [
+    {
+      "id": "C1",
+      "claim": "Columbus 文件标了 EPSG:4326，可以直接叠加在成都/美国底图上做位置图。",
+      "verdict": "拒绝",
+      "evidence": "实际范围 X 5.8749–11.2874、Y 10.7886–14.7424，为局部平面坐标；不是经纬度，只能用于教学统计，不可作位置图。"
+    },
+    {
+      "id": "C2",
+      "claim": "HOVAL 与 CRIME 的 Pearson 相关为 -0.574，说明提高房价会带来犯罪率下降。",
+      "verdict": "拒绝（因果）",
+      "evidence": "横断面观测数据、n=49 个街区、无时间先后与机制识别；只能表述为“负相关”，不能推断因果。"
+    },
+    {
+      "id": "C3",
+      "claim": "CRIME 的 Moran's I = 0.578、p = 0.001，所以 CRIME 空间聚集为真的概率是 99.9%。",
+      "verdict": "拒绝（p 值误读）",
+      "evidence": "p 是 999 次置换零假设下出现不弱于观测 I 的尾部概率（+1 校正），不是结论为真的后验概率；还须写明 k=5、行标准化、seed=42。"
+    },
+    {
+      "id": "C4",
+      "claim": "四象限聚合显示 HOVAL 与 CRIME 正相关（r = +0.172），与街区级结论方向相反，说明街区级结论错了。",
+      "verdict": "拒绝（MAUP）",
+      "evidence": "同一份数据在 4 个聚合单元上只有 4 个点，相关方向对聚合尺度敏感；两者都不构成因果或稳健结论。"
+    },
+    {
+      "id": "C5",
+      "claim": "90 个样点与 DEM 的最大绝对差 0.0049 m，证明这份 SRTM DEM 高程精度达到 ±0.005 m。",
+      "verdict": "拒绝（独立性质疑）",
+      "evidence": "样点是从同一份 DEM 像元抽取、elev_m 保留两位小数，只能核对坐标列与取像元规则；真实精度需独立实测点（约 ±10 m 量级）。"
+    },
+    {
+      "id": "C6",
+      "claim": "INC 与 CRIME 的 Pearson 相关为 -0.696，Spearman 未给出；用 Pearson 足以说明收入与犯罪的关系。",
+      "verdict": "部分接受（需补 Spearman）",
+      "evidence": "Pearson -0.696、Spearman -0.735 方向一致；偏态/异常值下应同时报告秩相关，并说明变量单位与定义（CRIME 为每千人入室+车辆盗窃）。"
+    }
+  ],
+  "checks_passed": 23,
+  "elapsed_sec": 2.34
+}

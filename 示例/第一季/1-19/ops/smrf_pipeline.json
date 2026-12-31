@@ -1,0 +1,32 @@
+[
+  {
+    "type": "readers.las",
+    "filename": "lidar_plot_raw.laz"
+  },
+  {
+    "type": "filters.expression",
+    "expression": "ReturnNumber >= 1 && NumberOfReturns >= 1"
+  },
+  {
+    "type": "filters.smrf",
+    "scalar": 1.25,
+    "slope": 0.15,
+    "threshold": 0.45,
+    "window": 18,
+    "cell": 1
+  },
+  {
+    "type": "filters.expression",
+    "expression": "Classification == 2"
+  },
+  {
+    "type": "writers.gdal",
+    "filename": "smrf_dem_rebuilt.tif",
+    "resolution": 2,
+    "radius": 4,
+    "output_type": "idw",
+    "window_size": 8,
+    "nodata": -9999,
+    "gdalopts": "COMPRESS=DEFLATE,TILED=YES"
+  }
+]

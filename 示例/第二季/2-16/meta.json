@@ -1,0 +1,61 @@
+{
+  "episode": "2-16",
+  "season": "第二季",
+  "title": "GeoServer 进阶与矢量瓦片：权限、SLD、缓存、MVT",
+  "summary": "本机实测 66,453 条地震与 7,685 条成都道路核对、roads MVT 导出（83 个文件）与回读、roads.zip；并提供 GeoServer 3.0.2 的 compose、SLD、REST 请求体、发布/权限脚本与安全检查清单（服务端为环境前提，未在本机实跑）。",
+  "kind": [
+    "data-audit",
+    "webgis",
+    "mvt",
+    "ops",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-16/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/data_check.json",
+    "outputs/mvt_test_log.txt",
+    "outputs/data_overview.png",
+    "outputs/publish_security_checklist.md",
+    "outputs/geoserver_dryrun_validation.json",
+    "outputs/report.md",
+    "outputs/ai_audit.md",
+    "publish/mvt_roads/metadata.json",
+    "publish/roads.zip"
+  ],
+  "data_used": [
+    "数据/02_城市OSM/chengdu_osm.gpkg",
+    "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg",
+    "数据/许可/OSM_ODbL_notice.txt",
+    "数据/许可/USGS_earthquake_notice.txt"
+  ],
+  "license": [
+    "© OpenStreetMap contributors（ODbL 1.0，数据取于 2026-12-27）",
+    "USGS 地震目录（公有领域，经 GitHub 镜像 MIT）",
+    "GeoServer（GPLv2 开源软件）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "GDAL/osgeo 3.13+（ogr2ogr、MVT 驱动）",
+    "geopandas",
+    "matplotlib",
+    "PowerShell 5.1+（仅脚本语法检查）"
+  ],
+  "unverified_external": [
+    "GeoServer 3.0.2 服务端（Docker 或 Java 17/21）",
+    "GeoWebCache 缓存/seeding/truncate",
+    "GeoServer REST 发布与权限验证（WFS/WMS/WFS-T）",
+    "Docker Compose 运行"
+  ],
+  "steps_covered": [
+    "步骤 0：环境与数据核对（本机实测）",
+    "步骤 1：本机 MVT 导出实测（不依赖 GeoServer）",
+    "步骤 2：GeoServer 3.0.2 启动与 REST 发布（预演/依赖 Docker 或 Java 17/21）",
+    "步骤 3：发布 Shapefile 图层（预演）",
+    "步骤 4：SLD 样式与上传绑定（预演）",
+    "步骤 5：权限、GWC 与 MVT（预演）",
+    "步骤 6（环境前提）：没有 Docker 或 Java 17/21 的替代路径"
+  ],
+  "verified": true
+}

@@ -1,0 +1,89 @@
+{
+  "s2": {
+    "path": "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+    "width": 1640,
+    "height": 1290,
+    "bands": 6,
+    "epsg": 32648,
+    "pixel_size_m": [
+      10.0,
+      10.0
+    ],
+    "dtype": "UInt16",
+    "nodata": 0.0,
+    "valid_ratio_all_bands": 1.0,
+    "dn_max": 18966,
+    "scale_factor": 0.0001
+  },
+  "dem": {
+    "path": "数据/04_DEM与地形/dem_chengdu_30m.tif",
+    "width": 1640,
+    "height": 1290,
+    "epsg": 32648,
+    "dtype": "Float32",
+    "nodata": -9999.0,
+    "valid_ratio": 1.0,
+    "min_m": 483.364,
+    "max_m": 544.958,
+    "mean_m": 508.864,
+    "std_m": 9.532
+  },
+  "scl": {
+    "path": "数据/03_遥感影像/s2_S2A_20230903_SCL.tif",
+    "width": 1640,
+    "height": 1290,
+    "epsg": 32648,
+    "total_pixels": 2115600,
+    "classes": [
+      {
+        "scl_code": 2,
+        "label": "暗区/其他",
+        "pixels": 4,
+        "percent": 0.0
+      },
+      {
+        "scl_code": 3,
+        "label": "云影",
+        "pixels": 95832,
+        "percent": 4.53
+      },
+      {
+        "scl_code": 4,
+        "label": "植被",
+        "pixels": 783620,
+        "percent": 37.04
+      },
+      {
+        "scl_code": 5,
+        "label": "非植被(建成/裸地)",
+        "pixels": 1183268,
+        "percent": 55.931
+      },
+      {
+        "scl_code": 6,
+        "label": "水体",
+        "pixels": 1844,
+        "percent": 0.087
+      },
+      {
+        "scl_code": 7,
+        "label": "未分类",
+        "pixels": 3012,
+        "percent": 0.142
+      },
+      {
+        "scl_code": 8,
+        "label": "中概率云",
+        "pixels": 13264,
+        "percent": 0.627
+      },
+      {
+        "scl_code": 9,
+        "label": "高概率云",
+        "pixels": 34756,
+        "percent": 1.643
+      }
+    ],
+    "cloud_related_percent": 2.27
+  }
+}

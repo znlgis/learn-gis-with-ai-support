@@ -1,0 +1,5 @@
+fastapi>=0.110
+httpx>=0.27
+uvicorn>=0.30
+# 测试可选：pytest>=8
+# 系统依赖：GDAL/OGR（osgeo）与 Python 绑定，用于读取课程 GPKG

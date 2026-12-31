@@ -1,0 +1,30 @@
+{
+  "executed": false,
+  "docker_available": false,
+  "docker_version": null,
+  "reason": "环境前提：本机未安装 Docker / OpenDroneMap，未运行重建，不声称已生成正射或 DSM",
+  "command": "docker run --rm -v \"<abs>/数据/06_点云与无人机:/datasets/brighton\" opendronemap/odm:latest --project-path /datasets brighton --orthophoto-resolution 5 --dsm --dtm --feature-quality medium --pc-quality medium --max-concurrency 4",
+  "project_path": "/datasets",
+  "dataset_name": "brighton",
+  "mount": "数据/06_点云与无人机 -> /datasets/brighton（其下直接含 images/）",
+  "images_count": 18,
+  "expected_outputs_if_success": [
+    "odm_orthophoto/odm_orthophoto.tif",
+    "odm_dem/dsm.tif",
+    "odm_dem/dtm.tif",
+    "odm_georeferencing/odm_georeferenced_model.laz",
+    "odm_texturing/odm_textured_model_geo.obj"
+  ],
+  "expected_photo_bbox_gps": {
+    "lat_min": 46.8422816,
+    "lat_max": 46.8430381,
+    "lon_min": -91.9945599,
+    "lon_max": -91.9934553
+  },
+  "caveats": [
+    "不保证成功：18 张连续子集覆盖范围小、无 GCP",
+    "可能空三失败或只得到局部模型",
+    "--orthophoto-resolution 5 只是输出像元大小参数，不是 5 cm 精度承诺"
+  ],
+  "preview_script": "ops/odm_plan.ps1"
+}

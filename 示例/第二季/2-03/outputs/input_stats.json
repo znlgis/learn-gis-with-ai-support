@@ -1,0 +1,97 @@
+{
+  "template": {
+    "width": 1640,
+    "height": 1290,
+    "epsg": 32648,
+    "pixel_size_m": 10,
+    "geotransform": [
+      392642.0278395305,
+      10.0,
+      0.0,
+      3399661.1896178434,
+      0.0,
+      -10.0
+    ],
+    "extent_utm": [
+      392642.0278395305,
+      409042.0278395305,
+      3386761.1896178434,
+      3399661.1896178434
+    ],
+    "area_per_pixel_m2": 100
+  },
+  "dem": {
+    "path": "数据/04_DEM与地形/dem_chengdu_30m.tif",
+    "nodata": -9999
+  },
+  "slope": {
+    "path": "数据/04_DEM与地形/slope_chengdu.tif",
+    "min_deg": 0.0,
+    "max_deg": 24.706,
+    "mean_deg": 2.412,
+    "std_deg": 1.566,
+    "percentiles": {
+      "P50": 2.124,
+      "P90": 4.3,
+      "P95": 5.265,
+      "P99": 7.585
+    },
+    "le_2deg_pct": 46.19,
+    "gt_5deg_pct": 5.94,
+    "gt_8deg_pct": 0.78,
+    "gt_15deg_pct": 0.02
+  },
+  "worldcover": {
+    "path": "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+    "classes": [
+      {
+        "code": 10,
+        "label": "树木",
+        "pixels": 540796,
+        "percent": 25.56,
+        "area_km2": 54.08
+      },
+      {
+        "code": 30,
+        "label": "草地",
+        "pixels": 93930,
+        "percent": 4.44,
+        "area_km2": 9.39
+      },
+      {
+        "code": 40,
+        "label": "农田",
+        "pixels": 236036,
+        "percent": 11.16,
+        "area_km2": 23.6
+      },
+      {
+        "code": 50,
+        "label": "建成区",
+        "pixels": 1161647,
+        "percent": 54.91,
+        "area_km2": 116.16
+      },
+      {
+        "code": 60,
+        "label": "裸地/稀疏植被",
+        "pixels": 74094,
+        "percent": 3.5,
+        "area_km2": 7.41
+      },
+      {
+        "code": 80,
+        "label": "永久水体",
+        "pixels": 9097,
+        "percent": 0.43,
+        "area_km2": 0.91
+      }
+    ]
+  },
+  "dujiangyan_control": {
+    "path": "数据/04_DEM与地形/slope_dujiangyan.tif",
+    "mean_deg": 27.81,
+    "max_deg": 84.87,
+    "note": "地形起伏对照，仅作阈值合理性说明，不参与成都 AOI 打分"
+  }
+}

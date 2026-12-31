@@ -1,0 +1,13 @@
+
+[stderr]
+test_01_outputs_exist_and_specs (test_pipeline.PipelineTest.test_01_outputs_exist_and_specs) ... ok
+test_02_second_run_skips_without_touching_outputs (test_pipeline.PipelineTest.test_02_second_run_skips_without_touching_outputs) ... ok
+test_03_deleted_output_is_rebuilt_and_other_skipped (test_pipeline.PipelineTest.test_03_deleted_output_is_rebuilt_and_other_skipped) ... ok
+test_04_bad_config_bounds_exits_nonzero_and_logs_failure (test_pipeline.PipelineTest.test_04_bad_config_bounds_exits_nonzero_and_logs_failure) ... ok
+test_05_missing_input_exits_nonzero (test_pipeline.PipelineTest.test_05_missing_input_exits_nonzero) ... ok
+test_06_20m_resample_option (test_pipeline.PipelineTest.test_06_20m_resample_option) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 10.495s
+
+OK

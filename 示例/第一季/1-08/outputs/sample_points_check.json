@@ -1,0 +1,32 @@
+{
+  "sample_stats": {
+    "rows": 90,
+    "columns": [
+      "sample_id",
+      "lon",
+      "lat",
+      "x_utm48n",
+      "y_utm48n",
+      "elev_m"
+    ],
+    "elev_count": 90,
+    "elev_mean": 508.76,
+    "elev_min": 491.24,
+    "elev_max": 532.0,
+    "elev_std": 9.54,
+    "elev_std_ddof0": 9.48,
+    "s001": {
+      "sample_id": "S001",
+      "lon": 103.968075,
+      "lat": 30.641591,
+      "x_utm48n": 401117.0,
+      "y_utm48n": 3390336.2,
+      "elev_m": 502.95
+    }
+  },
+  "dem_check": {
+    "nearest_pixel_max_abs_diff_m": 0.0049,
+    "nearest_pixel_mean_abs_diff_m": 0.0022,
+    "note": "样点 elev_m 与成都 DEM 最近像元最大差约 0.005 m、平均约 0.002 m，属 CSV 两位小数与 Float32 舍入，说明样点取自该 DEM 网格，不能当作独立精度验证。"
+  }
+}

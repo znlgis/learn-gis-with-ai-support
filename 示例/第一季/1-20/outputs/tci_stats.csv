@@ -1,0 +1,4 @@
+channel,min,max,mean,dtype,nodata,size_x,size_y
+red,3.0,255.0,99.25,Byte,0.0,1640,1290
+green,9.0,255.0,106.144,Byte,0.0,1640,1290
+blue,1.0,255.0,86.09,Byte,0.0,1640,1290

@@ -1,0 +1,223 @@
+{
+  "episode": "2-02",
+  "generated_at": "2026-12-31T04:01:08",
+  "crs_analysis": "EPSG:32648",
+  "snap_tolerance_m": 8.0,
+  "snap_grid_m": 8.0,
+  "layer_audit": {
+    "source": "数据/02_城市OSM/chengdu_osm.gpkg",
+    "crs": "EPSG:4326",
+    "osm_date": "2026-12-27",
+    "layer_counts": {
+      "roads": 7685,
+      "hospitals": 129,
+      "parks": 352,
+      "pois": 6942,
+      "water": 160,
+      "universities": 37,
+      "roads_major(geojson)": 2081
+    },
+    "roads_bounds_wgs84": [
+      103.975726,
+      30.606981,
+      104.13998,
+      30.755052
+    ],
+    "oneway": {
+      "yes": 2098,
+      "no": 83,
+      "null": 5504
+    },
+    "lanes_non_null": 768,
+    "parks_named": 135
+  },
+  "graph": {
+    "nodes": 30274,
+    "edges": 35226,
+    "components": 53,
+    "largest_component_nodes": 29836,
+    "largest_component_share": 0.9855,
+    "rest_components_nodes": 438,
+    "rest_components_count": 52,
+    "second_largest_nodes": 128,
+    "top5_component_sizes": [
+      29836,
+      128,
+      43,
+      17,
+      14
+    ],
+    "method": "EPSG:32648；节点键=(round(x/8), round(y/8))；相邻异键连无向边，边长按取整格点 hypot(dx,dy)；同节点对保留较短边",
+    "snap_tolerance_m": 8.0
+  },
+  "snap": {
+    "hospitals": {
+      "n": 129,
+      "median_m": 89.4,
+      "p90_m": 2582.8,
+      "max_m": 5105.9,
+      "le_500m": 89,
+      "le_1500m": 103,
+      "excluded_from_network_if_strict": 26
+    },
+    "named_parks": {
+      "n": 135,
+      "median_m": 85.2,
+      "p90_m": 1016.7,
+      "max_m": 2008.2,
+      "le_500m": 109,
+      "le_1500m": 132
+    },
+    "note": "吸附到最大连通分量的最近格点（节点坐标=键×8 m）；未把无路径点混同为不可达，而是分别报告吸附距离。"
+  },
+  "straight_line_1km": {
+    "hospital_centroid_buffer_vs_named_park_centroid": 101,
+    "vs_named_park_polygon": 111,
+    "vs_all_352_park_polygon": 270,
+    "hospital_polygon_buffer_vs_all_352_park_polygon": 284,
+    "hospital_polygon_buffer_vs_named_park_polygon": 115,
+    "hospital_polygon_buffer_vs_named_park_centroid": 107
+  },
+  "network_1km": {
+    "named_parks_node_only": 70,
+    "named_parks_door_to_door": 36,
+    "all_parks_node_only": 210,
+    "all_parks_door_to_door": 103,
+    "named_parks_door_to_door_1200m": 48,
+    "reachable_nodes_per_hospital": {
+      "min": 5,
+      "median": 193.0,
+      "max": 1025
+    },
+    "dijkstra_elapsed_s": 0.37
+  },
+  "straight_line_1200m": {
+    "vs_named_park_centroid": 115,
+    "vs_named_park_polygon": 125
+  },
+  "qingyang": {
+    "name": "青羊区妇幼保健院",
+    "osm_id": "324900607",
+    "centroid_utm": [
+      411635.8,
+      3393700.72
+    ],
+    "snap_m": 118.03,
+    "snap_node": "51469,424210",
+    "hospitals_sharing_snap_node": 1,
+    "buffer_1km_road_segments": 349,
+    "buffer_1km_road_length_km": 52.8,
+    "network_1km_reachable_nodes": 473,
+    "network_1km_reachable_edges": 569,
+    "network_1km_reachable_length_km": 26.98,
+    "network_1km_door_to_door_named_parks": 0
+  },
+  "comparison_table": [
+    {
+      "metric": "直线缓冲 1 km：医院质心缓冲并集 ∩ 命名公园质心",
+      "count": 101,
+      "denominator": 135,
+      "share_pct": 74.8
+    },
+    {
+      "metric": "直线缓冲 1 km：医院质心缓冲并集 ∩ 命名公园面",
+      "count": 111,
+      "denominator": 135,
+      "share_pct": 82.2
+    },
+    {
+      "metric": "直线缓冲 1 km：医院质心缓冲并集 ∩ 全部公园面",
+      "count": 270,
+      "denominator": 352,
+      "share_pct": 76.7
+    },
+    {
+      "metric": "直线缓冲 1 km：医院面缓冲并集 ∩ 全部公园面",
+      "count": 284,
+      "denominator": 352,
+      "share_pct": 80.7
+    },
+    {
+      "metric": "直线缓冲 1 km：医院面缓冲并集 ∩ 命名公园面",
+      "count": 115,
+      "denominator": 135,
+      "share_pct": 85.2
+    },
+    {
+      "metric": "直线缓冲 1 km：医院面缓冲并集 ∩ 命名公园质心",
+      "count": 107,
+      "denominator": 135,
+      "share_pct": 79.3
+    },
+    {
+      "metric": "路网 1 km 节点口径：公园吸附节点落在任一医院 1 km 路网可达节点集",
+      "count": 70,
+      "denominator": 135,
+      "share_pct": 51.9
+    },
+    {
+      "metric": "路网 1 km 门到门口径：医院吸附 + 路网 + 公园吸附 ≤ 1000 m",
+      "count": 36,
+      "denominator": 135,
+      "share_pct": 26.7
+    },
+    {
+      "metric": "路网 1.2 km 门到门口径（15 分钟步行 ≈ 1200 m）",
+      "count": 48,
+      "denominator": 135,
+      "share_pct": 35.6
+    },
+    {
+      "metric": "直线缓冲 1.2 km：医院质心缓冲并集 ∩ 命名公园质心",
+      "count": 115,
+      "denominator": 135,
+      "share_pct": 85.2
+    },
+    {
+      "metric": "直线缓冲 1.2 km：医院质心缓冲并集 ∩ 命名公园面",
+      "count": 125,
+      "denominator": 135,
+      "share_pct": 92.6
+    },
+    {
+      "metric": "路网 1 km 节点口径（全部 352 个公园）",
+      "count": 210,
+      "denominator": 352,
+      "share_pct": 59.7
+    },
+    {
+      "metric": "路网 1 km 门到门口径（全部 352 个公园）",
+      "count": 103,
+      "denominator": 352,
+      "share_pct": 29.3
+    }
+  ],
+  "data_notes": [
+    "OSM 获取日期 2026-12-27；无向图；无实时路况；质心不代表医院入口；路网不含步行天桥/限行等完整语义"
+  ],
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/layer_audit.json",
+    "outputs/layer_counts.csv",
+    "outputs/graph_stats.json",
+    "outputs/hospital_snap_distances.csv",
+    "outputs/park_snap_distances.csv",
+    "outputs/park_accessibility.csv",
+    "outputs/accessibility_compare.csv",
+    "outputs/qingyang_hospital.json",
+    "outputs/accessibility_map.png",
+    "outputs/snap_distance_hist.png",
+    "outputs/qingyang_service_area.png",
+    "outputs/report.md",
+    "outputs/pytest_output.txt"
+  ],
+  "elapsed_s": 5.91,
+  "checks": {
+    "all_passed": true
+  },
+  "tests": {
+    "command": "python -m pytest 示例/第二季/2-02/tests -q",
+    "result": "passed",
+    "output": "outputs/pytest_output.txt"
+  }
+}

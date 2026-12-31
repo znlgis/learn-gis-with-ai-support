@@ -1,0 +1,20 @@
+{
+  "available": true,
+  "file": "数据/06_点云与无人机/lidar_plot.laz",
+  "pdal_version": "2.10.0 (git-version: eb9126)",
+  "count": 782682,
+  "bounds": {
+    "maxx": -8674919.3,
+    "maxy": 4810193.7,
+    "maxz": 294.72,
+    "minx": -8675299.26,
+    "miny": 4809803.7,
+    "minz": 104.16
+  },
+  "crs": "EPSG:3857",
+  "dataformat_id": 7,
+  "compressed": true,
+  "is_from_these_photos": false,
+  "is_chengdu": false,
+  "note": "USGS 3DEP 马里兰 Poolesville 附近小样区（非本航片重建、非成都）"
+}

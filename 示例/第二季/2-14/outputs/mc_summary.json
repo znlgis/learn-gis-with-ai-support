@@ -1,0 +1,41 @@
+{
+  "seed": 20261227,
+  "iterations": 1000,
+  "weight_perturbation": "w * exp(N(0, 0.25)), 再归一化",
+  "base_top10_threshold": 82.59,
+  "base_top10_pixels": 211560,
+  "mean_selection_frequency": 0.1,
+  "core_freq_ge_0.8_pixels": 168182,
+  "core_pct_of_base_top10": 79.5,
+  "freq_gt_0.5_pixels": 204092,
+  "never_selected_pixels": 1624326,
+  "core_cover_pct": {
+    "树木": 0.0,
+    "草地": 2.43,
+    "农田": 5.47,
+    "建成区": 84.84,
+    "裸地": 7.26,
+    "水体": 0.0
+  },
+  "mc_seconds": 45.7,
+  "ahp_suite": {
+    "suit_min": 13.86,
+    "suit_mean": 70.1,
+    "suit_median": 70.85,
+    "suit_max": 97.29,
+    "base_top10_threshold": 82.59,
+    "base_top10_pixels": 211560,
+    "base_top10_pct": 10.0,
+    "top10_slope_mean": 1.55,
+    "top10_road_dist_mean": 97.3,
+    "top10_water_dist_mean": 853.3,
+    "top10_cover_pct": {
+      "树木": 0.0,
+      "草地": 2.58,
+      "农田": 5.49,
+      "建成区": 84.02,
+      "裸地": 7.91,
+      "水体": 0.0
+    }
+  }
+}

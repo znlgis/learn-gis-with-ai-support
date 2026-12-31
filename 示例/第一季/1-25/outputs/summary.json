@@ -1,0 +1,245 @@
+{
+  "episode": "1-25",
+  "title": "多源遥感与年度项目评审（第一季收官）",
+  "method": "读取 VIIRS 夜光、Landsat ST_B10/DN/QA 元数据；三条 gdal.Warp 对齐到 EPSG:32648 15 km 窗口 1000×1000 公共网格；DN→K 校验与 VIIRS/NDVI 相关分析；PDAL 2.10.0 与 GeoJSON 三维数据核对；生成评审表、许可清单与图表。",
+  "environment": {
+    "python": "3.12.16",
+    "gdal": "3.13.4",
+    "numpy": "2.5.5",
+    "pdal": "2.10.0 (git-version: eb9126)",
+    "matplotlib_font": "Microsoft YaHei"
+  },
+  "step1_file_metadata": {
+    "viirs": {
+      "size_x": 1000,
+      "size_y": 686,
+      "dtype": "Float32",
+      "epsg": 4326,
+      "nodata": -9999.0,
+      "min": 0.0,
+      "max": 2569.965,
+      "mean": 75.287,
+      "valid_px": 686000,
+      "total_px": 686000,
+      "percentiles": {
+        "50": 30.0,
+        "90": 238.1,
+        "99": 457.6
+      }
+    },
+    "st_b10": {
+      "size_x": 1000,
+      "size_y": 1000,
+      "dtype": "Float32",
+      "epsg": 32648,
+      "nodata": -9999.0,
+      "min": 299.427,
+      "max": 329.285,
+      "mean": 309.582
+    },
+    "st_b10_dn": {
+      "size_x": 1000,
+      "size_y": 1000,
+      "dtype": "UInt16",
+      "min": 43982.0,
+      "max": 52794.0,
+      "mean": 46981.074
+    },
+    "qa_pixel": {
+      "file": "chengdu_landsat_qa_pixel.tif",
+      "size_x": 1000,
+      "size_y": 1000,
+      "dtype": "UInt16",
+      "epsg": 32648,
+      "unique": {
+        "21824": 999728,
+        "21952": 272
+      },
+      "clear_px": 1000000,
+      "water_px": 272
+    }
+  },
+  "step2_common_grid": {
+    "epsg": 32648,
+    "bounds": [
+      385230,
+      3389370,
+      400230,
+      3404370
+    ],
+    "size": [
+      1000,
+      1000
+    ],
+    "pixel_m": 15,
+    "viirs_bilinear_mean": 145.267,
+    "viirs_original_mean": 75.287,
+    "note": "重采样后均值 145.267 明显高于全量 75.287：Landsat 15km 窗口位于成都主城偏西的建成区，而原 VIIRS 1000×686 网格覆盖 103.6–104.7°E、30.3–31.05°N，含大片西部山区 0 值；差异来自空间覆盖口径，不是重采样把均值放大。原稿预期“重采样后均值与 75.287 接近”与该原因不符，此示例如实记录实测。",
+    "files": [
+      "outputs/viirs_on_landsat.tif",
+      "outputs/b04_on_landsat.tif",
+      "outputs/b08_on_landsat.tif"
+    ]
+  },
+  "step3_dn_to_k": {
+    "formula": "K = DN * 0.00341802 + 149.0",
+    "k_min": 299.427,
+    "k_max": 329.285,
+    "k_mean": 309.582,
+    "k_mean_celsius": 36.43,
+    "dn_range": [
+      43982.0,
+      52794.0
+    ],
+    "recalc_max_abs_diff": 4.1087,
+    "recalc_mean_abs_diff": 0.1485,
+    "qa_clear_all": true,
+    "qa_water_px": 272
+  },
+  "step3_correlations": {
+    "common_px": 1000000,
+    "corr_viirs_k": 0.241,
+    "quartile_edges": [
+      0.0,
+      77.8,
+      126.2,
+      191.3,
+      675.3
+    ],
+    "quartile_bins": [
+      {
+        "bin": 1,
+        "viirs_min": 0.0,
+        "viirs_max": 77.8,
+        "n": 250000,
+        "k_mean": 307.95,
+        "c_mean": 34.8
+      },
+      {
+        "bin": 2,
+        "viirs_min": 77.8,
+        "viirs_max": 126.2,
+        "n": 250000,
+        "k_mean": 309.76,
+        "c_mean": 36.61
+      },
+      {
+        "bin": 3,
+        "viirs_min": 126.2,
+        "viirs_max": 191.3,
+        "n": 250000,
+        "k_mean": 310.27,
+        "c_mean": 37.12
+      },
+      {
+        "bin": 4,
+        "viirs_min": 191.3,
+        "viirs_max": 675.3,
+        "n": 250000,
+        "k_mean": 310.35,
+        "c_mean": 37.2
+      }
+    ],
+    "k_top5": {
+      "k_top5_mean": 316.66,
+      "k_top5_viirs_mean": 170.1,
+      "k_bottom5_mean": 304.69,
+      "k_bottom5_viirs_mean": 88.1
+    },
+    "s2_overlap_px": 347116,
+    "ndvi_overlap_mean": 0.508,
+    "corr_ndvi_k": -0.385
+  },
+  "step4_3d_audit": {
+    "pdal_points": 782682,
+    "pdal_bounds": {
+      "maxx": -8674919.3,
+      "maxy": 4810193.7,
+      "maxz": 294.72,
+      "minx": -8675299.26,
+      "miny": 4809803.7,
+      "minz": 104.16
+    },
+    "pdal_z_stats": {
+      "minimum": 104.16,
+      "maximum": 294.72,
+      "average": 115.9401805,
+      "stddev": 7.06392863,
+      "count": 782682
+    },
+    "lidar_dem": {
+      "file": "数据/06_点云与无人机/lidar_dem.tif",
+      "size": [
+        191,
+        196
+      ],
+      "dtype": "Float64",
+      "epsg": 3857,
+      "min": 108.85,
+      "max": 118.78,
+      "valid_px": 20053,
+      "total_px": 37436,
+      "valid_pct": 53.6,
+      "nodata": -9999.0
+    },
+    "campus_feature_count": 1097,
+    "campus_name_nonnull": 151,
+    "campus_levels_nonnull": 20,
+    "campus_has_height": false,
+    "tileset": {
+      "asset": {
+        "version": "1.0"
+      },
+      "root_children": 1,
+      "b3dm_files": [
+        "dragon_high.b3dm",
+        "dragon_low.b3dm",
+        "dragon_medium.b3dm"
+      ],
+      "note": "CesiumGS/3d-tiles-samples 的 Stanford Dragon 3 级 LOD 样例（CC0 1.0），不是校园实景"
+    },
+    "gltf": {
+      "Box.glb_bytes": 1664,
+      "Duck.glb_bytes": 120484,
+      "license": "Box: Khronos CC BY 4.0；Duck: Khronos SCEA 1.0"
+    }
+  },
+  "checks_passed": [
+    "VIIRS 元数据与统计",
+    "ST_B10 元数据与统计",
+    "DN 元数据与统计",
+    "QA 计数/位校验",
+    "三条 Warp 落盘 1000×1000 公共网格",
+    "viirs_on_landsat NoData 与均值检查",
+    "K 299.427–329.285/309.582/36.43℃",
+    "DN→K 差值 4.109/0.1485",
+    "corr(VIIRS,K)=0.241",
+    "四分位亮温 307.95/309.76/310.27/310.35 K",
+    "top5/bottom5 极值",
+    "S2 重叠 347,116/0.508/-0.385",
+    "PDAL 782,682 点与范围",
+    "lidar_dem 191×196/有效 53.6%",
+    "campus 1,097 Polygon/151 name/20 levels/无 height",
+    "glTF 与 Dragon 3D Tiles 样例",
+    "multi_source_scatter.png 已生成",
+    "multi_source_maps.png 已生成",
+    "quartile_thermal_bars.png 已生成",
+    "lidar_3d_audit.png 已生成",
+    "file_metadata.csv / multi_source_stats.json / quartile_bins.csv / 3d_data_audit.json 已写出",
+    "season_review.md / license_inventory.md 已写出",
+    "multi_source_scatter.png / multi_source_maps.png / quartile_thermal_bars.png / lidar_3d_audit.png 已生成"
+  ],
+  "external_unverified": [
+    "CesiumJS 浏览器 3D Tiles 加载（环境前提，未在本机实跑）"
+  ],
+  "notes": [
+    "ST_B10 是地表亮度温度（未做发射率校正），不是 LST，也不是气温；36.43 ℃ 不是气温。",
+    "VIIRS 双线性重采样到 15 m 展示网格不代表原生 15 m；其原生约 500 m。",
+    "夜光 2023 年均、亮温 2023-04-15 单景、NDVI 2023-09-03 单景，时间口径不同，相关≠因果。",
+    "NDVI 与 K 相关仅基于 S2 与 Landsat 窗口重叠的 347,116 像元（约 16.4% 窗口面积），不代表整个成都。",
+    "LiDAR 为 USGS 3DEP 马里兰 Poolesville 小样区（EPSG:3857），非成都数据；仅用于元数据核对与 PDAL 演示。",
+    "campus_buildings 无 height 字段，仅 20 栋有 building:levels；Dragon 3D Tiles 为 CC0 样例，非校园实景。",
+    "PDAL 2.10.0 与 ogrinfo 已在本机实跑核对；CesiumJS 浏览器 3D Tiles 加载未在本机实跑，属环境前提。"
+  ],
+  "generated_by": "示例/第一季/1-25/run.py"
+}

@@ -1,0 +1,66 @@
+{
+  "episode": "2-03",
+  "season": "第二季",
+  "title": "栅格建模：适宜性评价与多准则决策，权重一变结论还稳吗",
+  "summary": "在成都 1640×1290、10 m、EPSG:32648 模板上，用坡度、WorldCover 2021、OSM 道路/水体 EDT 距离四层打分并加权叠置，输出基准与 5 级 GeoTIFF；对比基准/地形优先/可达优先三套权重的前 10% Jaccard（0.657/0.632/0.462）与 Spearman（0.867/0.867/0.652），拆解高适宜区地类构成并给出三张图与 pytest。",
+  "kind": [
+    "raster",
+    "suitability-model",
+    "map",
+    "tests"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-03/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/input_stats.json",
+    "outputs/worldcover_stats.csv",
+    "outputs/slope_distribution.csv",
+    "outputs/distance_layers.json",
+    "outputs/weights_and_scores.json",
+    "outputs/suitability_area_by_class.csv",
+    "outputs/sensitivity_metrics.csv",
+    "outputs/sensitivity_class_composition.csv",
+    "outputs/suitability_base.tif",
+    "outputs/suitability_base_classes.tif",
+    "outputs/suitability_terrain_first.tif",
+    "outputs/suitability_access_first.tif",
+    "outputs/suitability_base.png",
+    "outputs/sensitivity_comparison.png",
+    "outputs/sensitivity_jaccard.png",
+    "outputs/pytest_output.txt"
+  ],
+  "data_used": [
+    "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+    "数据/04_DEM与地形/slope_chengdu.tif",
+    "数据/04_DEM与地形/dem_chengdu_30m.tif",
+    "数据/04_DEM与地形/slope_dujiangyan.tif",
+    "数据/02_城市OSM/chengdu_osm.gpkg"
+  ],
+  "license": [
+    "ESA WorldCover 2021 v200（CC BY 4.0）",
+    "Mapzen Terrain Tiles / SRTMGL1（CC BY 4.0；底层 NASA/USGS SRTM 公有领域）",
+    "© OpenStreetMap contributors（ODbL 1.0）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "GDAL 3.13+",
+    "geopandas 1.2+",
+    "shapely 2.2+",
+    "scipy 1.18+",
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "pytest"
+  ],
+  "unverified_external": [],
+  "steps_covered": [
+    "步骤 1：输入核对与模板确认",
+    "步骤 2：WorldCover 类别统计复核",
+    "步骤 3：坡度分布检查",
+    "步骤 4：距离层栅格化（道路、水体）",
+    "步骤 5：标准化、打分与加权叠置",
+    "步骤 6：敏感性分析"
+  ],
+  "verified": true
+}

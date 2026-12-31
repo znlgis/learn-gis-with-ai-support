@@ -1,0 +1,11 @@
+query,logic,local_result,postgis_construct
+01 总量,osm_parks / osm_hospitals / osm_pois / eq,352 / 129 / 6942 / 66453,COUNT(*)
+02 属性过滤,emergency=yes / area_m2>100000 / name LIKE %公园%,16 / 26 / 80,WHERE
+03 S2 外框范围,parks ∩ / hospitals ∩ / pois ⊂ S2 box,153 / 48 / 2175,ST_MakeEnvelope + ST_Intersects/ST_Within
+04 华西 500m POI,"distance(poi, 华西医院 representative_point) <= 500 m",21,ST_DWithin + ST_Transform(32648)
+05 最近邻地震,成都中心点 32648 平面距离最近 1 条,"49.34 km, M4.8, 2020, 43 km SSE of Deyang, China",ORDER BY <-> LIMIT 1
+06 地震聚合,mag>=6 / mag>=7 / depth_km<10,1237 / 128 / 1937,COUNT WHERE
+07 1km 缓冲并集,"ST_Union(ST_Buffer(parks,1000)) 面积",246.51 km²（简单求和 1385.07）,ST_Buffer + ST_Union + ST_Area
+08 每院 1km 内公园数,医院面到公园面距离 <=1000 m，Top10,最多 12 个 / 医院: 成都市第七人民医院=12；新世纪妇儿医院=8；通用医疗三六三医院（武侯院区）=8,LEFT JOIN + ST_DWithin + GROUP BY
+09 地震年计数,GROUP BY year,"2015:7121, 2016:7423, 2017:6356, 2018:7484, 2019:7188, 2020:6493, 2021:8936, 2022:7765, 2023:7546, 2024:141",GROUP BY
+10 索引与计划,"GiST 索引 + EXPLAIN (ANALYZE, BUFFERS)",未在本机 PostGIS 实跑；SQL 见 sql/20_index_explain.sql,CREATE INDEX USING GIST / EXPLAIN

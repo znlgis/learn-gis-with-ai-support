@@ -1,0 +1,78 @@
+{
+  "episode": "2-15",
+  "season": "第二季",
+  "title": "分析建模报告评审：用六维度与三把尺子，把“我做完了”变成“别人能验收”",
+  "summary": "基于 MANIFEST 与真实课程数据复算 AHP、OLS/HC1、Moran 置换、GWR 四档带宽、Markov 与医院覆盖等关键数字，生成六维度评审表、关键数字对账、交付清单与终稿评审报告。",
+  "kind": [
+    "data-audit",
+    "report",
+    "model",
+    "map"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-15/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/final_analysis_report.md",
+    "outputs/review_sheet.csv",
+    "outputs/key_numbers_recomputed.csv",
+    "outputs/sample_audit_findings.csv",
+    "outputs/delivery_checklist.csv",
+    "outputs/review_check.json",
+    "outputs/ai_audit.md",
+    "outputs/ahp_weights.csv",
+    "outputs/ahp_matrix.csv",
+    "outputs/ols_coefficients.csv",
+    "outputs/moran_results.csv",
+    "outputs/gwr_results.csv",
+    "outputs/markov_transition.csv",
+    "outputs/hospital_coverage.csv",
+    "outputs/ahp_ols_review.png",
+    "outputs/moran_gwr_review.png",
+    "outputs/review_radar.png"
+  ],
+  "data_used": [
+    "数据/MANIFEST.csv",
+    "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+    "数据/04_DEM与地形/dem_chengdu_30m.tif",
+    "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+    "数据/02_城市OSM/chengdu_osm.gpkg",
+    "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg",
+    "数据/03_遥感影像/ndvi_2019_2023_stack.tif",
+    "数据/许可/GeoDa_Columbus_notice.txt",
+    "数据/许可/OSM_ODbL_notice.txt",
+    "数据/许可/Copernicus_Sentinel_license.txt",
+    "数据/许可/ESA_WorldCover_license.txt"
+  ],
+  "license": [
+    "GeoDa Data & Lab Columbus（教学研究使用，引用 Anselin 1988）",
+    "© OpenStreetMap contributors（ODbL 1.0）",
+    "Copernicus Sentinel-2 L2A（免费开放，需署名）",
+    "ESA WorldCover 2021 v200（CC BY 4.0）",
+    "Mapzen Terrain Tiles / SRTMGL1（CC BY 4.0）",
+    "USGS 地震目录（公有领域）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "GDAL/osgeo 3.13+",
+    "geopandas",
+    "pandas",
+    "numpy",
+    "scipy",
+    "statsmodels",
+    "matplotlib",
+    "pyproj"
+  ],
+  "unverified_external": [
+    "随机森林随机 CV 与空间块 CV（沿用 2-11 实测，本集未重跑）",
+    "OLS AICc 讲稿参考值 369.99（公式口径差异，本机按 statsmodels 式复算为 368.85）"
+  ],
+  "steps_covered": [
+    "步骤 0：评审准备（读 MANIFEST 与数据核对）",
+    "步骤 1：报告 A 关键数字复算（AHP）",
+    "步骤 2：报告 C 复算（OLS 经典/HC1 与残差 Moran's I）",
+    "步骤 3：报告 B/C 其余数字复算要点（沿用 2-10/2-11/2-12 实测）",
+    "步骤 4：AI 审计与交付清单检查"
+  ],
+  "verified": true
+}

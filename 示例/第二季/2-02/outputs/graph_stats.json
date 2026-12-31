@@ -1,0 +1,19 @@
+{
+  "nodes": 30274,
+  "edges": 35226,
+  "components": 53,
+  "largest_component_nodes": 29836,
+  "largest_component_share": 0.9855,
+  "rest_components_nodes": 438,
+  "rest_components_count": 52,
+  "second_largest_nodes": 128,
+  "top5_component_sizes": [
+    29836,
+    128,
+    43,
+    17,
+    14
+  ],
+  "method": "EPSG:32648；节点键=(round(x/8), round(y/8))；相邻异键连无向边，边长按取整格点 hypot(dx,dy)；同节点对保留较短边",
+  "snap_tolerance_m": 8.0
+}

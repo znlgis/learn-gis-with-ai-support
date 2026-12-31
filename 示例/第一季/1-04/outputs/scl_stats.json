@@ -1,0 +1,89 @@
+{
+  "total_pixels": 2115600,
+  "class_counts": {
+    "2": 4,
+    "3": 95832,
+    "4": 783620,
+    "5": 1183268,
+    "6": 1844,
+    "7": 3012,
+    "8": 13264,
+    "9": 34756
+  },
+  "class_table": [
+    {
+      "scl_class": 2,
+      "meaning": "暗区/黑像素",
+      "pixels": 4,
+      "pct": 0.0,
+      "is_cloud_related": false
+    },
+    {
+      "scl_class": 3,
+      "meaning": "云影",
+      "pixels": 95832,
+      "pct": 4.53,
+      "is_cloud_related": true
+    },
+    {
+      "scl_class": 4,
+      "meaning": "植被",
+      "pixels": 783620,
+      "pct": 37.04,
+      "is_cloud_related": false
+    },
+    {
+      "scl_class": 5,
+      "meaning": "裸地",
+      "pixels": 1183268,
+      "pct": 55.93,
+      "is_cloud_related": false
+    },
+    {
+      "scl_class": 6,
+      "meaning": "水体",
+      "pixels": 1844,
+      "pct": 0.09,
+      "is_cloud_related": false
+    },
+    {
+      "scl_class": 7,
+      "meaning": "未分类",
+      "pixels": 3012,
+      "pct": 0.14,
+      "is_cloud_related": false
+    },
+    {
+      "scl_class": 8,
+      "meaning": "云中置信",
+      "pixels": 13264,
+      "pct": 0.63,
+      "is_cloud_related": true
+    },
+    {
+      "scl_class": 9,
+      "meaning": "云高置信",
+      "pixels": 34756,
+      "pct": 1.64,
+      "is_cloud_related": true
+    }
+  ],
+  "cloud_related_classes": [
+    0,
+    1,
+    3,
+    8,
+    9,
+    10
+  ],
+  "cloud_pixels": 143852,
+  "cloud_pct": 6.8,
+  "valid_after_scl": 1971748,
+  "ndvi_all_mean": 0.4186,
+  "ndvi_after_scl_mean": 0.4337,
+  "mean_shift": 0.0151,
+  "check_sum_valid_plus_cloud": 2115600,
+  "negative_pixels": 61499,
+  "negative_pct": 2.9,
+  "note": "云掩膜类别 0/1/3/8/9/10；掩膜后均值略高于全图均值。年度 ndvi_2023_103.92.tif 是另一 AOI/网格（1159×1008），不可与本景均值直接比较。"
+}

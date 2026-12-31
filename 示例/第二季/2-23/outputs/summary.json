@@ -1,0 +1,254 @@
+{
+  "episode": "2-23",
+  "title": "Cesium/3D Tiles/点云/BIM+GIS：浏览器里的三维 GIS",
+  "tileset": {
+    "asset": {
+      "version": "1.0"
+    },
+    "top_geometricError": 500.0,
+    "root_refine": "REPLACE",
+    "root_has_transform": true,
+    "levels": [
+      {
+        "level": "root",
+        "geometricError": 1.0,
+        "uri": "dragon_low.b3dm",
+        "refine": "REPLACE",
+        "has_transform": true
+      },
+      {
+        "level": "child",
+        "geometricError": 0.1,
+        "uri": "dragon_medium.b3dm",
+        "refine": ""
+      },
+      {
+        "level": "grandchild",
+        "geometricError": 0.0,
+        "uri": "dragon_high.b3dm",
+        "refine": ""
+      }
+    ]
+  },
+  "b3dm": [
+    {
+      "file": "dragon_low.b3dm",
+      "magic": "b3dm",
+      "version": 1,
+      "byteLength": 44960,
+      "file_size": 44960,
+      "featureTableJSONByteLength": 20,
+      "featureTableBinaryByteLength": 0,
+      "batchTableJSONByteLength": 0,
+      "batchTableBinaryByteLength": 0
+    },
+    {
+      "file": "dragon_medium.b3dm",
+      "magic": "b3dm",
+      "version": 1,
+      "byteLength": 269432,
+      "file_size": 269432,
+      "featureTableJSONByteLength": 20,
+      "featureTableBinaryByteLength": 0,
+      "batchTableJSONByteLength": 0,
+      "batchTableBinaryByteLength": 0
+    },
+    {
+      "file": "dragon_high.b3dm",
+      "magic": "b3dm",
+      "version": 1,
+      "byteLength": 4475008,
+      "file_size": 4475008,
+      "featureTableJSONByteLength": 20,
+      "featureTableBinaryByteLength": 0,
+      "batchTableJSONByteLength": 0,
+      "batchTableBinaryByteLength": 0
+    }
+  ],
+  "campus_buildings": {
+    "features": 1097,
+    "with_name": 151,
+    "with_building_levels": 20,
+    "has_height_field": false,
+    "geometry_types": [
+      "Polygon"
+    ],
+    "bounds_lonlat": [
+      104.0741,
+      30.6246,
+      104.0959,
+      30.6462
+    ],
+    "file_bytes": 689955,
+    "levels_sample": [
+      "16",
+      "40",
+      "29",
+      "29",
+      "29",
+      "29",
+      "29",
+      "29",
+      "29",
+      "29"
+    ],
+    "levels_are_strings": true,
+    "estimated_height_m": {
+      "min": 4.5,
+      "median": 4.5,
+      "max": 120.0,
+      "rule": "levels>0 ? levels*3m : 1.5*3m；无 height 字段，全部为估算，仅教学示意"
+    }
+  },
+  "lidar_dem": {
+    "stats": [
+      {
+        "file": "lidar_dem.tif",
+        "bytes": 146024,
+        "width": 191,
+        "height": 196,
+        "dtype": "Float64",
+        "cell_m": 2.0,
+        "crs": "EPSG:3857",
+        "nodata": -9999.0,
+        "min": 108.85,
+        "max": 118.78,
+        "mean": 114.04,
+        "valid_pixels": 20053,
+        "valid_pct": 53.6
+      },
+      {
+        "file": "lidar_dem_smrf.tif",
+        "bytes": 181610,
+        "width": 190,
+        "height": 196,
+        "dtype": "Float64",
+        "cell_m": 2.0,
+        "crs": "EPSG:3857",
+        "nodata": -9999.0,
+        "min": 105.23,
+        "max": 118.97,
+        "mean": 112.72,
+        "valid_pixels": 25280,
+        "valid_pct": 67.9
+      }
+    ],
+    "diff_same_index": {
+      "overlap_pixels_same_index": 19978,
+      "min": -1.29,
+      "max": 3.37,
+      "mean": 0.17,
+      "mean_abs": 0.23,
+      "note": "两版 DEM 原点略有偏移（x 差约 1.55 m、y 差约 1.77 m），此处为同下标重叠像元差值，仅作量级对照；文案最低约 3.62 m、均值约 1.32 m 的口径可能为按坐标对齐后差值。"
+    }
+  },
+  "lidar_pointcloud": {
+    "pdal_version": "2.10.0 (git-version: eb9126)",
+    "count": 782682,
+    "las_version": "1.4",
+    "point_format": 7,
+    "has_rgb": true,
+    "minz": 104.16,
+    "maxz": 294.72,
+    "file_bytes": 5206629,
+    "raw_file_bytes": 5129526,
+    "raw_point_format": null,
+    "raw_has_rgb": false,
+    "classification_counts": {
+      "1": 427369,
+      "2": 147800,
+      "7": 46130,
+      "8": 1248,
+      "9": 156925,
+      "10": 647,
+      "13": 2250,
+      "18": 313
+    },
+    "classification_names": {
+      "1": "未分类",
+      "2": "地面",
+      "7": "低点/噪点",
+      "8": "模型键点",
+      "9": "水体",
+      "10": "铁路",
+      "13": "路面",
+      "18": "建筑"
+    },
+    "note": "PDAL 2.10.0 CLI 实跑摘要；分类计数由 Classification 列统计；pnts 转换与 SMRF 重跑未在本机执行。"
+  },
+  "license_matrix": [
+    {
+      "asset": "3D Tiles 样例 tileset.json + dragon_low/medium/high.b3dm",
+      "source": "CesiumGS/3d-tiles-samples (1.0/TilesetWithDiscreteLOD)",
+      "license": "CC0 1.0",
+      "note": "Stanford Dragon 样例，非校园模型"
+    },
+    {
+      "asset": "gltf/Box.glb",
+      "source": "Khronos glTF Sample Assets",
+      "license": "CC BY 4.0",
+      "note": "仅作 glTF 加载教学，非 BIM 成果"
+    },
+    {
+      "asset": "gltf/Duck.glb",
+      "source": "Khronos glTF Sample Assets",
+      "license": "SCEA Shared Source License 1.0",
+      "note": "仅作加载教学，不用于商业再分发"
+    },
+    {
+      "asset": "campus_buildings.geojson",
+      "source": "© OpenStreetMap contributors（2026-12-27）",
+      "license": "ODbL 1.0",
+      "note": "川大望江校区及周边 1,097 栋，无 height 字段"
+    },
+    {
+      "asset": "lidar_plot.laz / lidar_plot_raw.laz",
+      "source": "USGS 3DEP MD_PotomacP2_TB_2021（马里兰 Poolesville 附近）",
+      "license": "公有领域",
+      "note": "非成都；782,682 点；raw 版点格式 1、分类清零"
+    },
+    {
+      "asset": "lidar_dem.tif / lidar_dem_smrf.tif",
+      "source": "由 USGS 3DEP 公有领域点云派生",
+      "license": "公有领域（派生）",
+      "note": "lidar_dem 主 DEM（class 2 地面点）；smrf 仅作对照"
+    },
+    {
+      "asset": "images/DJI_0018–0035.JPG（18 张）",
+      "source": "pierotofy/drone_dataset_brighton_beach（明尼苏达 Duluth 附近）",
+      "license": "原仓库 BSD-2-Clause；图片本身未单列许可",
+      "note": "无 GCP/RTK；未生成正射/DSM；商业再分发需联系原作者"
+    }
+  ],
+  "cesium_page": {
+    "path": "site/index.html",
+    "cesium_version": "1.123.0",
+    "cdn": "https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/",
+    "data_paths_relative": {
+      "tileset": "../../../../数据/10_三维/3d_tiles_sample/tileset.json",
+      "campus": "../../../../数据/10_三维/campus_buildings.geojson",
+      "glb": "../../../../数据/10_三维/gltf/Box.glb"
+    },
+    "serve_hint": "从仓库根执行 python -m http.server 8000，访问 http://127.0.0.1:8000/示例/第二季/2-23/site/index.html",
+    "offline_fallback": "Cesium CDN 不可达或 WebGL 不可用时显示预渲染图与数据摘要",
+    "headless_screenshot": "未生成：本机 Edge headless 两次尝试均超时（35s 未退出/无截图），未做浏览器自动化实测；改为 site/offline_preview.html 离线预览页"
+  },
+  "checks": {
+    "tileset_levels_1_0.1_0": true,
+    "b3dm_sizes_44960_269432_4475008": true,
+    "b3dm_headers_match": true,
+    "campus_1097_151_20_0": true,
+    "campus_bounds_match": true,
+    "dem_main_191x196_3857": true,
+    "dem_stats_match": true,
+    "lidar_782682_points": true,
+    "lidar_classes_match": true,
+    "las14_fmt7_rgb": true,
+    "raw_fmt1_no_rgb": false
+  },
+  "unverified_external": [
+    "Cesium 页面交互与浏览器加载（需联网 CDN；本机 Edge headless 截图未成功，未做浏览器自动化实测）",
+    "点云→3D Tiles（pnts）转换、Potree、SMRF 重跑与无人机 ODM 正射/DSM（工具链/环境前提，未在本机执行）"
+  ],
+  "elapsed_sec": 3.21
+}

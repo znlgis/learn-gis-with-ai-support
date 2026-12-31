@@ -1,0 +1,322 @@
+{
+  "episode": "2-09",
+  "title": "多准则决策：AHP 与适宜性评价——权重一变，结论变不变",
+  "grid": {
+    "width": 1640,
+    "height": 1290,
+    "cell_m": 10,
+    "crs": "EPSG:32648"
+  },
+  "raster_storage": {
+    "suitability_ahp.tif": "Int16, value = score*100, nodata=-32768, restore /100",
+    "mc_frequency.tif": "Byte, value = freq*255 (0=never selected), restore /255",
+    "core_stable.tif": "Byte 0/1"
+  },
+  "ahp": {
+    "factors": [
+      "slope",
+      "road",
+      "water",
+      "landcover"
+    ],
+    "matrix": [
+      [
+        1.0,
+        3.0,
+        5.0,
+        2.0
+      ],
+      [
+        0.3333,
+        1.0,
+        3.0,
+        0.5
+      ],
+      [
+        0.2,
+        0.3333,
+        1.0,
+        0.3333
+      ],
+      [
+        0.5,
+        2.0,
+        3.0,
+        1.0
+      ]
+    ],
+    "weights": [
+      0.4768,
+      0.174,
+      0.0795,
+      0.2696
+    ],
+    "lambda_max": 4.0593,
+    "ci": 0.0198,
+    "ri": 0.9,
+    "cr": 0.022,
+    "consistent": true,
+    "geometric_mean_weights": [
+      0.4792,
+      0.1722,
+      0.0791,
+      0.2695
+    ],
+    "max_abs_diff_eigen_vs_gm": 0.0024
+  },
+  "rasterization": {
+    "roads_pixels": 60806,
+    "water_pixels": 8292,
+    "roads_features": 7685,
+    "water_features": 160,
+    "road_dist_p50_p90_p99_max_m": [
+      3080.4,
+      9343.6,
+      10899.6,
+      11561.0
+    ],
+    "water_dist_p50_p99_m": [
+      3070.8,
+      10786.6
+    ]
+  },
+  "baseline": {
+    "score_min": 13.86,
+    "score_mean": 70.11,
+    "score_median": 70.86,
+    "score_max": 97.3,
+    "top10_threshold": 82.59,
+    "top10_pixels": 211561,
+    "top10_pct": 10.0,
+    "top10_landcover": {
+      "10_树木": {
+        "pixels": 0,
+        "pct": 0.0
+      },
+      "30_草地": {
+        "pixels": 5457,
+        "pct": 2.58
+      },
+      "40_农田": {
+        "pixels": 11614,
+        "pct": 5.49
+      },
+      "50_建成区": {
+        "pixels": 177741,
+        "pct": 84.01
+      },
+      "60_裸地": {
+        "pixels": 16749,
+        "pct": 7.92
+      },
+      "80_水体": {
+        "pixels": 0,
+        "pct": 0.0
+      }
+    },
+    "top10_mean_slope_deg": 1.55,
+    "top10_mean_dist_road_m": 97.5,
+    "top10_mean_dist_water_m": 853.4
+  },
+  "sensitivity": [
+    {
+      "type": "scenario",
+      "name": "equal",
+      "weights": "0.25/0.25/0.25/0.25",
+      "overlap_pct": 85.43,
+      "jaccard": 0.7455,
+      "spearman": 0.8758,
+      "threshold": 83.6
+    },
+    {
+      "type": "scenario",
+      "name": "eco",
+      "weights": "0.40/0.10/0.30/0.20",
+      "overlap_pct": 84.0,
+      "jaccard": 0.7237,
+      "spearman": 0.9034,
+      "threshold": 87.91
+    },
+    {
+      "type": "scenario",
+      "name": "dev",
+      "weights": "0.25/0.40/0.15/0.20",
+      "overlap_pct": 82.5,
+      "jaccard": 0.7013,
+      "spearman": 0.7907,
+      "threshold": 85.22
+    },
+    {
+      "type": "scenario",
+      "name": "road_priority",
+      "weights": "0.15/0.55/0.15/0.15",
+      "overlap_pct": 73.38,
+      "jaccard": 0.578,
+      "spearman": 0.7149,
+      "threshold": 88.0
+    },
+    {
+      "type": "oat",
+      "name": "slope_x0.5",
+      "weights": "0.3131/0.2285/0.1044/0.3541",
+      "overlap_pct": 91.94,
+      "jaccard": 0.8508,
+      "spearman": "",
+      "threshold": 78.58
+    },
+    {
+      "type": "oat",
+      "name": "slope_x1.5",
+      "weights": "0.5776/0.1405/0.0642/0.2177",
+      "overlap_pct": 95.06,
+      "jaccard": 0.9058,
+      "spearman": "",
+      "threshold": 85.47
+    },
+    {
+      "type": "oat",
+      "name": "road_x0.5",
+      "weights": "0.5223/0.0953/0.0871/0.2953",
+      "overlap_pct": 56.9,
+      "jaccard": 0.397,
+      "spearman": "",
+      "threshold": 84.65
+    },
+    {
+      "type": "oat",
+      "name": "road_x1.5",
+      "weights": "0.4387/0.2401/0.0731/0.2481",
+      "overlap_pct": 94.3,
+      "jaccard": 0.8921,
+      "spearman": "",
+      "threshold": 82.99
+    },
+    {
+      "type": "oat",
+      "name": "water_x0.5",
+      "weights": "0.4966/0.1812/0.0414/0.2808",
+      "overlap_pct": 95.26,
+      "jaccard": 0.9095,
+      "spearman": "",
+      "threshold": 82.3
+    },
+    {
+      "type": "oat",
+      "name": "water_x1.5",
+      "weights": "0.4586/0.1673/0.1147/0.2593",
+      "overlap_pct": 97.63,
+      "jaccard": 0.9536,
+      "spearman": "",
+      "threshold": 83.07
+    },
+    {
+      "type": "oat",
+      "name": "landcover_x0.5",
+      "weights": "0.5512/0.2011/0.0919/0.1558",
+      "overlap_pct": 94.32,
+      "jaccard": 0.8926,
+      "spearman": "",
+      "threshold": 87.28
+    },
+    {
+      "type": "oat",
+      "name": "landcover_x1.5",
+      "weights": "0.4202/0.1533/0.0701/0.3564",
+      "overlap_pct": 80.81,
+      "jaccard": 0.6779,
+      "spearman": "",
+      "threshold": 80.21
+    }
+  ],
+  "monte_carlo": {
+    "iterations": 1000,
+    "sigma_lognormal": 0.25,
+    "seed": 20261227,
+    "core_threshold_freq": 0.8,
+    "core_pixels": 168178,
+    "core_pct_of_baseline_top10": 79.49,
+    "core_landcover": {
+      "10_树木": {
+        "pixels": 0,
+        "pct": 0.0
+      },
+      "30_草地": {
+        "pixels": 4082,
+        "pct": 2.43
+      },
+      "40_农田": {
+        "pixels": 9202,
+        "pct": 5.47
+      },
+      "50_建成区": {
+        "pixels": 142680,
+        "pct": 84.84
+      },
+      "60_裸地": {
+        "pixels": 12214,
+        "pct": 7.26
+      },
+      "80_水体": {
+        "pixels": 0,
+        "pct": 0.0
+      }
+    }
+  },
+  "veto_builtup": {
+    "top10_pixels": 95397,
+    "overlap_with_baseline_pct": 15.99,
+    "landcover": {
+      "10_树木": {
+        "pixels": 0,
+        "pct": 0.0
+      },
+      "30_草地": {
+        "pixels": 23216,
+        "pct": 24.34
+      },
+      "40_农田": {
+        "pixels": 20631,
+        "pct": 21.63
+      },
+      "50_建成区": {
+        "pixels": 0,
+        "pct": 0.0
+      },
+      "60_裸地": {
+        "pixels": 51550,
+        "pct": 54.04
+      },
+      "80_水体": {
+        "pixels": 0,
+        "pct": 0.0
+      }
+    },
+    "rows": [
+      {
+        "scenario": "baseline (no veto)",
+        "top_n": 211561,
+        "built_pct": 84.01,
+        "farmland_pct": 5.49,
+        "tree_pct": 0.0
+      },
+      {
+        "scenario": "built-up veto (建成区一票否决)",
+        "top_n": 95397,
+        "built_pct": 0.0,
+        "farmland_pct": 21.63,
+        "tree_pct": 0.0
+      }
+    ]
+  },
+  "checks": {
+    "grid_1640x1290": true,
+    "cr_lt_0.10": true,
+    "cr_0.0220": true,
+    "top10_211560": true,
+    "top10_thr_82.59": true,
+    "equal_overlap_85.44": true,
+    "road_x0.5_56.89": true,
+    "core_168182": true
+  },
+  "elapsed_sec": 55.97
+}

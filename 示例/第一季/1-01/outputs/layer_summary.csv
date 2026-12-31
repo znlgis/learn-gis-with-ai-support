@@ -1,0 +1,11 @@
+dataset,layer,geometry_type,features,crs,fields,minx,miny,maxx,maxy
+natural_earth_110m.gpkg,land,Polygon,127,EPSG:4326,"featurecla, scalerank, min_zoom",-180.0,-90.0,180.0,83.64513
+natural_earth_110m.gpkg,places,Point,243,EPSG:4326,"name, pop_max, pop_min, adm0name, adm0_a3, featurecla, scalerank, min_zoom",-175.220564,-41.292068,179.216647,64.143459
+natural_earth_110m.gpkg,rivers,LineString,13,EPSG:4326,"name, name_en, name_zh, featurecla, scalerank, min_zoom",-135.313414,-33.993584,129.956027,72.906506
+natural_earth_110m.gpkg,lakes,Polygon,24,EPSG:4326,"name, name_en, name_zh, featurecla, scalerank, min_zoom",-124.953634,-16.536406,109.929807,66.969298
+chengdu_osm.gpkg,roads,LineString,7685,EPSG:4326,"osm_type, osm_id, name, highway, oneway, lanes, maxspeed, surface, bridge, tunnel",103.975726,30.606981,104.13998,30.755052
+chengdu_osm.gpkg,parks,MultiPolygon,352,EPSG:4326,"osm_type, osm_id, name, leisure, access, opening_hours, area_m2",103.980948,30.593706,104.134376,30.748203
+chengdu_osm.gpkg,pois,Point,6942,EPSG:4326,"osm_type, osm_id, name, amenity, tourism, shop, cuisine, healthcare",103.98943,30.599329,104.130806,30.740783
+chengdu_osm.gpkg,water,MultiPolygon,160,EPSG:4326,"osm_type, osm_id, name, natural, waterway, water, area_m2",103.989607,30.59098,104.15149,30.762979
+chengdu_osm.gpkg,hospitals,Polygon,129,EPSG:4326,"osm_type, osm_id, name, amenity, healthcare, emergency, area_m2",103.950462,30.579874,104.169031,30.758812
+chengdu_osm.gpkg,universities,MultiPolygon,37,EPSG:4326,"osm_type, osm_id, name, amenity, area_m2",103.943314,30.58107,104.19957,30.77432

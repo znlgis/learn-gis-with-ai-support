@@ -1,0 +1,297 @@
+{
+  "episode": "2-06",
+  "title": "Moran's I：空间自相关到底在说什么",
+  "generated_at": "2026-12-31T04:01:21",
+  "n": 49,
+  "variables": [
+    "CRIME",
+    "HOVAL",
+    "INC",
+    "OPEN"
+  ],
+  "seed": 42,
+  "permutations": 999,
+  "two_sided": true,
+  "data_check": {
+    "declared_crs": "EPSG:4326",
+    "actual_bounds": [
+      5.875,
+      10.789,
+      11.287,
+      14.742
+    ],
+    "geometry_types": {
+      "Polygon": 49
+    },
+    "local_coordinates_not_a_map": true,
+    "mean": {
+      "CRIME": 35.129,
+      "HOVAL": 38.436,
+      "INC": 14.375,
+      "OPEN": 2.771,
+      "PLUMB": 2.364
+    }
+  },
+  "adjacency": {
+    "queen_directed_sum": 236,
+    "queen_undirected": 118,
+    "rook_directed_sum": 200,
+    "rook_undirected": 100,
+    "queen_isolated": 0,
+    "rook_isolated": 0,
+    "diagonal_zero": true,
+    "symmetric": true,
+    "row_standardized_row_sums_one": true,
+    "rook_subset_of_queen": true,
+    "queen_minus_rook_pairs": 18
+  },
+  "moran": [
+    {
+      "weights": "queen",
+      "variable": "CRIME",
+      "I_row_standardized": 0.5002,
+      "I_general_formula_unstandardized_W": 0.5155,
+      "I_general_formula_rowstd_W": 0.5002,
+      "formula_diff_rowstd": 0.0,
+      "S0_unstandardized": 236,
+      "S0_rowstd": 49.0
+    },
+    {
+      "weights": "queen",
+      "variable": "HOVAL",
+      "I_row_standardized": 0.1801,
+      "I_general_formula_unstandardized_W": 0.2214,
+      "I_general_formula_rowstd_W": 0.1801,
+      "formula_diff_rowstd": 0.0,
+      "S0_unstandardized": 236,
+      "S0_rowstd": 49.0
+    },
+    {
+      "weights": "queen",
+      "variable": "INC",
+      "I_row_standardized": 0.4156,
+      "I_general_formula_unstandardized_W": 0.4123,
+      "I_general_formula_rowstd_W": 0.4156,
+      "formula_diff_rowstd": 0.0,
+      "S0_unstandardized": 236,
+      "S0_rowstd": 49.0
+    },
+    {
+      "weights": "queen",
+      "variable": "OPEN",
+      "I_row_standardized": -0.0617,
+      "I_general_formula_unstandardized_W": -0.0367,
+      "I_general_formula_rowstd_W": -0.0617,
+      "formula_diff_rowstd": 0.0,
+      "S0_unstandardized": 236,
+      "S0_rowstd": 49.0
+    },
+    {
+      "weights": "rook",
+      "variable": "CRIME",
+      "I_row_standardized": 0.5237,
+      "I_general_formula_unstandardized_W": 0.5194,
+      "I_general_formula_rowstd_W": 0.5237,
+      "formula_diff_rowstd": 0.0,
+      "S0_unstandardized": 200,
+      "S0_rowstd": 49.0
+    },
+    {
+      "weights": "rook",
+      "variable": "HOVAL",
+      "I_row_standardized": 0.2243,
+      "I_general_formula_unstandardized_W": 0.2356,
+      "I_general_formula_rowstd_W": 0.2243,
+      "formula_diff_rowstd": 0.0,
+      "S0_unstandardized": 200,
+      "S0_rowstd": 49.0
+    },
+    {
+      "weights": "rook",
+      "variable": "INC",
+      "I_row_standardized": 0.4319,
+      "I_general_formula_unstandardized_W": 0.4187,
+      "I_general_formula_rowstd_W": 0.4319,
+      "formula_diff_rowstd": 0.0,
+      "S0_unstandardized": 200,
+      "S0_rowstd": 49.0
+    },
+    {
+      "weights": "rook",
+      "variable": "OPEN",
+      "I_row_standardized": -0.0671,
+      "I_general_formula_unstandardized_W": -0.0602,
+      "I_general_formula_rowstd_W": -0.0671,
+      "formula_diff_rowstd": 0.0,
+      "S0_unstandardized": 200,
+      "S0_rowstd": 49.0
+    }
+  ],
+  "permutation": [
+    {
+      "weights": "queen",
+      "variable": "CRIME",
+      "I": 0.5002,
+      "p_two_sided": 0.001,
+      "sim_mean": -0.0241,
+      "sim_std": 0.0913,
+      "perms": 999,
+      "seed": 42,
+      "p_formula": "(count(|sim|>=|I|)+1)/(perms+1)"
+    },
+    {
+      "weights": "queen",
+      "variable": "HOVAL",
+      "I": 0.1801,
+      "p_two_sided": 0.03,
+      "sim_mean": -0.0263,
+      "sim_std": 0.0859,
+      "perms": 999,
+      "seed": 42,
+      "p_formula": "(count(|sim|>=|I|)+1)/(perms+1)"
+    },
+    {
+      "weights": "queen",
+      "variable": "INC",
+      "I": 0.4156,
+      "p_two_sided": 0.001,
+      "sim_mean": -0.0243,
+      "sim_std": 0.0892,
+      "perms": 999,
+      "seed": 42,
+      "p_formula": "(count(|sim|>=|I|)+1)/(perms+1)"
+    },
+    {
+      "weights": "queen",
+      "variable": "OPEN",
+      "I": -0.0617,
+      "p_two_sided": 0.422,
+      "sim_mean": -0.0194,
+      "sim_std": 0.075,
+      "perms": 999,
+      "seed": 42,
+      "p_formula": "(count(|sim|>=|I|)+1)/(perms+1)"
+    },
+    {
+      "weights": "rook",
+      "variable": "CRIME",
+      "I": 0.5237,
+      "p_two_sided": 0.001,
+      "sim_mean": -0.0259,
+      "sim_std": 0.1004,
+      "perms": 999,
+      "seed": 42,
+      "p_formula": "(count(|sim|>=|I|)+1)/(perms+1)"
+    },
+    {
+      "weights": "rook",
+      "variable": "HOVAL",
+      "I": 0.2243,
+      "p_two_sided": 0.021,
+      "sim_mean": -0.0271,
+      "sim_std": 0.0939,
+      "perms": 999,
+      "seed": 42,
+      "p_formula": "(count(|sim|>=|I|)+1)/(perms+1)"
+    },
+    {
+      "weights": "rook",
+      "variable": "INC",
+      "I": 0.4319,
+      "p_two_sided": 0.001,
+      "sim_mean": -0.0237,
+      "sim_std": 0.0961,
+      "perms": 999,
+      "seed": 42,
+      "p_formula": "(count(|sim|>=|I|)+1)/(perms+1)"
+    },
+    {
+      "weights": "rook",
+      "variable": "OPEN",
+      "I": -0.0671,
+      "p_two_sided": 0.425,
+      "sim_mean": -0.02,
+      "sim_std": 0.0822,
+      "perms": 999,
+      "seed": 42,
+      "p_formula": "(count(|sim|>=|I|)+1)/(perms+1)"
+    }
+  ],
+  "seed_sensitivity": [
+    {
+      "seed": 42,
+      "weights": "queen",
+      "variable": "CRIME",
+      "I": 0.5002,
+      "p": 0.001,
+      "sim_mean": -0.0241,
+      "sim_std": 0.0913
+    },
+    {
+      "seed": 42,
+      "weights": "queen",
+      "variable": "HOVAL",
+      "I": 0.1801,
+      "p": 0.03,
+      "sim_mean": -0.0263,
+      "sim_std": 0.0859
+    },
+    {
+      "seed": 7,
+      "weights": "queen",
+      "variable": "CRIME",
+      "I": 0.5002,
+      "p": 0.001,
+      "sim_mean": -0.0237,
+      "sim_std": 0.09
+    },
+    {
+      "seed": 7,
+      "weights": "queen",
+      "variable": "HOVAL",
+      "I": 0.1801,
+      "p": 0.048,
+      "sim_mean": -0.0224,
+      "sim_std": 0.0924
+    },
+    {
+      "seed": 123,
+      "weights": "queen",
+      "variable": "CRIME",
+      "I": 0.5002,
+      "p": 0.001,
+      "sim_mean": -0.0208,
+      "sim_std": 0.0936
+    },
+    {
+      "seed": 123,
+      "weights": "queen",
+      "variable": "HOVAL",
+      "I": 0.1801,
+      "p": 0.047,
+      "sim_mean": -0.0223,
+      "sim_std": 0.0924
+    }
+  ],
+  "shuffle_counterexample": {
+    "shuffle_seed": 2026,
+    "n_shuffles": 999,
+    "I_mean": -0.0176,
+    "I_std": 0.0977,
+    "I_min": -0.2608,
+    "I_max": 0.2966,
+    "theoretical_mean_minus_1_over_n_minus_1": -0.0208,
+    "observed_crime_queen_I": 0.5002
+  },
+  "external_comparison": {
+    "geoDa_installed": false,
+    "esda_installed": false,
+    "libpysal_installed": false,
+    "status": "未在本机安装与实跑（环境前提）",
+    "expected": "esda.Moran(y, w, permutations=999) 与 libpysal Queen/Rook 权重应与本机自写结果同量级、方向一致；权重定义、行标准化与单/双侧 p 的实现差异可能导致小数位差异。",
+    "how_to_compare": "先对齐：行标准化、999 次置换、双侧/单侧 p 口径、随机种子；不可直接比较不同口径 p 值。"
+  },
+  "ai_audit_rows": 7,
+  "checks_passed": 24,
+  "elapsed_sec": 2.47
+}

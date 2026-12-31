@@ -1,0 +1,134 @@
+{
+  "rasters": {
+    "dem_dujiangyan_30m": {
+      "file": "数据/04_DEM与地形/dem_dujiangyan_30m.tif",
+      "label": "都江堰小流域 DEM",
+      "width": 1550,
+      "height": 1463,
+      "dtype": "Float32",
+      "nodata": -9999.0,
+      "pixel_size": [
+        10.0,
+        -10.0
+      ],
+      "crs": "EPSG:32648",
+      "statistics": {
+        "min": 839.505,
+        "max": 2862.285,
+        "mean": 1539.312,
+        "std": 364.343,
+        "median": 1487.474,
+        "valid_pixels": 2267650,
+        "total_pixels": 2267650,
+        "valid_percent": 100.0
+      }
+    },
+    "slope_dujiangyan": {
+      "file": "数据/04_DEM与地形/slope_dujiangyan.tif",
+      "label": "都江堰坡度（度）",
+      "width": 1550,
+      "height": 1463,
+      "dtype": "Float32",
+      "nodata": -9999.0,
+      "pixel_size": [
+        10.0,
+        -10.0
+      ],
+      "crs": "EPSG:32648",
+      "statistics": {
+        "min": 0.0,
+        "max": 84.872,
+        "mean": 27.809,
+        "std": 11.419,
+        "median": 27.245,
+        "valid_pixels": 2267650,
+        "total_pixels": 2267650,
+        "valid_percent": 100.0
+      }
+    },
+    "dem_chengdu_30m": {
+      "file": "数据/04_DEM与地形/dem_chengdu_30m.tif",
+      "label": "成都 DEM",
+      "width": 1640,
+      "height": 1290,
+      "dtype": "Float32",
+      "nodata": -9999.0,
+      "pixel_size": [
+        10.0,
+        -10.0
+      ],
+      "crs": "EPSG:32648",
+      "statistics": {
+        "min": 483.364,
+        "max": 544.958,
+        "mean": 508.864,
+        "std": 9.532,
+        "median": 507.561,
+        "valid_pixels": 2115600,
+        "total_pixels": 2115600,
+        "valid_percent": 100.0
+      }
+    },
+    "slope_chengdu": {
+      "file": "数据/04_DEM与地形/slope_chengdu.tif",
+      "label": "成都坡度（度）",
+      "width": 1640,
+      "height": 1290,
+      "dtype": "Float32",
+      "nodata": -9999.0,
+      "pixel_size": [
+        10.0,
+        -10.0
+      ],
+      "crs": "EPSG:32648",
+      "statistics": {
+        "min": 0.0,
+        "max": 24.706,
+        "mean": 2.412,
+        "std": 1.566,
+        "median": 2.124,
+        "valid_pixels": 2115600,
+        "total_pixels": 2115600,
+        "valid_percent": 100.0
+      }
+    },
+    "hillshade_chengdu": {
+      "file": "数据/04_DEM与地形/hillshade_chengdu.tif",
+      "label": "成都山体阴影",
+      "width": 1640,
+      "height": 1290,
+      "dtype": "Byte",
+      "nodata": 0.0,
+      "pixel_size": [
+        10.0,
+        -10.0
+      ],
+      "crs": "EPSG:32648",
+      "statistics": {
+        "min": 101.0,
+        "max": 238.0,
+        "mean": 180.005,
+        "std": 6.349,
+        "median": 180.0,
+        "valid_pixels": 2109744,
+        "total_pixels": 2115600,
+        "valid_percent": 99.72
+      }
+    }
+  },
+  "slope_classes": {
+    ">15": {
+      "pixels": 1977009,
+      "pct": 87.18
+    },
+    ">25": {
+      "pixels": 1310710,
+      "pct": 57.8
+    },
+    ">35": {
+      "pixels": 586090,
+      "pct": 25.85
+    },
+    "chengdu_q90": 4.3
+  }
+}

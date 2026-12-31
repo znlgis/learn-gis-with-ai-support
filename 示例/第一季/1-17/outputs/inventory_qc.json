@@ -1,0 +1,340 @@
+{
+  "inventory": {
+    "rows": 18,
+    "first_four_rows": [
+      {
+        "filename": "DJI_0018.JPG",
+        "width": 1600,
+        "height": 900,
+        "lat": 46.8426071,
+        "lon": -91.9945599,
+        "alt_m": 198.31,
+        "gps_ok": "yes",
+        "sha256": "3e17eaedf2b561a802fb9fc85163c2b5a5f60f4a2d645e3013ffa558b4e5d99c",
+        "bytes": 631000
+      },
+      {
+        "filename": "DJI_0019.JPG",
+        "width": 1600,
+        "height": 900,
+        "lat": 46.8426907,
+        "lon": -91.9944273,
+        "alt_m": 198.61,
+        "gps_ok": "yes",
+        "sha256": "eff5519b7ef363fc7a4c9071d7f229427a6509fa19d2d011f56ed842918b3870",
+        "bytes": 650585
+      },
+      {
+        "filename": "DJI_0020.JPG",
+        "width": 1600,
+        "height": 900,
+        "lat": 46.8427776,
+        "lon": -91.9942994,
+        "alt_m": 198.61,
+        "gps_ok": "yes",
+        "sha256": "3d0781528312491e3e7287a4b5f470f6d6e30f608cdcf054823815f172875978",
+        "bytes": 682625
+      },
+      {
+        "filename": "DJI_0021.JPG",
+        "width": 1600,
+        "height": 900,
+        "lat": 46.8428651,
+        "lon": -91.9941766,
+        "alt_m": 198.61,
+        "gps_ok": "yes",
+        "sha256": "b1bdf8ea5ef74c3fe55053aeaae2cee2292e82e3de928559737e6c16149f7c49",
+        "bytes": 695866
+      }
+    ],
+    "columns": [
+      "filename",
+      "width",
+      "height",
+      "lat",
+      "lon",
+      "alt_m",
+      "gps_ok",
+      "sha256",
+      "bytes"
+    ],
+    "group_gps_ok_width_height": [
+      {
+        "gps_ok": "yes",
+        "width": 1600,
+        "height": 900,
+        "count": 18
+      }
+    ],
+    "jpg_files_in_dir": 18,
+    "bytes_sum": 10263338,
+    "width_unique": [
+      1600
+    ],
+    "height_unique": [
+      900
+    ],
+    "gps_ok_all_yes": true,
+    "filename_sequence": [
+      "DJI_0018.JPG",
+      "DJI_0035.JPG"
+    ],
+    "inventory_matches_dir": true,
+    "note": "18 张为原仓库 77 张全量中的连续教学子集，不是完整航带"
+  },
+  "hash": {
+    "DJI_0018_sha256": "3E17EAEDF2B561A802FB9FC85163C2B5A5F60F4A2D645E3013FFA558B4E5D99C",
+    "all_18_match_inventory": true,
+    "mismatches": []
+  },
+  "exif": {
+    "DJI_0018": {
+      "filename": "DJI_0018.JPG",
+      "size": [
+        1600,
+        900
+      ],
+      "make": "DJI",
+      "model": "FC300S",
+      "datetime": "2016:06:23 16:31:59",
+      "gps_lat_dms": [
+        46.0,
+        50.0,
+        33.3855
+      ],
+      "gps_lon_dms": [
+        91.0,
+        59.0,
+        40.4156
+      ],
+      "gps_lat_ref": "N",
+      "gps_lon_ref": "W",
+      "gps_alt": 198.309,
+      "lat_dd": 46.842607,
+      "lon_dd": -91.99456,
+      "inventory_lat": 46.8426071,
+      "inventory_lon": -91.9945599,
+      "inventory_alt_m": 198.31
+    },
+    "all_18": [
+      {
+        "filename": "DJI_0018.JPG",
+        "size_ok": true,
+        "lat": 46.842607,
+        "lon": -91.99456,
+        "alt": 198.309,
+        "gps_matches_inventory": true
+      },
+      {
+        "filename": "DJI_0019.JPG",
+        "size_ok": true,
+        "lat": 46.842691,
+        "lon": -91.994427,
+        "alt": 198.609,
+        "gps_matches_inventory": true
+      },
+      {
+        "filename": "DJI_0020.JPG",
+        "size_ok": true,
+        "lat": 46.842778,
+        "lon": -91.994299,
+        "alt": 198.609,
+        "gps_matches_inventory": true
+      },
+      {
+        "filename": "DJI_0021.JPG",
+        "size_ok": true,
+        "lat": 46.842865,
+        "lon": -91.994177,
+        "alt": 198.609,
+        "gps_matches_inventory": true
+      },
+      {
+        "filename": "DJI_0022.JPG",
+        "size_ok": true,
+        "lat": 46.842952,
+        "lon": -91.994052,
+        "alt": 198.509,
+        "gps_matches_inventory": true
+      },
+      {
+        "filename": "DJI_0023.JPG",
+        "size_ok": true,
+        "lat": 46.843038,
+        "lon": -91.993923,
+        "alt": 198.509,
+        "gps_matches_inventory": true
+      },
+      {
+        "filename": "DJI_0024.JPG",
+        "size_ok": true,
+        "lat": 46.842865,
+        "lon": -91.993697,
+        "alt": 198.409,
+        "gps_matches_inventory": true
+      },
+      {
+        "filename": "DJI_0025.JPG",
+        "size_ok": true,
+        "lat": 46.842774,
+        "lon": -91.993826,
+        "alt": 198.509,
+        "gps_matches_inventory": true
+      },
+      {
+        "filename": "DJI_0026.JPG",
+        "size_ok": true,
+        "lat": 46.84269,
+        "lon": -91.993954,
+        "alt": 198.609,
+        "gps_matches_inventory": true
+      },
+      {
+        "filename": "DJI_0027.JPG",
+        "size_ok": true,
+        "lat": 46.842605,
+        "lon": -91.994083,
+        "alt": 198.509,
+        "gps_matches_inventory": true
+      },
+      {
+        "filename": "DJI_0028.JPG",
+        "size_ok": true,
+        "lat": 46.842521,
+        "lon": -91.99421,
+        "alt": 198.609,
+        "gps_matches_inventory": true
+      },
+      {
+        "filename": "DJI_0029.JPG",
+        "size_ok": true,
+        "lat": 46.842434,
+        "lon": -91.994333,
+        "alt": 198.609,
+        "gps_matches_inventory": true
+      },
+      {
+        "filename": "DJI_0030.JPG",
+        "size_ok": true,
+        "lat": 46.842282,
+        "lon": -91.994084,
+        "alt": 198.609,
+        "gps_matches_inventory": true
+      },
+      {
+        "filename": "DJI_0031.JPG",
+        "size_ok": true,
+        "lat": 46.842371,
+        "lon": -91.993954,
+        "alt": 198.709,
+        "gps_matches_inventory": true
+      },
+      {
+        "filename": "DJI_0032.JPG",
+        "size_ok": true,
+        "lat": 46.842458,
+        "lon": -91.993829,
+        "alt": 198.609,
+        "gps_matches_inventory": true
+      },
+      {
+        "filename": "DJI_0033.JPG",
+        "size_ok": true,
+        "lat": 46.842543,
+        "lon": -91.993703,
+        "alt": 198.609,
+        "gps_matches_inventory": true
+      },
+      {
+        "filename": "DJI_0034.JPG",
+        "size_ok": true,
+        "lat": 46.842629,
+        "lon": -91.993579,
+        "alt": 198.509,
+        "gps_matches_inventory": true
+      },
+      {
+        "filename": "DJI_0035.JPG",
+        "size_ok": true,
+        "lat": 46.842717,
+        "lon": -91.993455,
+        "alt": 198.509,
+        "gps_matches_inventory": true
+      }
+    ]
+  },
+  "spacing": {
+    "segments": 17,
+    "mean_m": 15.03,
+    "min_m": 13.43,
+    "max_m": 25.86,
+    "total_m": 255.6,
+    "two_largest_gaps_m": [
+      25.86,
+      25.42,
+      14.09,
+      14.08
+    ],
+    "method": "球面近似：dlat=R*Δφ，dlon=R*Δλ*cos(φ)，R=6371000 m（米级误差）"
+  },
+  "overlap_assumption": {
+    "assumptions": {
+      "fov_deg": 80.0,
+      "height_m": 198.55,
+      "note": "FOV 与 H 均为教学假设，不是实测相机参数；数据无地面高程/内参"
+    },
+    "ground_width_m": 333.2,
+    "mean_pct": 95.5,
+    "min_pct": 92.2,
+    "max_pct": 96.0,
+    "formula": "ground_width = 2 * H * tan(FOV/2); overlap% = (1 - spacing / ground_width) * 100"
+  },
+  "data_boundaries": {
+    "inventory_rows": 18,
+    "jpg_files": 18,
+    "lat_range": [
+      46.8422816,
+      46.8430381
+    ],
+    "lon_range": [
+      -91.9945599,
+      -91.9934553
+    ],
+    "alt_range": [
+      198.31,
+      198.71
+    ],
+    "alt_mean_m": 198.554,
+    "all_gps_ok": true,
+    "has_gcp_files": 0,
+    "odm_outputs_present": 0,
+    "camera_intrinsics_fields": [],
+    "license_file": "LICENSE_brighton_beach_BSD-2-Clause.txt",
+    "license_bytes": 1319
+  },
+  "lidar_reference": {
+    "available": true,
+    "file": "数据/06_点云与无人机/lidar_plot.laz",
+    "pdal_version": "2.10.0 (git-version: eb9126)",
+    "count": 782682,
+    "bounds": {
+      "maxx": -8674919.3,
+      "maxy": 4810193.7,
+      "maxz": 294.72,
+      "minx": -8675299.26,
+      "miny": 4809803.7,
+      "minz": 104.16
+    },
+    "crs": "EPSG:3857",
+    "dataformat_id": 7,
+    "compressed": true,
+    "is_from_these_photos": false,
+    "is_chengdu": false,
+    "note": "USGS 3DEP 马里兰 Poolesville 附近小样区（非本航片重建、非成都）"
+  },
+  "odm": {
+    "executed": false,
+    "preview_script": "ops/odm_brighton.ps1",
+    "plan": "outputs/odm_plan.json"
+  }
+}

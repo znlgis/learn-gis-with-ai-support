@@ -1,0 +1,58 @@
+{
+  "episode": "1-08",
+  "season": "第一季",
+  "title": "DEM 能做什么？从坡度到流域：把每一格高程算成地形结论",
+  "summary": "读取都江堰与成都两份 DEM、坡度、山影与 90 个样点，用 gdaldem 逐像元复现坡度（最大差 0）与山影（有效区最大差 0），用 Priority-Flood 填洼（24,300 像元、最大填深 58.17 m）和 D8 汇流（最大 1,550,633 像元≈155.06 km²，出口 (0,1335) 高程 840.3 m，流域占 68.4%）完成本机参考实现，并输出 3 张地形/水文图。",
+  "kind": [
+    "raster",
+    "terrain",
+    "map",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第一季/1-08/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/dem_metadata.json",
+    "outputs/dem_stats.csv",
+    "outputs/sample_points_check.json",
+    "outputs/gdaldem_check.json",
+    "outputs/fill_sink_stats.json",
+    "outputs/d8_stats.json",
+    "outputs/whitebox_environment.json",
+    "outputs/terrain_slope_dujiangyan.png",
+    "outputs/terrain_chengdu.png",
+    "outputs/hydrology_fill_flow.png",
+    "outputs/terrain_notes.md"
+  ],
+  "data_used": [
+    "数据/04_DEM与地形/dem_dujiangyan_30m.tif",
+    "数据/04_DEM与地形/slope_dujiangyan.tif",
+    "数据/04_DEM与地形/dem_chengdu_30m.tif",
+    "数据/04_DEM与地形/slope_chengdu.tif",
+    "数据/04_DEM与地形/hillshade_chengdu.tif",
+    "数据/04_DEM与地形/dem_sample_points.csv"
+  ],
+  "license": [
+    "Mapzen Terrain Tiles / SRTMGL1（CC BY 4.0；底层 NASA/USGS SRTM）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "GDAL 3.13+（gdaldem）",
+    "numpy",
+    "pandas",
+    "matplotlib（中文字体）"
+  ],
+  "unverified_external": [
+    "WhiteboxTools 流域提取（步骤 6；环境前提，未在本机实跑，本机无 whitebox_tools；命令见 config/whitebox_preview.md 与 pipeline/whitebox_reference.py）"
+  ],
+  "steps_covered": [
+    "步骤 1：读取两份 DEM 与坡度、山影元数据",
+    "步骤 2：查看抽样点",
+    "步骤 3：用 gdaldem 复现坡度与山体阴影",
+    "步骤 4（本机实测参考）：填洼前后对比",
+    "步骤 5（本机实测参考）：D8 汇流与边界出口流域",
+    "步骤 6（需预演 / 环境前提）：WhiteboxTools 流域提取（未在本机实跑）"
+  ],
+  "verified": true
+}

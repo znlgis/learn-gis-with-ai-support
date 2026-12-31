@@ -1,0 +1,54 @@
+{
+  "episode": "1-03",
+  "season": "第一季",
+  "title": "Shapefile 又坏了？矢量数据质检 5 步法",
+  "summary": "对 22 条公园脏数据完成质检 5 步法：定位 P01–P05/P22 共 6 个问题并与 answer_key 对齐，用 make_valid 修复重算（P01 150.3→305.6 ha、P02 112.6→179.8 ha、P03 38.5→38.4 ha），旗标 P01/P02 面积复核，另存 21 条修复副本并复验无效 0 / 缺名 0 / 重复 0。",
+  "kind": [
+    "data-audit",
+    "map",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第一季/1-03/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/qc_structure.json",
+    "outputs/qc_geometry_report.csv",
+    "outputs/qc_issues.csv",
+    "outputs/answer_key_check.csv",
+    "outputs/repair_area_comparison.csv",
+    "outputs/parks_repaired.geojson",
+    "outputs/qc_reverify.json",
+    "outputs/final_check.json",
+    "outputs/qc_report.md",
+    "outputs/qc_defects.png"
+  ],
+  "data_used": [
+    "数据/02_城市OSM/qc_exercise/parks_dirty.geojson",
+    "数据/02_城市OSM/qc_exercise/parks_clean.geojson",
+    "数据/02_城市OSM/qc_exercise/answer_key.csv",
+    "数据/02_城市OSM/chengdu_osm.gpkg"
+  ],
+  "license": [
+    "© OpenStreetMap contributors（ODbL 1.0；脏数据缺陷为教学注入）",
+    "answer_key.csv 为教师答案，仅自查对照，不对外发放"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "geopandas 1.2+",
+    "shapely 2.2+",
+    "pyogrio",
+    "matplotlib（中文字体）"
+  ],
+  "unverified_external": [
+    "QGIS 目视复核（步骤 5 选做；环境前提，未在本机实跑，提供 qgis/qc_visual_check.md 预演说明）"
+  ],
+  "steps_covered": [
+    "步骤 1：查看脏数据与干净数据的结构",
+    "步骤 2：几何有效性与问题清单（核心脚本）",
+    "步骤 3：修复、重算与复验",
+    "步骤 4：一步自检与交付前终检",
+    "步骤 5（选做，环境前提）：在 QGIS 里目视复核（未在本机实跑）"
+  ],
+  "verified": true
+}

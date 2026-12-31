@@ -1,0 +1,9 @@
+weights,variable,I,p_two_sided,sim_mean,sim_std,perms,seed,p_formula
+queen,CRIME,0.5002,0.001,-0.0241,0.0913,999,42,(count(|sim|>=|I|)+1)/(perms+1)
+queen,HOVAL,0.1801,0.03,-0.0263,0.0859,999,42,(count(|sim|>=|I|)+1)/(perms+1)
+queen,INC,0.4156,0.001,-0.0243,0.0892,999,42,(count(|sim|>=|I|)+1)/(perms+1)
+queen,OPEN,-0.0617,0.422,-0.0194,0.075,999,42,(count(|sim|>=|I|)+1)/(perms+1)
+rook,CRIME,0.5237,0.001,-0.0259,0.1004,999,42,(count(|sim|>=|I|)+1)/(perms+1)
+rook,HOVAL,0.2243,0.021,-0.0271,0.0939,999,42,(count(|sim|>=|I|)+1)/(perms+1)
+rook,INC,0.4319,0.001,-0.0237,0.0961,999,42,(count(|sim|>=|I|)+1)/(perms+1)
+rook,OPEN,-0.0671,0.425,-0.02,0.0822,999,42,(count(|sim|>=|I|)+1)/(perms+1)

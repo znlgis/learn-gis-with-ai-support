@@ -1,0 +1,57 @@
+{
+  "episode": "2-13",
+  "season": "第二季",
+  "title": "时空分析：时序、时空立方体与新兴热点：五年 NDVI 里，哪些在变绿，哪些在退坡",
+  "summary": "读取 2019–2023 五年 NDVI 堆栈，复现五年全有效掩膜（89.13%）、逐年均值与 95%CI、逐像元趋势、8 类简化新兴热点与 0.45/0.55 阈值敏感性，并输出 GeoTIFF、地图/切片核查图与实测报告。",
+  "kind": [
+    "data-audit",
+    "map",
+    "analysis",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-13/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/ndvi_year_stats.csv",
+    "outputs/pattern_summary.csv",
+    "outputs/threshold_sensitivity.csv",
+    "outputs/hotspot_categories.tif",
+    "outputs/hotspot_categories.png",
+    "outputs/ndvi_trend.png",
+    "outputs/hotspot_zoom_checks.png",
+    "outputs/hotspot_check_samples.csv",
+    "outputs/timespace_report.md",
+    "outputs/ai_audit.md"
+  ],
+  "data_used": [
+    "数据/03_遥感影像/ndvi_2019_2023_stack.tif",
+    "数据/03_遥感影像/ndvi_2019_103.92.tif",
+    "数据/03_遥感影像/ndvi_2022_103.92.tif",
+    "数据/03_遥感影像/ndvi_2023_103.92.tif",
+    "数据/03_遥感影像/ndvi_2019_2023_median.tif",
+    "数据/03_遥感影像/s2_S2A_20230903_TCI.tif",
+    "数据/05_土地覆盖/worldcover_2021_chengdu.tif"
+  ],
+  "license": [
+    "Copernicus Sentinel-2 L2A（免费开放，需署名）",
+    "ESA WorldCover 2021 v200（CC BY 4.0）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "GDAL/osgeo 3.13+",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "pyproj"
+  ],
+  "unverified_external": [],
+  "steps_covered": [
+    "步骤 0：数据核对",
+    "步骤 1：五年有效掩膜、均值与置信区间",
+    "步骤 2：逐像元趋势",
+    "步骤 3：简化新兴热点分类（透明规则，非 Esri 工具）",
+    "步骤 4：地图核查与 AI 审计"
+  ],
+  "verified": true
+}

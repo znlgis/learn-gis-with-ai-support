@@ -1,0 +1,76 @@
+{
+  "episode": "2-23",
+  "season": "第二季",
+  "title": "Cesium/3D Tiles/点云/BIM+GIS：浏览器里的三维 GIS",
+  "summary": "实测解析 tileset.json 三级 geometricError 与三个 b3dm 头、核对校园 1,097 栋建筑字段、对比两个 LiDAR DEM、用 PDAL 2.10 统计 782,682 点云分类，产出许可矩阵、三种三维边界说明、预渲染图与 Cesium 页面（CDN + 离线降级）；Cesium 浏览器自动化与点云转 3D Tiles 未实跑。",
+  "kind": [
+    "3d",
+    "pointcloud",
+    "webgis",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-23/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/tileset_b3dm_check.csv",
+    "outputs/campus_buildings_summary.json",
+    "outputs/lidar_dem_stats.csv",
+    "outputs/lidar_pointcloud_summary.json",
+    "outputs/license_matrix.csv",
+    "outputs/three_3d_boundaries.md",
+    "outputs/campus_3d_preview.png",
+    "outputs/lidar_dem_compare.png",
+    "outputs/lidar_and_tiles_chart.png"
+  ],
+  "data_used": [
+    "数据/10_三维/3d_tiles_sample/tileset.json",
+    "数据/10_三维/3d_tiles_sample/dragon_low.b3dm",
+    "数据/10_三维/3d_tiles_sample/dragon_medium.b3dm",
+    "数据/10_三维/3d_tiles_sample/dragon_high.b3dm",
+    "数据/10_三维/campus_buildings.geojson",
+    "数据/10_三维/gltf/Box.glb",
+    "数据/10_三维/gltf/Duck.glb",
+    "数据/06_点云与无人机/lidar_plot.laz",
+    "数据/06_点云与无人机/lidar_plot_raw.laz",
+    "数据/06_点云与无人机/lidar_dem.tif",
+    "数据/06_点云与无人机/lidar_dem_smrf.tif",
+    "数据/06_点云与无人机/images/DJI_0018.JPG",
+    "数据/许可/Cesium_3D_Tiles_Samples_license.txt",
+    "数据/许可/Khronos_glTF_notice.txt",
+    "数据/10_三维/README.md",
+    "数据/10_三维/3d_tiles_sample/README.md",
+    "数据/06_点云与无人机/README.md",
+    "数据/10_三维/gltf/Box_LICENSE.md",
+    "数据/06_点云与无人机/LICENSE_brighton_beach_BSD-2-Clause.txt"
+  ],
+  "license": [
+    "CesiumGS/3d-tiles-samples（CC0 1.0；Stanford Dragon 样例，非校园）",
+    "Khronos glTF Sample Assets：Box CC BY 4.0、Duck SCEA Shared Source License 1.0",
+    "© OpenStreetMap contributors（ODbL 1.0）",
+    "USGS 3DEP LiDAR（公有领域）",
+    "Brighton Beach 无人机影像：原仓库 BSD-2-Clause，图片本身未单列许可"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "numpy",
+    "GDAL 3.13+ (osgeo)",
+    "geopandas",
+    "PDAL 2.10 CLI",
+    "matplotlib",
+    "中文字体",
+    "浏览器（Cesium 页面需联网 CDN）"
+  ],
+  "unverified_external": [
+    "Cesium 页面交互与浏览器加载（需联网 CDN；本机 Edge headless 截图未成功，未做浏览器自动化实测）",
+    "点云→3D Tiles（pnts）转换、Potree、SMRF 重跑与无人机 ODM 正射/DSM（工具链/环境前提，未在本机执行）"
+  ],
+  "steps_covered": [
+    "步骤 1：读取 tileset.json 与 b3dm 头（已实测）",
+    "步骤 2：核对校园建筑字段（已实测）",
+    "步骤 3：核对两个 DEM 与 LiDAR 点云（DEM 已实测，点云摘要需 PDAL）",
+    "步骤 4：Cesium 页面（需预演/环境前提）",
+    "步骤 5：点云上浏览器与点云→DEM 的边界（预演/环境前提）"
+  ],
+  "verified": true
+}

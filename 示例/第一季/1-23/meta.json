@@ -1,0 +1,56 @@
+{
+  "episode": "1-23",
+  "season": "第一季",
+  "title": "遥感分类：99% 精度是真的吗",
+  "summary": "以 Sentinel-2 6 波段+NDVI/NDBI 8 维特征和 WorldCover 2021 参考标签，复现随机森林平衡抽样、随机/空间块 5 折 CV、留出法、不平衡抽样与多数类基线、特征重要性与全图一致率。",
+  "kind": [
+    "model",
+    "data-audit",
+    "report",
+    "map"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第一季/1-23/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/accuracy_metrics.json",
+    "outputs/cv_folds.csv",
+    "outputs/confusion_matrix.csv",
+    "outputs/class_metrics.csv",
+    "outputs/confusion_matrix.png",
+    "outputs/feature_importance.png",
+    "outputs/classification_preview.png",
+    "outputs/predicted_worldcover_rf.tif",
+    "outputs/accuracy_report.md",
+    "ops/qgis_geolibre_classification_preflight.md"
+  ],
+  "data_used": [
+    "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+    "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+    "数据/许可/Copernicus_Sentinel_license.txt",
+    "数据/许可/ESA_WorldCover_license.txt"
+  ],
+  "license": [
+    "Copernicus Sentinel-2 L2A（免费开放，需署名）",
+    "ESA WorldCover 2021 v200（CC BY 4.0）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "GDAL 3.13+（osgeo）",
+    "NumPy",
+    "scikit-learn 1.10+（实测 1.10.0）",
+    "matplotlib（中文字体 Microsoft YaHei/SimHei 等）"
+  ],
+  "unverified_external": [
+    "QGIS 分类结果展示（环境前提，未在本机实跑）",
+    "GeoLibre 分类结果展示（环境前提，未在本机实跑）"
+  ],
+  "steps_covered": [
+    "步骤 1：确认环境与数据元信息",
+    "步骤 2：跑分类脚本 `rf_accuracy.py`（平衡抽样 + 随机/空间两种验证）",
+    "步骤 3：不平衡抽样与多数类基线对照",
+    "步骤 4：特征重要性与全图一致率",
+    "步骤 5（环境前提，需预演）：QGIS / GeoLibre 分类结果展示"
+  ],
+  "verified": true
+}

@@ -1,0 +1,15 @@
+{
+  "note": "步骤 6：只改视图/高亮，不改文档，docRevision 应保持不变；本机未连接工作台，未实跑。",
+  "center": [
+    104.066,
+    30.657
+  ],
+  "zoom": 11.5,
+  "highlight": {
+    "layerId": "pois",
+    "feature_filter": {
+      "name": "宽窄巷子"
+    }
+  },
+  "cleanup": "clear highlight"
+}

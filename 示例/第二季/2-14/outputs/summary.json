@@ -1,0 +1,220 @@
+{
+  "episode": "2-14",
+  "title": "不确定性：MAUP、Monte Carlo 与误差传播：同一份数据，结论能有多稳",
+  "seed": 20261227,
+  "columbus": {
+    "n": 49,
+    "crs_label": "EPSG:4326",
+    "local_bounds": [
+      5.8749,
+      10.7886,
+      11.2874,
+      14.7424
+    ],
+    "local_coordinate_warning": "CRS 标签 EPSG:4326 但为局部平面坐标，不作位置图",
+    "raw_corr": {
+      "CRIME_INC": -0.6956,
+      "CRIME_HOVAL": -0.5745,
+      "CRIME_DISCBD": -0.7408
+    },
+    "note_r_CH": "文案写 -0.5740；实测 -0.5745，差异为四舍五入/库版本"
+  },
+  "maup": [
+    {
+      "scheme": "raw_49",
+      "n_blocks": 49,
+      "mean_n": 1.0,
+      "r_CI": -0.6956,
+      "r_CH": -0.5745,
+      "r_CD": -0.7408,
+      "note": "原始 49 街区"
+    },
+    {
+      "scheme": "2x2",
+      "n_blocks": 4,
+      "mean_n": 12.2,
+      "r_CI": -0.9549,
+      "r_CH": -0.183,
+      "r_CD": -0.8995,
+      "note": "按 cx_m/cy_m 分位分箱（原稿口径，仅排序，不作真实坐标）"
+    },
+    {
+      "scheme": "3x3",
+      "n_blocks": 9,
+      "mean_n": 5.4,
+      "r_CI": -0.913,
+      "r_CH": -0.7336,
+      "r_CD": -0.8407,
+      "note": "按 cx_m/cy_m 分位分箱（原稿口径，仅排序，不作真实坐标）"
+    },
+    {
+      "scheme": "4x4",
+      "n_blocks": 16,
+      "mean_n": 3.1,
+      "r_CI": -0.6981,
+      "r_CH": -0.4758,
+      "r_CD": -0.8699,
+      "note": "按 cx_m/cy_m 分位分箱（原稿口径，仅排序，不作真实坐标）"
+    }
+  ],
+  "random_partition": {
+    "groups": 10,
+    "iterations": 500,
+    "seed": 20261227,
+    "r_CI": {
+      "p5": -0.924,
+      "p50": -0.752,
+      "p95": -0.252,
+      "neg_pct": 98.8,
+      "mean": -0.692,
+      "min": -0.98,
+      "max": 0.654
+    },
+    "r_CH": {
+      "p5": -0.848,
+      "p50": -0.616,
+      "p95": -0.065,
+      "neg_pct": 96.8,
+      "mean": -0.556,
+      "min": -0.939,
+      "max": 0.546
+    },
+    "r_CD": {
+      "p5": -0.931,
+      "p50": -0.763,
+      "p95": -0.38,
+      "neg_pct": 99.8
+    }
+  },
+  "bootstrap": {
+    "n": 90,
+    "mean": 508.761,
+    "sd": 9.538,
+    "bootstrap_iterations": 2000,
+    "bootstrap_seed_rule": "pandas sample(random_state=i), i=0..1999",
+    "ci95_low": 506.8,
+    "ci95_high": 510.76,
+    "ci95_halfwidth": 1.98,
+    "analytic_halfwidth": 1.97,
+    "samples_inside_dem": 90,
+    "max_abs_diff_dem_pixel": 0.004938
+  },
+  "ndvi_ci": [
+    {
+      "year": 2019,
+      "clear_pct": 100.0,
+      "n": 1168272,
+      "mean": 0.3874,
+      "sd": 0.2341,
+      "ci95_half": 0.00042
+    },
+    {
+      "year": 2020,
+      "clear_pct": 98.88,
+      "n": 1155188,
+      "mean": 0.3303,
+      "sd": 0.2055,
+      "ci95_half": 0.00037
+    },
+    {
+      "year": 2021,
+      "clear_pct": 96.94,
+      "n": 1132508,
+      "mean": 0.3678,
+      "sd": 0.2245,
+      "ci95_half": 0.00041
+    },
+    {
+      "year": 2022,
+      "clear_pct": 100.0,
+      "n": 1168272,
+      "mean": 0.3419,
+      "sd": 0.1858,
+      "ci95_half": 0.00034
+    },
+    {
+      "year": 2023,
+      "clear_pct": 92.69,
+      "n": 1082924,
+      "mean": 0.4058,
+      "sd": 0.2413,
+      "ci95_half": 0.00045
+    }
+  ],
+  "ndvi_valid_pixels": 1041264,
+  "ndvi_valid_pct": 89.13,
+  "monte_carlo": {
+    "seed": 20261227,
+    "iterations": 1000,
+    "weight_perturbation": "w * exp(N(0, 0.25)), 再归一化",
+    "base_top10_threshold": 82.59,
+    "base_top10_pixels": 211560,
+    "mean_selection_frequency": 0.1,
+    "core_freq_ge_0.8_pixels": 168182,
+    "core_pct_of_base_top10": 79.5,
+    "freq_gt_0.5_pixels": 204092,
+    "never_selected_pixels": 1624326,
+    "core_cover_pct": {
+      "树木": 0.0,
+      "草地": 2.43,
+      "农田": 5.47,
+      "建成区": 84.84,
+      "裸地": 7.26,
+      "水体": 0.0
+    },
+    "mc_seconds": 45.7,
+    "ahp_suite": {
+      "suit_min": 13.86,
+      "suit_mean": 70.1,
+      "suit_median": 70.85,
+      "suit_max": 97.29,
+      "base_top10_threshold": 82.59,
+      "base_top10_pixels": 211560,
+      "base_top10_pct": 10.0,
+      "top10_slope_mean": 1.55,
+      "top10_road_dist_mean": 97.3,
+      "top10_water_dist_mean": 853.3,
+      "top10_cover_pct": {
+        "树木": 0.0,
+        "草地": 2.58,
+        "农田": 5.49,
+        "建成区": 84.02,
+        "裸地": 7.91,
+        "水体": 0.0
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "maup_scales",
+      "passed": true,
+      "detail": "raw/2x2/3x3/4x4 match"
+    },
+    {
+      "name": "random_partition_500",
+      "passed": true,
+      "detail": "p5/p50/p95 and neg% match"
+    },
+    {
+      "name": "dem_bootstrap",
+      "passed": true,
+      "detail": "506.80-510.76 m"
+    },
+    {
+      "name": "dem_pixels",
+      "passed": true,
+      "detail": "90 inside, max diff 0.004938 m"
+    },
+    {
+      "name": "ahp_mc_1000",
+      "passed": true,
+      "detail": "core 168182 (79.5%)"
+    },
+    {
+      "name": "ndvi_ci",
+      "passed": true,
+      "detail": "5 years halfwidth match"
+    }
+  ],
+  "runtime_seconds": 51.5
+}

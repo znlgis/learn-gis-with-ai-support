@@ -1,0 +1,3 @@
+scenario,top_n,built_pct,farmland_pct,tree_pct
+baseline (no veto),211561,84.01,5.49,0.0
+built-up veto (建成区一票否决),95397,0.0,21.63,0.0

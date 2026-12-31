@@ -1,0 +1,7 @@
+true_class,pred_10_Tree,pred_30_Grass,pred_40_Crop,pred_50_Built,pred_60_Bare,pred_80_Water
+10_Tree,891,190,326,218,100,75
+30_Grass,137,763,411,174,283,32
+40_Crop,258,413,834,117,159,19
+50_Built,214,135,70,883,441,57
+60_Bare,45,194,97,429,940,95
+80_Water,36,14,12,45,41,1652

@@ -1,0 +1,4 @@
+report_check: report_chars=3450 n=49 R2=[0.552(in-sample), 0.403(random 5-fold), 0.421(block/global), 0.117(block/local)]
+report_check: 不可推断/局限小节=OK
+report_check: 因果化词审计 ['导致', '证明', '必然', '一定'] 命中 0 处
+report_check: PASS（样本量、三种 R² 口径、不可推断/局限小节、因果词审计均通过）

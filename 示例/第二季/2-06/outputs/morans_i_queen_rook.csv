@@ -1,0 +1,9 @@
+weights,variable,I_row_standardized,I_general_formula_unstandardized_W,I_general_formula_rowstd_W,formula_diff_rowstd,S0_unstandardized,S0_rowstd
+queen,CRIME,0.5002,0.5155,0.5002,0.0,236,49.0
+queen,HOVAL,0.1801,0.2214,0.1801,0.0,236,49.0
+queen,INC,0.4156,0.4123,0.4156,0.0,236,49.0
+queen,OPEN,-0.0617,-0.0367,-0.0617,0.0,236,49.0
+rook,CRIME,0.5237,0.5194,0.5237,0.0,200,49.0
+rook,HOVAL,0.2243,0.2356,0.2243,0.0,200,49.0
+rook,INC,0.4319,0.4187,0.4319,0.0,200,49.0
+rook,OPEN,-0.0671,-0.0602,-0.0671,0.0,200,49.0

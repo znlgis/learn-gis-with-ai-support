@@ -1,0 +1,63 @@
+{
+  "episode": "2-09",
+  "season": "第二季",
+  "title": "多准则决策：AHP 与适宜性评价——权重一变，结论变不变",
+  "summary": "复现 AHP 4×4 判断矩阵（权重 0.4768/0.1740/0.0795/0.2696，λmax=4.0593，CR=0.0220），栅格化 OSM 道路/水体并与 DEM/坡度/WorldCover 统一网格，输出适宜性 GeoTIFF、情景与 OAT 扰动重叠率/Jaccard、1000 次 Monte Carlo 核心稳定区与一票否决对比。",
+  "kind": [
+    "mcdm",
+    "raster",
+    "map",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-09/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/ahp_weights.csv",
+    "outputs/ahp_matrix.csv",
+    "outputs/suitability_ahp.tif",
+    "outputs/core_stable.tif",
+    "outputs/mc_frequency.tif",
+    "outputs/sensitivity.csv",
+    "outputs/sensitivity_chart.png",
+    "outputs/suitability_map.png",
+    "outputs/veto_builtup_compare.csv",
+    "outputs/veto_builtup.png"
+  ],
+  "data_used": [
+    "数据/04_DEM与地形/dem_chengdu_30m.tif",
+    "数据/04_DEM与地形/slope_chengdu.tif",
+    "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+    "数据/02_城市OSM/chengdu_osm.gpkg",
+    "数据/许可/ESA_WorldCover_license.txt",
+    "数据/许可/OSM_ODbL_notice.txt",
+    "数据/05_土地覆盖/README.md",
+    "数据/04_DEM与地形/README.md"
+  ],
+  "license": [
+    "ESA WorldCover 2021 v200（CC BY 4.0）",
+    "© OpenStreetMap contributors（ODbL 1.0）",
+    "Mapzen Terrain Tiles / SRTMGL1（CC BY 4.0；底层 NASA/USGS SRTM 公有领域）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "numpy",
+    "scipy",
+    "GDAL 3.13+ (osgeo)",
+    "geopandas",
+    "matplotlib",
+    "中文字体"
+  ],
+  "unverified_external": [
+    "QGIS GUI 目视检查（本机无 QGIS GUI，未实跑；已输出可被 QGIS 打开的 GeoTIFF/CSV 与静态图替代）"
+  ],
+  "steps_covered": [
+    "步骤 0：环境与输入核对",
+    "步骤 1：AHP 权重与一致性检验",
+    "步骤 2：统一网格与 OSM 栅格化",
+    "步骤 3：打分与加权叠置",
+    "步骤 4：敏感性分析",
+    "步骤 5（选做）：QGIS 目视检查与一票否决讨论"
+  ],
+  "verified": true
+}

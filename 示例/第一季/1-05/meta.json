@@ -1,0 +1,51 @@
+{
+  "episode": "1-05",
+  "season": "第一季",
+  "title": "地图不是越花越好：专题制图与误导地图",
+  "summary": "以成都 OSM 135 个命名公园为例（总 352 面，另 217 个无名称），在 EPSG:32648 重算面积并核对等间隔 132/1/1/1、分位数 34/33/34/34、自定义 41/45/36/11/2 三种分级，输出三张完整要素专题图、分级对比图、面积分布图与五条自我批评。",
+  "kind": [
+    "map",
+    "data-audit",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第一季/1-05/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/parks_naming_audit.json",
+    "outputs/parks_named_area.csv",
+    "outputs/classification_counts.csv",
+    "outputs/parks_equal_interval.png",
+    "outputs/parks_quantile.png",
+    "outputs/parks_custom.png",
+    "outputs/classification_comparison.png",
+    "outputs/area_distribution.png",
+    "outputs/map_notes.md"
+  ],
+  "data_used": [
+    "数据/02_城市OSM/chengdu_osm.gpkg",
+    "数据/02_城市OSM/roads_major.geojson"
+  ],
+  "license": [
+    "© OpenStreetMap contributors（ODbL 1.0）",
+    "GeoDa Columbus（教学研究使用，引用 Anselin 1988；仅作反例说明，未用于出图）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "geopandas 1.2+",
+    "pyogrio",
+    "matplotlib（中文字体）"
+  ],
+  "unverified_external": [
+    "QGIS 交互出图（步骤 5 选做；环境前提，未在本机实跑，提供 config/qgis_styling.md 预演说明）",
+    "GeoLibre 交互出图（步骤 5 选做；环境前提，未在本机实跑，提供 config/qgis_styling.md 预演说明）"
+  ],
+  "steps_covered": [
+    "步骤 1：核对公园图层与命名口径",
+    "步骤 2：投影到 EPSG:32648 并重算面积",
+    "步骤 3：三种分级数量核对",
+    "步骤 4：出图与图面要素",
+    "步骤 5（可选，需环境）：GeoLibre 或 QGIS 交互出图（未在本机实跑）"
+  ],
+  "verified": true
+}

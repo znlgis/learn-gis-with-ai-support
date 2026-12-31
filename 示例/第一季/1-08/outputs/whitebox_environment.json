@@ -1,0 +1,13 @@
+{
+  "available_on_this_machine": false,
+  "which": null,
+  "status": "环境前提，未在本机实跑",
+  "reference_commands": [
+    "whitebox_tools --run=FillDepressions --dem=数据/04_DEM与地形/dem_dujiangyan_30m.tif --output=<tmp>/dem_filled.tif",
+    "whitebox_tools --run=D8Pointer --dem=<tmp>/dem_filled.tif --output=<tmp>/d8_pointer.tif",
+    "whitebox_tools --run=D8FlowAccumulation --input=<tmp>/d8_pointer.tif --output=<tmp>/d8_accum.tif --out_type=cells",
+    "whitebox_tools --run=ExtractStreams --flow_accum=<tmp>/d8_accum.tif --output=<tmp>/streams.tif --threshold=1000",
+    "whitebox_tools --run=Watershed --d8_pntr=<tmp>/d8_pointer.tif --pour_pts=<tmp>/outlet.shp --output=<tmp>/watershed.tif"
+  ],
+  "note": "whitebox_tools 本机未安装（shutil.which 返回 None）；以上命令参数须在安装后用 --help 核对，不得把本集参考实现数字当 Whitebox 输出。"
+}

@@ -1,0 +1,20 @@
+{
+  "timestamp": "20261231-040155",
+  "site": "site/",
+  "backup_zip": "ops/backup/site-20261231-040155.zip",
+  "backup_zip_bytes": 217120,
+  "backup_zip_sha256": "e9b1e733eea1d7f538255cfeb15b0a9de3adfc7cae3bc3b9cdfd2e780684d6ff",
+  "sha256_file": "ops/backup/site-20261231-040155.sha256",
+  "drill_copy": "ops/drill/site（恢复演练临时副本，结束后清理）",
+  "deleted": "ops/drill/site/data/parks.geojson",
+  "restore_dir": "ops/restore（恢复目录，结束后清理）",
+  "restored_parks_sha256": "4c4a58fa1df0c970f1826e78a3f6b1e701ab05d334e7c7807f27fbc51b06545f",
+  "source_parks_sha256": "4c4a58fa1df0c970f1826e78a3f6b1e701ab05d334e7c7807f27fbc51b06545f",
+  "hash_match_source": true,
+  "restored_http": {
+    "status": 200,
+    "content_length": 195326,
+    "sha256_match": true
+  },
+  "note": "删除与恢复均在演练副本/恢复目录执行，未删除正式 site/；zip 哈希记录于 .sha256 文件"
+}

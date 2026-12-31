@@ -1,0 +1,51 @@
+{
+  "episode": "1-04",
+  "season": "第一季",
+  "title": "遥感影像一打开全是黑？栅格与 NDVI 入门",
+  "summary": "读取 Sentinel-2 六波段堆栈/SCL/年度 NDVI 元数据，生成真彩色预览并用 gdal_calc 计算 1640×1290 Float32 NDVI（均值 0.4186），完成 SCL 去云对比（143,852 云像元；去云均值 0.4337）与 EPSG:3857 重投影验证（像元 10 m→约 11.62 m）。",
+  "kind": [
+    "data-audit",
+    "raster",
+    "map",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第一季/1-04/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/raster_metadata.json",
+    "outputs/ndvi_20230903.tif",
+    "outputs/scl_stats.json",
+    "outputs/reprojection_check.json",
+    "outputs/tci_preview.png",
+    "outputs/ndvi_scl_comparison.png",
+    "outputs/ndvi_notes.md"
+  ],
+  "data_used": [
+    "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+    "数据/03_遥感影像/s2_S2A_20230903_SCL.tif",
+    "数据/03_遥感影像/s2_S2A_20230903_B04.tif",
+    "数据/03_遥感影像/s2_S2A_20230903_B08.tif",
+    "数据/03_遥感影像/s2_S2A_20230903_TCI.tif",
+    "数据/03_遥感影像/ndvi_2023_103.92.tif"
+  ],
+  "license": [
+    "Copernicus Sentinel-2 L2A（免费开放，需署名；数据/许可/Copernicus_Sentinel_license.txt）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "GDAL 3.13+（gdal_calc / gdalwarp）",
+    "numpy",
+    "Pillow",
+    "matplotlib（中文字体）"
+  ],
+  "unverified_external": [],
+  "steps_covered": [
+    "步骤 1：读取堆栈、SCL 与年度 NDVI 元数据",
+    "步骤 2：生成真彩色预览（可选，QGIS/GDAL 均可；QGIS 未在本机实跑，已用 GDAL/Python 完成）",
+    "步骤 3：计算 NDVI（实测命令）",
+    "步骤 4：SCL 统计与去云对比",
+    "步骤 5（可选验证）：重投影后的像元变化"
+  ],
+  "verified": true
+}

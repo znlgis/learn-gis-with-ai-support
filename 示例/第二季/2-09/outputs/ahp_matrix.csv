@@ -1,0 +1,5 @@
+factor,slope,road,water,landcover
+slope,1.0,3.0,5.0,2.0
+road,0.3333,1.0,3.0,0.5
+water,0.2,0.3333,1.0,0.3333
+landcover,0.5,2.0,3.0,1.0

@@ -1,0 +1,52 @@
+{
+  "episode": "1-11",
+  "season": "第一季",
+  "title": "从图层到服务：GeoServer 发布 WMS/WFS，让一个 URL 替你出图给数",
+  "summary": "实测导出 parks/roads_major/roads 的 Shapefile 与 ZIP、校验 SLD 并出本地等效预览；提供 GeoServer docker-compose、REST 发布与 WMS/WFS 请求脚本作为预演材料。",
+  "kind": [
+    "ops",
+    "map",
+    "webgis",
+    "pipeline"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第一季/1-11/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/export_manifest.json",
+    "outputs/sld_validation.json",
+    "outputs/sld_style_preview.png",
+    "outputs/publish_checklist.md",
+    "outputs/wms_wfs_requests.md"
+  ],
+  "data_used": [
+    "数据/02_城市OSM/chengdu_osm.gpkg",
+    "数据/02_城市OSM/roads_major.geojson",
+    "数据/02_城市OSM/parks.geojson",
+    "数据/许可/OSM_ODbL_notice.txt"
+  ],
+  "license": [
+    "© OpenStreetMap contributors（ODbL 1.0）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "GDAL 3.13+（ogr2ogr）",
+    "geopandas",
+    "matplotlib"
+  ],
+  "unverified_external": [
+    "Docker",
+    "GeoServer 3.0.2",
+    "WMS/WFS/Capabilities 在线请求"
+  ],
+  "steps_covered": [
+    "步骤 1：核对源数据（已实测）",
+    "步骤 2：导出 Shapefile 与精简字段（已实测）",
+    "步骤 3：准备 SLD 样式（本机校验 XML）",
+    "步骤 4：启动 GeoServer（预演环境，Docker 依赖）",
+    "步骤 5：按四层发布 parks 与 roads_major（预演环境）",
+    "步骤 6：WMS GetMap 验证（预演环境）",
+    "步骤 7：WFS 与 Capabilities 验证（预演环境）"
+  ],
+  "verified": true
+}

@@ -1,0 +1,56 @@
+{
+  "episode": "1-10",
+  "season": "第一季",
+  "title": "AI 直接改地图？GeoLibre 实时工作台：让每一次修改都可预览、可回滚、可审计",
+  "summary": "本地复算公园面积过滤（352→2）与宽窄巷子 500 m POI（131/44），输出改图前后/复核/高亮图与改图审计单，并提供 GeoLibre ops 草案与未连接记录。",
+  "kind": [
+    "data-audit",
+    "map",
+    "report",
+    "webgis"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第一季/1-10/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/audit_sheet.md",
+    "outputs/parks_before_after.png",
+    "outputs/parks_local_verify.png",
+    "outputs/kuanzhai_500m_poi.png",
+    "outputs/parks_area_ge_1km2.geojson",
+    "outputs/parks_filtered_attrs.json",
+    "outputs/geolibre_session_note.json"
+  ],
+  "data_used": [
+    "数据/02_城市OSM/parks.geojson",
+    "数据/02_城市OSM/pois.geojson",
+    "数据/02_城市OSM/water.geojson",
+    "数据/02_城市OSM/roads_major.geojson",
+    "数据/02_城市OSM/chengdu_osm.gpkg",
+    "数据/许可/OSM_ODbL_notice.txt"
+  ],
+  "license": [
+    "© OpenStreetMap contributors（ODbL 1.0）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "geopandas 1.2+",
+    "Shapely 2.2+",
+    "matplotlib"
+  ],
+  "unverified_external": [
+    "GeoLibre 实时工作台（geolibre_status/propose/apply/render/view）",
+    "QGIS GUI"
+  ],
+  "steps_covered": [
+    "步骤 1：核对 OSM 数据与阈值",
+    "步骤 2：本地核对过滤后到底剩几个",
+    "步骤 3（需预演）：GeoLibre 实时工作台读状态与写前确认",
+    "步骤 4：准备合规的样式与过滤表达式",
+    "步骤 5（需预演）：propose → 人确认 → apply → render",
+    "步骤 6（需预演）：视图与高亮（不改文档）",
+    "步骤 6b：本地复核宽窄巷子 500 m 内的 POI",
+    "步骤 7：降级方案（无工作台也能上课）"
+  ],
+  "verified": true
+}

@@ -1,0 +1,61 @@
+{
+  "lidar_dem": {
+    "size": [
+      191,
+      196
+    ],
+    "pixel_size": [
+      2.0,
+      2.0
+    ],
+    "origin": [
+      -8675300.81,
+      4810193.93
+    ],
+    "dtype": "float64",
+    "nodata": -9999.0,
+    "min": 108.85,
+    "max": 118.783,
+    "mean": 114.036,
+    "std": 2.489,
+    "valid_pixels": 20053,
+    "total_pixels": 37436,
+    "valid_fraction_pct": 53.57,
+    "epsg": 3857,
+    "compression": "DEFLATE",
+    "bytes": 146024,
+    "role": "原始 class 2 地面点（147,800 点）生成的 DEM（主 DEM）"
+  },
+  "lidar_dem_smrf": {
+    "size": [
+      190,
+      196
+    ],
+    "pixel_size": [
+      2.0,
+      2.0
+    ],
+    "origin": [
+      -8675299.26,
+      4810195.7
+    ],
+    "dtype": "float64",
+    "nodata": -9999.0,
+    "min": 105.229,
+    "max": 118.97,
+    "mean": 112.722,
+    "std": 3.459,
+    "valid_pixels": 25280,
+    "total_pixels": 37240,
+    "valid_fraction_pct": 67.88,
+    "epsg": 3857,
+    "compression": "DEFLATE",
+    "bytes": 181610,
+    "role": "SMRF 重分类地面点（README 记录 290,073 点）生成的对照 DEM"
+  },
+  "grid_size_diff": [
+    -1,
+    0
+  ],
+  "caveat": "两版均值不可直接断言“谁更准”；两版网格差 1 列；SMRF 可能把水体/低矮地物误判为地面，主 DEM 用 lidar_dem.tif"
+}

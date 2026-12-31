@@ -1,0 +1,19 @@
+{
+  "algorithm": "D8 最陡下降（8 邻域，正交 10 m、对角 14.1421356 m），流向由填洼后 DEM 决定",
+  "total_cells": 2267650,
+  "dem_area_km2": 226.77,
+  "max_acc_cells": 1550633,
+  "max_acc_km2": 155.06,
+  "outlet_row": 0,
+  "outlet_col": 1335,
+  "outlet_elev_m": 840.3,
+  "watershed_cells": 1550633,
+  "watershed_area_km2": 155.06,
+  "watershed_pct_of_dem": 68.4,
+  "channel_threshold_cells": 1000,
+  "channel_threshold_km2": 10.0,
+  "channel_cells_ge_1000": 34962,
+  "channel_area_km2": 3.5,
+  "seconds": 1.45,
+  "note": "最大汇流累积点位于 DEM 第 0 行第 1335 列（边界出口，高程约 840.3 m），其上游流域 155.06 km²，仅占 DEM 226.77 km² 的 68.4%；这是小流域 DEM 内的汇流结果，不是整个都江堰或岷江流域面积。"
+}

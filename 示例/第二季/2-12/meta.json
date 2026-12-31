@@ -1,0 +1,52 @@
+{
+  "episode": "2-12",
+  "season": "第二季",
+  "title": "空间回归与 GWR：相关不是因果",
+  "summary": "对 Columbus 49 街区自写 OLS（含 HC1 稳健标准误）、Moran's I 999 次置换（含残差与 k=6/8/12 敏感性）与自适应 bisquare GWR（k=8/12/20/30），输出 OLS 系数表、Moran 结果、GWR 四档指标、局部系数分面图与显著性翻转实例。",
+  "kind": [
+    "spatial-regression",
+    "gwr",
+    "map",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-12/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/ols_coefficients.csv",
+    "outputs/moran_results.csv",
+    "outputs/gwr_summary.csv",
+    "outputs/ols_coefficients.png",
+    "outputs/moran_simulation.png",
+    "outputs/gwr_coefficients.png"
+  ],
+  "data_used": [
+    "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+    "数据/09_社会经济统计/columbus_neighborhoods.geojson",
+    "数据/09_社会经济统计/columbus_neighborhoods.csv",
+    "数据/09_社会经济统计/README.md",
+    "数据/许可/GeoDa_Columbus_notice.txt"
+  ],
+  "license": [
+    "GeoDa Data & Lab · Anselin (1988) Columbus 教学数据（教学研究免费使用，公开署名）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "numpy",
+    "scipy",
+    "geopandas",
+    "matplotlib",
+    "中文字体"
+  ],
+  "unverified_external": [
+    "libpysal/esda（未安装，Moran's I 与置换检验由自写实现替代）",
+    "mgwr（未安装，GWR 由自写 numpy 实现替代，mgwr 调用未实跑）"
+  ],
+  "steps_covered": [
+    "步骤 0：数据核对与坐标红线",
+    "步骤 1：OLS 与 HC1 稳健标准误",
+    "步骤 2：Moran’s I 与置换检验（含残差）",
+    "步骤 3：GWR（自适应 bisquare 权重）"
+  ],
+  "verified": true
+}

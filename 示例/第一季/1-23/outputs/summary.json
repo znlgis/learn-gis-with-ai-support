@@ -1,0 +1,241 @@
+{
+  "episode": "1-23",
+  "title": "遥感分类：99% 精度是真的吗",
+  "method": "读取 Sentinel-2 L2A 6 波段堆栈与 WorldCover 2021 参考标签，构造 8 维特征；平衡抽样 6×6,000；随机 5 折 StratifiedKFold、空间块 5 折 GroupKFold（129×164 像元块）、70/30 留出法；对比不平衡 30,000 抽样与多数类基线；全图预测一致率。",
+  "environment": {
+    "python": "3.12.16",
+    "gdal": "3.13.4",
+    "numpy": "2.5.5",
+    "sklearn": "1.10.0",
+    "matplotlib": "3.11.2",
+    "matplotlib_font": "Microsoft YaHei"
+  },
+  "worldcover": {
+    "counts": {
+      "10": 540796,
+      "30": 93930,
+      "40": 236036,
+      "50": 1161647,
+      "60": 74094,
+      "80": 9097
+    },
+    "pct": {
+      "10": 25.56,
+      "30": 4.44,
+      "40": 11.16,
+      "50": 54.91,
+      "60": 3.5,
+      "80": 0.43
+    },
+    "sum": 2115600
+  },
+  "sample": {
+    "n": 36000,
+    "counts": {
+      "10": 6000,
+      "30": 6000,
+      "40": 6000,
+      "50": 6000,
+      "60": 6000,
+      "80": 6000
+    },
+    "classes": [
+      10,
+      30,
+      40,
+      50,
+      60,
+      80
+    ],
+    "seed": 42
+  },
+  "random_cv": {
+    "folds": [
+      0.5432,
+      0.5474,
+      0.5485,
+      0.5514,
+      0.5581
+    ],
+    "mean": 0.5497
+  },
+  "spatial_cv": {
+    "folds": [
+      0.5554,
+      0.528,
+      0.5335,
+      0.547,
+      0.4851
+    ],
+    "mean": 0.5298,
+    "block_grid": "rows//129, cols//164"
+  },
+  "holdout": {
+    "accuracy": 0.5521,
+    "kappa": 0.4626,
+    "n_test": 10800,
+    "diagonal_sum": 5963,
+    "confusion_matrix": [
+      [
+        891,
+        190,
+        326,
+        218,
+        100,
+        75
+      ],
+      [
+        137,
+        763,
+        411,
+        174,
+        283,
+        32
+      ],
+      [
+        258,
+        413,
+        834,
+        117,
+        159,
+        19
+      ],
+      [
+        214,
+        135,
+        70,
+        883,
+        441,
+        57
+      ],
+      [
+        45,
+        194,
+        97,
+        429,
+        940,
+        95
+      ],
+      [
+        36,
+        14,
+        12,
+        45,
+        41,
+        1652
+      ]
+    ]
+  },
+  "train_accuracy": 1.0,
+  "class_f1": {
+    "10": 0.527,
+    "30": 0.435,
+    "40": 0.47,
+    "50": 0.482,
+    "60": 0.499,
+    "80": 0.886
+  },
+  "feature_importance": {
+    "B02": 0.114,
+    "B03": 0.116,
+    "B04": 0.11,
+    "B08": 0.119,
+    "B11": 0.149,
+    "B12": 0.162,
+    "NDVI": 0.122,
+    "NDBI": 0.107
+  },
+  "feature_importance_sum": 0.999,
+  "unbalanced": {
+    "n": 30000,
+    "seed": 7,
+    "class_counts": {
+      "10": 7719,
+      "30": 1289,
+      "40": 3402,
+      "50": 16412,
+      "60": 1035,
+      "80": 143
+    },
+    "random_cv_folds": [
+      0.6818,
+      0.6842,
+      0.6848,
+      0.6848,
+      0.679
+    ],
+    "random_cv_mean": 0.6829,
+    "dummy_mean": 0.5471
+  },
+  "allmap": {
+    "agreement_pct": 49.41,
+    "per_class": {
+      "10": {
+        "name": "Tree",
+        "pixels_mask": 540796,
+        "agreement_pct": 49.71
+      },
+      "30": {
+        "name": "Grass",
+        "pixels_mask": 93930,
+        "agreement_pct": 43.37
+      },
+      "40": {
+        "name": "Crop",
+        "pixels_mask": 236036,
+        "agreement_pct": 46.3
+      },
+      "50": {
+        "name": "Built",
+        "pixels_mask": 1161647,
+        "agreement_pct": 49.68
+      },
+      "60": {
+        "name": "Bare",
+        "pixels_mask": 74094,
+        "agreement_pct": 54.98
+      },
+      "80": {
+        "name": "Water",
+        "pixels_mask": 9097,
+        "agreement_pct": 95.64
+      }
+    }
+  },
+  "checks_passed": [
+    "WorldCover 元数据与六类计数",
+    "S2 堆栈元数据",
+    "sklearn 环境",
+    "36,000 样本",
+    "随机 5 折 0.5497",
+    "空间 5 折 0.5298",
+    "留出 0.5521/Kappa 0.4626",
+    "混淆矩阵 5,963/10,800",
+    "每类 F1 与文案一致",
+    "训练集准确率 1.0",
+    "不平衡 0.6829",
+    "多数类基线 0.5471",
+    "特征重要性合计 1.000",
+    "全图一致率 49.41%",
+    "分类别一致率与文案一致",
+    "confusion_matrix.png 已生成",
+    "feature_importance.png 已生成",
+    "classification_preview.png 已生成",
+    "accuracy_metrics.json / cv_folds.csv / confusion_matrix.csv / class_metrics.csv 已写出",
+    "accuracy_report.md 已写出",
+    "predicted_worldcover_rf.tif 已写出",
+    "三张图已生成"
+  ],
+  "external_unverified": [
+    "QGIS 分类结果展示（环境前提，未在本机实跑）",
+    "GeoLibre 分类结果展示（环境前提，未在本机实跑）"
+  ],
+  "notes": [
+    "WorldCover 2021 是参考标签而非地面真值，且与 2023-09-03 影像相差两年。",
+    "训练集准确率 1.0 是过拟合对照，不能作为泛化精度。",
+    "不平衡抽样 0.6829 与平衡样本 0.5497 先验不同，不可直接比较。",
+    "预测栅格仅在 WorldCover≠0 且 B04/B08>0 的 mask 内有效，其余为 0。",
+    "本机实测全图 mask 像元数：2,115,600（WorldCover 全部非 0，与总像元一致）。"
+  ],
+  "generated_by": "示例/第一季/1-23/run.py"
+}

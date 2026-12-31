@@ -1,0 +1,56 @@
+{
+  "episode": "1-17",
+  "season": "第一季",
+  "title": "一张照片怎么变成地图？摄影测量基础",
+  "summary": "用 Brighton Beach 18 张教学子集复现清单/哈希/EXIF、相邻间距与带假设的重叠估算，生成接触表、几何图与摄影测量示意图，并核对 LiDAR 对照与 ODM 预演边界。",
+  "kind": [
+    "data-audit",
+    "map",
+    "report",
+    "photogrammetry"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第一季/1-17/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/results.md",
+    "outputs/inventory_qc.json",
+    "outputs/spacing.csv",
+    "outputs/lidar_summary.json",
+    "outputs/odm_plan.json",
+    "outputs/photo_geometry.png",
+    "outputs/photogrammetry_diagram.png",
+    "outputs/photo_contact_sheet.png"
+  ],
+  "data_used": [
+    "数据/06_点云与无人机/image_inventory.csv",
+    "数据/06_点云与无人机/images/DJI_0018.JPG",
+    "数据/06_点云与无人机/images/DJI_0035.JPG",
+    "数据/06_点云与无人机/lidar_plot.laz",
+    "数据/06_点云与无人机/LICENSE_brighton_beach_BSD-2-Clause.txt"
+  ],
+  "license": [
+    "Brighton Beach 公开样例：pierotofy/drone_dataset_brighton_beach 仓库 BSD-2-Clause（Copyright (c) 2017, Piero Toffanin）；图片未单列许可，仅课程教学使用",
+    "USGS 3DEP LiDAR（公有领域，MD_PotomacP2_TB_2021；非本航片）",
+    "Mapzen Terrain Tiles / SRTMGL1（CC BY 4.0；成都 DEM 仅作非无人机 DSM 对照提及）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "Pillow、pandas、numpy、matplotlib",
+    "PDAL 2.10 CLI（LiDAR 对照步骤；缺失时降级记录）",
+    "无需联网；Docker + OpenDroneMap 可选（本机未安装，未执行重建）"
+  ],
+  "unverified_external": [
+    "OpenDroneMap（ODM）重建与 Docker（环境前提，未安装，未在本机实跑；仅提供 ops/odm_brighton.ps1 与 config/odm_plan.json 预演）",
+    "QGIS / 商业空三软件（环境前提，未安装/未在本机实跑；仅作流程讲解）"
+  ],
+  "steps_covered": [
+    "步骤 1：查看清单，数清 18 张照片",
+    "步骤 2：哈希校验与 EXIF 读取",
+    "步骤 3：计算相邻间距与重叠估算",
+    "步骤 4：查看照片、核对边界与 LiDAR 对照",
+    "步骤 5（环境前提，需预演）：ODM 重建与空三软件",
+    "作业支撑：从照片到正射/DSM 图解"
+  ],
+  "verified": true
+}

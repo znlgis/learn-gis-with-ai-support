@@ -1,0 +1,10 @@
+metric,value,unit,note
+hospitals_aoi_centroids,36,家,全部 129 家医院面质心落在 NDVI AOI 内
+hospital_hit_pixels,35,个像元,36 个质心栅格化后命中 35 个 10 m 像元
+cover_1km,50.77,%,"分母：AOI 全部 1,168,272 个像元（不是五年全有效掩膜）"
+cover_2km,75.84,%,同上
+cover_3km,89.5,%,同上
+distance_median,984,m,10 m 栅格 euclidean 直线距离
+distance_p90,3041,m,P90
+distance_p99,4229,m,P99
+distance_max,5191,m,最大距离

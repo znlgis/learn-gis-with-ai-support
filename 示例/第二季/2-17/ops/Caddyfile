@@ -1,0 +1,34 @@
+# 2-17 HTTPS（环境前提：需公网域名与 Caddy；本机未实测）
+# 自动签发/续期 Let's Encrypt 证书并 80->443 跳转；使用前将 gis.example.com 换成你的真实域名，
+# 并确保 DNS A/AAAA 记录指向服务器、安全组开放 80/443。不要把私钥或账户密钥写入仓库。
+gis.example.com {
+    encode zstd gzip
+    root * /srv/gis2/site
+    file_server
+
+    handle /healthz {
+        header Content-Type "text/plain; charset=utf-8"
+        respond "ok\n" 200
+    }
+
+    handle_path /data/* {
+        header Cache-Control "public, max-age=300"
+        file_server
+    }
+
+    @missing_data {
+        path /data/*
+        not file
+    }
+    respond @missing_data 404
+
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+        -Server
+    }
+
+    log {
+        output file /var/log/caddy/gis2-access.log
+    }
+}

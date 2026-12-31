@@ -1,0 +1,8 @@
+{
+  "attempted_tool": "geolibre_status",
+  "connected": false,
+  "code": "E_NOT_CONNECTED",
+  "message": "No GeoLibre workbench is connected to this session. Open the GeoLibre workbench tab first.",
+  "when": "screenshot/authoring session on 2026-12-30 (not executed inside run.py)",
+  "consequence": "步骤 3、5、6 未在 GeoLibre 实时工作台实跑；run.py 以本机渲染与 ops 草案展示预期结果，不声称 connected=true。"
+}

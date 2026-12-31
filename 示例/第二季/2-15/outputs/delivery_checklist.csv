@@ -1,0 +1,7 @@
+item,required,evidence,passed
+分析建模报告（≥2 个第二季方法）,True,outputs/final_analysis_report.md（AHP+敏感性、OLS/HC1/Moran/GWR、NDVI/Markov/医院覆盖）,True
+评审记录表（6 维度×5 分，至少 3 条修改去向）,True,outputs/review_sheet.csv（6 维度 + 综合平均 3.5；每条均有 action）,True
+可运行脚本 + 依赖 + 随机种子,True,run.py（种子 20261227/42；本机 Python 3.12.16、GDAL 3.13.4）；README 列依赖,True
+AI_AUDIT.md,True,outputs/ai_audit.md,True
+数据许可与署名,True,outputs/final_analysis_report.md 第 7 节 + meta.license,True
+关键数字对账,True,outputs/key_numbers_recomputed.csv：17 项，15 项复算一致/实跑，1 项口径差异（OLS AICc），1 项沿用 2-11,True

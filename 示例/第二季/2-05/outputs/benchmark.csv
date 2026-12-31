@@ -1,0 +1,7 @@
+query,method,median_ms,repeats,rows,note
+range_300km_m6,Python 暴力 haversine 全表,3.292,200,2,对应无索引 Seq Scan
+range_300km_m6,Python cKDTree(3D 单位球) + haversine 精过滤,0.068,200,2,对应 GiST 索引候选过滤 + 精确判定
+knn_m6_top10,Python 暴力 haversine 排序,2.402,50,10,对应 ORDER BY <-> 无索引排序
+knn_m6_top10,Python cKDTree 候选 + haversine 精排,0.139,50,10,对应 GiST KNN 索引扫描
+hospital_1km_join,"Python 暴力 129×66,453 haversine",295.629,25,0,对应嵌套循环 Seq Scan
+hospital_1km_join,Python cKDTree 逐医院候选 + haversine,0.966,25,0,对应 GiST 空间连接

@@ -1,0 +1,71 @@
+{
+  "episode": "2-05",
+  "season": "第二季",
+  "title": "PostGIS 性能调优：索引、执行计划、慢查询",
+  "summary": "在无 Docker/PostGIS 的本机，用 Python cKDTree 与 DuckDB Spatial 2.0.1 做三条查询的前后等价实测（300 km 范围、M≥6 KNN、129 医院 1 km 空间连接）与数据核对（66,453 条地震等），并交付目标 PostGIS 的 compose/SQL/预演脚本与待回填计划表；PostGIS 实跑标注环境前提、未在本机执行，不伪造耗时。",
+  "kind": [
+    "sql",
+    "performance",
+    "duckdb",
+    "report",
+    "tests"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-05/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/data_facts.json",
+    "outputs/year_counts.csv",
+    "outputs/nearby_300km.csv",
+    "outputs/knn_top10.csv",
+    "outputs/hospital_join.csv",
+    "outputs/mv_eq_year.csv",
+    "outputs/benchmark.csv",
+    "outputs/benchmark.json",
+    "outputs/queries_local.sql",
+    "outputs/explain_duckdb.txt",
+    "outputs/postgis_plan_preview.md",
+    "outputs/report.md",
+    "outputs/earthquake_map.png",
+    "outputs/benchmark_chart.png",
+    "outputs/wrong_unit_query.png",
+    "outputs/pytest_output.txt"
+  ],
+  "data_used": [
+    "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg",
+    "数据/02_城市OSM/chengdu_osm.gpkg"
+  ],
+  "license": [
+    "USGS Earthquake Catalog（公有领域；GitHub 镜像 MIT；见 数据/许可/USGS_earthquake_notice.txt）",
+    "© OpenStreetMap contributors（ODbL 1.0）",
+    "PostgreSQL License / PostGIS GPLv2（仅目标环境，未在本机运行）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "geopandas",
+    "shapely",
+    "scipy",
+    "numpy",
+    "pandas",
+    "duckdb 2.0.1（spatial 扩展）",
+    "matplotlib",
+    "pytest",
+    "预演环境另需 Docker、PostgreSQL 16/17 + PostGIS 3.4+、ogr2ogr、psql"
+  ],
+  "unverified_external": [
+    "Docker（环境前提，未在本机实跑；本机未安装）",
+    "PostgreSQL/PostGIS 服务端（环境前提，未在本机实跑）",
+    "ogr2ogr → PostgreSQL 导入与 EXPLAIN (ANALYZE, BUFFERS)（环境前提，未在本机实跑，待预演环境回填）"
+  ],
+  "steps_covered": [
+    "步骤 1：环境准备（预演环境，需预演）",
+    "步骤 2：导入地震与道路（预演环境，需预演）",
+    "步骤 3：优化前 EXPLAIN (ANALYZE, BUFFERS)（预演环境）",
+    "步骤 4：建 GiST 索引并对比（预演环境）",
+    "步骤 5：KNN 最近邻（预演环境）",
+    "步骤 6：空间连接与物化视图（预演环境）",
+    "步骤 7：本机可做的独立核对（Python/DuckDB，已实测）",
+    "步骤 8：慢查询排查清单（流程）"
+  ],
+  "verified": true
+}

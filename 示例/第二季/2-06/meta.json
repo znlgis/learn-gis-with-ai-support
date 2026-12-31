@@ -1,0 +1,62 @@
+{
+  "episode": "2-06",
+  "season": "第二季",
+  "title": "Moran's I：空间自相关到底在说什么",
+  "summary": "从零构造 Columbus 49 街区 queen/rook 邻接矩阵，手算全局 Moran's I 与 999 次置换检验，输出 Moran 散点、置换零分布、空间打乱反例与核查报告。",
+  "kind": [
+    "statistics",
+    "data-audit",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-06/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/report.md",
+    "outputs/morans_i_queen_rook.csv",
+    "outputs/permutation_tests.csv",
+    "outputs/seed_sensitivity.csv",
+    "outputs/moran_scatter_points.csv",
+    "outputs/adjacency_queen_edges.csv",
+    "outputs/adjacency_rook_edges.csv",
+    "outputs/weight_diff_queen_minus_rook.csv",
+    "outputs/queen_binary.npy",
+    "outputs/rook_binary.npy",
+    "outputs/ai_audit.csv",
+    "outputs/external_comparison_note.json",
+    "outputs/moran_scatter.png",
+    "outputs/permutation_hist.png",
+    "outputs/shuffle_null_example.png",
+    "outputs/adjacency_queen_rook.png"
+  ],
+  "data_used": [
+    "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+    "数据/09_社会经济统计/columbus_neighborhoods.csv",
+    "数据/许可/GeoDa_Columbus_notice.txt"
+  ],
+  "license": [
+    "GeoDa Columbus（教学研究使用，引用 Anselin 1988；局部坐标，不作位置图）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "geopandas 1.2+",
+    "shapely 2.2+",
+    "numpy",
+    "networkx",
+    "matplotlib"
+  ],
+  "unverified_external": [
+    "GeoDa",
+    "esda",
+    "libpysal"
+  ],
+  "steps_covered": [
+    "步骤 1：读取数据与坐标检查（已实测）",
+    "步骤 2：构造 queen / rook 邻接矩阵（已实测）",
+    "步骤 3：手算全局 Moran's I（已实测）",
+    "步骤 4：999 次置换检验（已实测）",
+    "步骤 5：Moran 散点与空间打乱反例（已实测口径）",
+    "步骤 6（可选，环境前提）：GeoDa / esda 对照"
+  ],
+  "verified": true
+}

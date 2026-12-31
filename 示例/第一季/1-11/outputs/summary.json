@@ -1,0 +1,153 @@
+{
+  "episode": "1-11",
+  "title": "从图层到服务：GeoServer 发布 WMS/WFS，让一个 URL 替你出图给数",
+  "generated_at": "2026-12-31T04:00:43",
+  "source_check": {
+    "parks": 352,
+    "parks_named": 135,
+    "parks_area_km2": 13.445,
+    "parks_named_area_km2": 9.93,
+    "roads": 7685,
+    "roads_major": 2081
+  },
+  "exports": [
+    {
+      "layer": "parks",
+      "source": "数据/02_城市OSM/chengdu_osm.gpkg",
+      "source_layer": "parks",
+      "select_fields": "name,leisure,area_m2",
+      "scanned_fields": [
+        "name",
+        "leisure",
+        "area_m2"
+      ],
+      "feature_count": 352,
+      "crs": "EPSG:4326",
+      "files": [
+        "parks.cpg",
+        "parks.dbf",
+        "parks.prj",
+        "parks.shp",
+        "parks.shx"
+      ],
+      "zip": "site/geoserver_data/zips/parks.zip",
+      "zip_bytes": 68757
+    },
+    {
+      "layer": "roads_major",
+      "source": "数据/02_城市OSM/roads_major.geojson",
+      "source_layer": "roads_major",
+      "select_fields": "name,highway,oneway,lanes,maxspeed",
+      "scanned_fields": [
+        "name",
+        "highway",
+        "oneway",
+        "lanes",
+        "maxspeed"
+      ],
+      "feature_count": 2081,
+      "crs": "EPSG:4326",
+      "files": [
+        "roads_major.cpg",
+        "roads_major.dbf",
+        "roads_major.prj",
+        "roads_major.shp",
+        "roads_major.shx"
+      ],
+      "zip": "site/geoserver_data/zips/roads_major.zip",
+      "zip_bytes": 234635
+    },
+    {
+      "layer": "roads",
+      "source": "数据/02_城市OSM/chengdu_osm.gpkg",
+      "source_layer": "roads",
+      "select_fields": "name,highway,oneway",
+      "scanned_fields": [
+        "osm_type",
+        "osm_id",
+        "name",
+        "highway",
+        "oneway",
+        "lanes",
+        "maxspeed",
+        "surface",
+        "bridge",
+        "tunnel"
+      ],
+      "feature_count": 1633,
+      "crs": "EPSG:4326",
+      "files": [
+        "roads.cpg",
+        "roads.dbf",
+        "roads.prj",
+        "roads.shp",
+        "roads.shx"
+      ],
+      "zip": "site/geoserver_data/zips/roads.zip",
+      "zip_bytes": 204855
+    }
+  ],
+  "roads_subset_note": "roads.shp 由 GPKG roads 按 highway IN (primary,secondary,tertiary,trunk,motorway) 过滤，得 1633 条；roads_major 为 2081 条（另含 trunk_link/primary_link/secondary_link/tertiary_link），两者口径不同，报告须写明以哪份为准。",
+  "sld": {
+    "valid": [
+      {
+        "file": "sld/parks.sld",
+        "layer": "parks",
+        "valid": true,
+        "xml_namespace": "http://www.opengis.net/sld",
+        "title": "Parks Orange",
+        "css_parameters": 4,
+        "colors": [
+          "#f59e0b",
+          "#92400e"
+        ]
+      },
+      {
+        "file": "sld/roads_major.sld",
+        "layer": "roads_major",
+        "valid": true,
+        "xml_namespace": "http://www.opengis.net/sld",
+        "title": "Roads Major",
+        "css_parameters": 8,
+        "colors": [
+          "#dc2626",
+          "#ea580c",
+          "#f59e0b",
+          "#64748b"
+        ]
+      }
+    ],
+    "invalid_example_detected": "根元素缺少 SLD 命名空间：StyledLayerDescriptor"
+  },
+  "geoserver": {
+    "docker_available": false,
+    "geoserver_running": false,
+    "workspace": "chengdu",
+    "layers": [
+      "chengdu:parks",
+      "chengdu:roads_major"
+    ],
+    "steps_executed": [
+      "步骤 1",
+      "步骤 2",
+      "步骤 3（XML 校验与本地预览）"
+    ],
+    "steps_unverified": [
+      "步骤 4 启动 GeoServer",
+      "步骤 5 REST 发布与样式绑定",
+      "步骤 6 WMS GetMap",
+      "步骤 7 WFS 与 Capabilities"
+    ],
+    "wms_getmap_executed": false,
+    "wfs_getfeature_executed": false,
+    "capabilities_retrieved": false,
+    "feature_counts_expected_after_publish": {
+      "parks": 352,
+      "roads_major": 2081
+    },
+    "wms_axis_order_note": "WMS 1.3.0 + EPSG:4326 的 BBOX 轴序为 minLat,minLon,maxLat,maxLon；写反会空白/报错，需在预演环境复测。"
+  },
+  "unverified_note": "本机无 Docker/GeoServer；任何 WMS 图片、Capabilities XML 与 WFS 输出均未实际生成，outputs 中不包含伪造的服务响应。",
+  "checks_passed": 56,
+  "elapsed_sec": 1.81
+}

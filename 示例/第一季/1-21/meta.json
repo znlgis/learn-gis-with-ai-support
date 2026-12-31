@@ -1,0 +1,62 @@
+{
+  "episode": "1-21",
+  "season": "第一季",
+  "title": "遥感预处理：辐射、大气与几何校正",
+  "summary": "基于 Sentinel-2 L2A 堆栈与 SCL，复现 DN→反射率、NDVI、云/云影掩膜前后对比（0.4186→0.4337）、SCL 占比、DEM 30m 重采样与 AOI 网格对齐，并输出去云 NDVI 栅格与报告。",
+  "kind": [
+    "pipeline",
+    "raster",
+    "report",
+    "map"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第一季/1-21/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/ndvi_clear.tif",
+    "outputs/scl_stats.csv",
+    "outputs/preprocess_stats.json",
+    "outputs/ndvi_preview.png",
+    "outputs/dem_30m.tif",
+    "outputs/dem_resample_compare.png",
+    "outputs/grid_alignment.csv",
+    "outputs/preprocessing_report.md",
+    "ops/sen2cor_l1c_preflight.md"
+  ],
+  "data_used": [
+    "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+    "数据/03_遥感影像/s2_S2A_20230903_SCL.tif",
+    "数据/04_DEM与地形/dem_chengdu_30m.tif",
+    "数据/04_DEM与地形/slope_chengdu.tif",
+    "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+    "数据/许可/Copernicus_Sentinel_license.txt",
+    "数据/许可/Mapzen_SRTM_license.txt",
+    "数据/许可/ESA_WorldCover_license.txt"
+  ],
+  "license": [
+    "Copernicus Sentinel-2 L2A（免费开放，需署名）",
+    "Mapzen Terrain Tiles / SRTMGL1（CC BY 4.0）",
+    "ESA WorldCover 2021 v200（CC BY 4.0）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "GDAL 3.13+（osgeo）",
+    "NumPy",
+    "matplotlib（中文字体 Microsoft YaHei/SimHei 等）"
+  ],
+  "unverified_external": [
+    "Sen2Cor 大气校正（环境前提，未在本机实跑）",
+    "Sentinel-2 L1C 下载与处理（环境前提，未在本机实跑）",
+    "QGIS / GeoLibre 界面叠图（环境前提，未在本机实跑）"
+  ],
+  "steps_covered": [
+    "步骤 1：确认环境",
+    "步骤 2：查看堆栈与 SCL 元数据",
+    "步骤 3：跑预处理脚本（保存为 `preprocess_ndvi.py`）",
+    "步骤 4：检查云与阴影占比",
+    "步骤 5：DEM 与重采样实验（可选验证）",
+    "步骤 6：裁剪与对齐",
+    "步骤 7（环境前提，需预演）：Sen2Cor、L1C 与界面叠图"
+  ],
+  "verified": true
+}

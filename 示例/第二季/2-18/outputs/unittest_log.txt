@@ -1,0 +1,20 @@
+
+test_brute_mbr_agrees (test_algorithms.TestParkMBRFalsePositives.test_brute_mbr_agrees) ... ok
+test_counts (test_algorithms.TestParkMBRFalsePositives.test_counts) ... ok
+test_example_false_positive (test_algorithms.TestParkMBRFalsePositives.test_example_false_positive) ... ok
+test_false_positive_envelopes_overlap_but_geoms_disjoint (test_algorithms.TestParkMBRFalsePositives.test_false_positive_envelopes_overlap_but_geoms_disjoint) ... ok
+test_bbox_hits_14_and_equal (test_algorithms.TestRealEarthquakeIndexes.test_bbox_hits_14_and_equal) ... ok
+test_dataset_size (test_algorithms.TestRealEarthquakeIndexes.test_dataset_size) ... ok
+test_wide_bbox_all_equal (test_algorithms.TestRealEarthquakeIndexes.test_wide_bbox_all_equal) ... ok
+test_components (test_algorithms.TestRealRoadGraph.test_components) ... ok
+test_graph_stats (test_algorithms.TestRealRoadGraph.test_graph_stats) ... ok
+test_main_route_matches_lecture (test_algorithms.TestRealRoadGraph.test_main_route_matches_lecture) ... ok
+test_route_legality_and_history (test_algorithms.TestRealRoadGraph.test_route_legality_and_history) ... ok
+test_grid_matches_brute (test_algorithms.TestSyntheticIndexes.test_grid_matches_brute) ... ok
+test_hollow_box_no_false_positive (test_algorithms.TestSyntheticIndexes.test_hollow_box_no_false_positive) ... ok
+test_rtree_matches_brute (test_algorithms.TestSyntheticIndexes.test_rtree_matches_brute) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 4.074s
+
+OK

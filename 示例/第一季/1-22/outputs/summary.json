@@ -1,0 +1,227 @@
+{
+  "episode": "1-22",
+  "title": "NDVI、NDWI、NDBI：遥感指数为什么算错",
+  "method": "B11 原生 20m 最近邻重采样到 10m；读取堆栈 B03/B04/B08 与 SCL；按 McFeeters(1996) 与 Zha et al.(2003) 计算 NDVI/NDWI/NDBI；clear=排除 SCL 0/1/3/8/9/10；做溢出/未掩膜/错波段/错公式/漏云影五组错误实验及 SCL/WorldCover 交叉检查。",
+  "environment": {
+    "python": "3.12.16",
+    "gdal": "3.13.4",
+    "numpy": "2.5.5",
+    "matplotlib_font": "Microsoft YaHei"
+  },
+  "grid_and_bands": {
+    "b11_native": {
+      "size": [
+        820,
+        645
+      ],
+      "res_m": 20,
+      "mean": 2063.648
+    },
+    "b11_near_10m_mean": 2063.648,
+    "b11_stack_bilinear_mean": 2063.679,
+    "stack_names": "B02_blue,B03_green,B04_red,B08_nir,B11_swir16,B12_swir22",
+    "valid_px": 2115600,
+    "clear_px": 1971748
+  },
+  "index_stats": {
+    "NDVI": {
+      "clear_mean": 0.4337,
+      "clear_median": 0.4224,
+      "clear_min": -0.621,
+      "clear_max": 0.9633,
+      "gt0": 1935251,
+      "gt0_pct": 98.15,
+      "clear_n": 1971748
+    },
+    "NDWI": {
+      "clear_mean": -0.4028,
+      "clear_median": -0.4033,
+      "clear_min": -0.8485,
+      "clear_max": 0.7449,
+      "gt0": 24564,
+      "gt0_pct": 1.25,
+      "clear_n": 1971748
+    },
+    "NDBI": {
+      "clear_mean": -0.0872,
+      "clear_median": -0.0848,
+      "clear_min": -0.5622,
+      "clear_max": 0.812,
+      "gt0": 584212,
+      "gt0_pct": 29.63,
+      "clear_n": 1971748
+    }
+  },
+  "scl_water_crosscheck": {
+    "scl_water_clear_px": 1844,
+    "ndwi_pos_and_scl_water_px": 870,
+    "ndwi_pos_nonwater_px": 23694,
+    "ndwi_pos_nonwater_by_scl": {
+      "4": 21,
+      "5": 22751,
+      "7": 922
+    },
+    "scl_water_but_ndwi_le0_px": 974,
+    "ndwi_pos_total_px": 24564,
+    "ndbi_pos_total_px": 584212,
+    "scl_water_total_all_px": 1844
+  },
+  "worldcover": {
+    "pixels_all": {
+      "10": 540796,
+      "30": 93930,
+      "40": 236036,
+      "50": 1161647,
+      "60": 74094,
+      "80": 9097
+    },
+    "pixels_clear": {
+      "10": 515604,
+      "30": 92614,
+      "40": 231281,
+      "50": 1053023,
+      "60": 71112,
+      "80": 8114
+    },
+    "water_clear_ndwi_pos": 5102,
+    "ndwi_pos_in_built_clear": 12800,
+    "strata": [
+      {
+        "wc_code": 10,
+        "wc_class": "Tree 树木",
+        "pixels_all": 540796,
+        "pixels_clear": 515604,
+        "ndvi_mean_clear": 0.6288,
+        "ndwi_mean_clear": -0.5634,
+        "ndbi_mean_clear": -0.1883
+      },
+      {
+        "wc_code": 30,
+        "wc_class": "Grass 草地",
+        "pixels_all": 93930,
+        "pixels_clear": 92614,
+        "ndvi_mean_clear": 0.4924,
+        "ndwi_mean_clear": -0.4462,
+        "ndbi_mean_clear": -0.1114
+      },
+      {
+        "wc_code": 40,
+        "wc_class": "Crop 农田",
+        "pixels_all": 236036,
+        "pixels_clear": 231281,
+        "ndvi_mean_clear": 0.5948,
+        "ndwi_mean_clear": -0.533,
+        "ndbi_mean_clear": -0.1774
+      },
+      {
+        "wc_code": 50,
+        "wc_class": "Built 建成区",
+        "pixels_all": 1161647,
+        "pixels_clear": 1053023,
+        "ndvi_mean_clear": 0.3158,
+        "ndwi_mean_clear": -0.3082,
+        "ndbi_mean_clear": -0.0226
+      },
+      {
+        "wc_code": 60,
+        "wc_class": "Bare 裸地",
+        "pixels_all": 74094,
+        "pixels_clear": 71112,
+        "ndvi_mean_clear": 0.2088,
+        "ndwi_mean_clear": -0.2124,
+        "ndbi_mean_clear": -0.0042
+      },
+      {
+        "wc_code": 80,
+        "wc_class": "Water 水体",
+        "pixels_all": 9097,
+        "pixels_clear": 8114,
+        "ndvi_mean_clear": 0.0536,
+        "ndwi_mean_clear": 0.0751,
+        "ndbi_mean_clear": 0.0745
+      }
+    ],
+    "note": "WorldCover 为参考分类而非真值；水体 NDWI clear 均值实测 0.0751，原稿表格为 0.0745（差 0.0006，疑为串列）。"
+  },
+  "error_experiments": [
+    {
+      "experiment": "整数溢出：UInt16 直接相减相除",
+      "metric": "NDVI 全图 min/max/mean",
+      "observed": "0.000 / 284.383 / 1.202",
+      "correct": "先 astype('float32')：NDVI 范围 -0.621–0.963，clear 均值 0.4337",
+      "verification": "对比 min/max 应落在 [-1,1]；出现 284.383 即无符号下溢"
+    },
+    {
+      "experiment": "未掩膜：不套 clear 掩膜",
+      "metric": "NDVI 均值",
+      "observed": "0.4186（n=2,115,600）",
+      "correct": "0.4337（n=1,971,748）",
+      "verification": "差值 -0.0151；云区 NDVI 均值 0.0525 拉低整体"
+    },
+    {
+      "experiment": "错波段：NDBI 用 B12 代替 B11",
+      "metric": "NDBI clear mean / gt0%",
+      "observed": "-0.2513 / 12.60%",
+      "correct": "-0.0872 / 29.63%",
+      "verification": "B12 是 swir22，与 B11 swir16 物理含义不同；核对堆栈第 5 波段=B11、第 6 波段=B12"
+    },
+    {
+      "experiment": "错公式：NDWI 用 Gao(1996) (B08-B11)/(B08+B11)",
+      "metric": "NDWI clear mean / gt0%",
+      "observed": "0.0872 / 70.31%",
+      "correct": "-0.4028 / 1.25%",
+      "verification": "McFeeters NDWI=(B03-B08)/(B03+B08)；Gao 版实为 NDMI（植被水分），>0 占 70.31% 明显不合理"
+    },
+    {
+      "experiment": "漏掩云影：clear 掩膜去掉 SCL 3",
+      "metric": "clear 像元数 / NDVI / NDWI / NDBI 均值",
+      "observed": "n=2,067,580 / 0.4271 / -0.3955 / -0.0876",
+      "correct": "n=1,971,748 / 0.4337 / -0.4028 / -0.0872",
+      "verification": "云影 NDVI 均值 0.2906 并不低，漏掩抬高 NDVI 均值约 0.0066"
+    }
+  ],
+  "ndvi_2023_artifact_check": {
+    "size": [
+      1159,
+      1008
+    ],
+    "valid_px": 1082924,
+    "mean": 0.4058,
+    "note": "AOI 与本景不同，不能与本景 0.4337 直接比较大小"
+  },
+  "checks_passed": [
+    "GDAL 3.x 可用",
+    "B11 820×645/20m",
+    "B08 1640×1290/10m",
+    "B11 原生/最近邻 2063.648",
+    "堆栈第 5 波段 2063.679",
+    "波段顺序核对",
+    "NDVI 0.4337",
+    "NDWI -0.4028 gt0 24564",
+    "NDBI -0.0872 gt0 584212",
+    "UInt16 溢出 284.383/1.202",
+    "五种错误实验对照已输出",
+    "SCL 交叉 1844/870/23694/974",
+    "WorldCover 全图计数",
+    "WC 水体 8114/5102",
+    "WC 建成 NDWI>0 12800",
+    "分层均值",
+    "年度 NDVI 成品口径对照",
+    "indices_preview.png 已生成",
+    "index_stats.csv / error_experiments.csv / worldcover_crosscheck.csv / scl_water_crosscheck.json 已写出",
+    "troubleshooting_table.md 已写出",
+    "indices_preview.png 已生成",
+    "b11_10m.tif 已写出"
+  ],
+  "external_unverified": [
+    "QGIS 栅格计算器出图（环境前提，未在本机实跑）",
+    "GeoLibre 界面出图（环境前提，未在本机实跑）"
+  ],
+  "notes": [
+    "NDBI 使用最近邻对齐 B11（均值 2063.648），未使用堆栈双线性第 5 波段（均值 2063.679）。",
+    "所有 >0 计数均指 clear 像元内；WorldCover 全图与 clear 子集分别标注。",
+    "三指数全网格 Float32 栅格各约 6.5 MB，为控制输出体积未落盘；统计、排错与预览图均已生成。",
+    "实测 WorldCover 水体 NDWI clear 均值 0.0751，原稿 0.0745，差 0.0006，如实说明。"
+  ],
+  "generated_by": "示例/第一季/1-22/run.py"
+}

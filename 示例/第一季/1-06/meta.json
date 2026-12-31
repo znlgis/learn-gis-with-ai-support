@@ -1,0 +1,57 @@
+{
+  "episode": "1-06",
+  "season": "第一季",
+  "title": "PostGIS 第一次跑通：10 条 SQL 解决空间问题",
+  "summary": "用 geopandas/Shapely 独立复算 10 条空间 SQL 的期望结果，产出 2 张地图、结果表与 summary，并提供 PostGIS 预演用 SQL/docker-compose/EXPLAIN 脚本。",
+  "kind": [
+    "sql",
+    "data-audit",
+    "map",
+    "ops"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第一季/1-06/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/sql_results.csv",
+    "outputs/eq_year_counts.csv",
+    "outputs/hospital_top_parks_1km.csv",
+    "outputs/buffer_union_map.png",
+    "outputs/huaxi_500m_map.png",
+    "outputs/unverified_external_note.md"
+  ],
+  "data_used": [
+    "数据/02_城市OSM/chengdu_osm.gpkg",
+    "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg",
+    "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+    "数据/许可/OSM_ODbL_notice.txt",
+    "数据/许可/USGS_earthquake_notice.txt",
+    "数据/许可/Copernicus_Sentinel_license.txt"
+  ],
+  "license": [
+    "© OpenStreetMap contributors（ODbL 1.0）",
+    "USGS Earthquake Catalog（ANSS ComCat，公有领域）",
+    "Copernicus Sentinel-2 L2A（免费开放，需署名）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "geopandas 1.2+",
+    "Shapely 2.2+",
+    "GDAL/osgeo 3.13+"
+  ],
+  "unverified_external": [
+    "Docker",
+    "PostGIS 服务端（含 ogr2ogr 导入与 psql 查询）",
+    "EXPLAIN (ANALYZE, BUFFERS) 与 GiST 索引性能"
+  ],
+  "steps_covered": [
+    "步骤 1（需预演）：启动 PostGIS 容器",
+    "步骤 2（需预演）：导入 GeoPackage",
+    "步骤 3（需预演）：最快跑通一条 SQL",
+    "步骤 4（本机独立验证）：核心行数核对",
+    "步骤 5（本机独立验证）：华西医院 500 m 内 POI 与 1 公里缓冲",
+    "步骤 6（需预演）：10 条 SQL 清单",
+    "步骤 7（需预演）：索引前后对比"
+  ],
+  "verified": true
+}

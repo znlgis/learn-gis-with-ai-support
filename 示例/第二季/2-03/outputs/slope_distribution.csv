@@ -1,0 +1,15 @@
+stat,value
+min_deg,0.0
+max_deg,24.706
+mean_deg,2.412
+std_deg,1.566
+P50,2.124
+P90,4.3
+P95,5.265
+P99,7.585
+le_2deg_pct,46.19
+gt_5deg_pct,5.94
+gt_8deg_pct,0.78
+gt_15deg_pct,0.02
+dujiangyan_slope_mean_deg,27.81
+dujiangyan_slope_max_deg,84.87

@@ -1,0 +1,77 @@
+[
+  {
+    "layer": "parks",
+    "source": "数据/02_城市OSM/chengdu_osm.gpkg",
+    "source_layer": "parks",
+    "select_fields": "name,leisure,area_m2",
+    "scanned_fields": [
+      "name",
+      "leisure",
+      "area_m2"
+    ],
+    "feature_count": 352,
+    "crs": "EPSG:4326",
+    "files": [
+      "parks.cpg",
+      "parks.dbf",
+      "parks.prj",
+      "parks.shp",
+      "parks.shx"
+    ],
+    "zip": "site/geoserver_data/zips/parks.zip",
+    "zip_bytes": 68757
+  },
+  {
+    "layer": "roads_major",
+    "source": "数据/02_城市OSM/roads_major.geojson",
+    "source_layer": "roads_major",
+    "select_fields": "name,highway,oneway,lanes,maxspeed",
+    "scanned_fields": [
+      "name",
+      "highway",
+      "oneway",
+      "lanes",
+      "maxspeed"
+    ],
+    "feature_count": 2081,
+    "crs": "EPSG:4326",
+    "files": [
+      "roads_major.cpg",
+      "roads_major.dbf",
+      "roads_major.prj",
+      "roads_major.shp",
+      "roads_major.shx"
+    ],
+    "zip": "site/geoserver_data/zips/roads_major.zip",
+    "zip_bytes": 234635
+  },
+  {
+    "layer": "roads",
+    "source": "数据/02_城市OSM/chengdu_osm.gpkg",
+    "source_layer": "roads",
+    "select_fields": "name,highway,oneway",
+    "scanned_fields": [
+      "osm_type",
+      "osm_id",
+      "name",
+      "highway",
+      "oneway",
+      "lanes",
+      "maxspeed",
+      "surface",
+      "bridge",
+      "tunnel"
+    ],
+    "feature_count": 1633,
+    "crs": "EPSG:4326",
+    "files": [
+      "roads.cpg",
+      "roads.dbf",
+      "roads.prj",
+      "roads.shp",
+      "roads.shx"
+    ],
+    "zip": "site/geoserver_data/zips/roads.zip",
+    "zip_bytes": 204855
+  }
+]

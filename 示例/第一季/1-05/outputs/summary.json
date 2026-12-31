@@ -1,0 +1,155 @@
+{
+  "episode": "1-05",
+  "title": "地图不是越花越好：专题制图与误导地图",
+  "status": "ok",
+  "steps_verified_locally": [
+    "步骤 1：核对公园图层与命名口径",
+    "步骤 2：投影到 EPSG:32648 并重算面积",
+    "步骤 3：三种分级数量核对",
+    "步骤 4：出图与图面要素"
+  ],
+  "steps_environment_only": [
+    "步骤 5（可选，需环境）：GeoLibre 或 QGIS 交互出图（环境前提，未在本机实跑；提供 config/qgis_styling.md）"
+  ],
+  "naming": {
+    "total_features": 352,
+    "named_features": 135,
+    "unnamed_features": 217,
+    "crs": "EPSG:4326",
+    "area_field_ha_max": 150.3,
+    "area_field_ha_second": 112.6,
+    "note": "352 是成都 OSM 片区内 parks 图层全部面（含 217 个无 name 面），不是成都市官方公园总数；本集专题图只用其中 135 个有 name 的面。"
+  },
+  "area_stats": {
+    "n": 135,
+    "total_ha": 993.0,
+    "mean_ha": 7.36,
+    "median_ha": 2.98,
+    "max_ha": 150.3,
+    "min_ha": 0.12,
+    "quantile_breaks_raw": [
+      0.1175,
+      0.5447,
+      2.9775,
+      7.5379,
+      150.301
+    ],
+    "quantile_breaks_display": [
+      0.12,
+      0.54,
+      2.98,
+      7.54,
+      150.3
+    ],
+    "top1": "凤凰山公园",
+    "top2": "百仁城市文化公园",
+    "top2_share_pct": 26.5,
+    "max_abs_diff_field_vs_geom_ha": 5e-06,
+    "note": "面积在 EPSG:32648 下按几何重算；与 area_m2 字段相差均值约 2.6e-6 ha，属浮点/取整误差。"
+  },
+  "classification": {
+    "equal_interval": {
+      "breaks": [
+        0.0,
+        37.58,
+        75.15,
+        112.73,
+        150.31
+      ],
+      "counts": [
+        132,
+        1,
+        1,
+        1
+      ],
+      "sum": 135
+    },
+    "quantile": {
+      "breaks": [
+        0.1175,
+        0.5447,
+        2.9775,
+        7.5379,
+        150.301
+      ],
+      "counts": [
+        34,
+        33,
+        34,
+        34
+      ],
+      "sum": 135
+    },
+    "custom": {
+      "breaks": [
+        0.0,
+        1.0,
+        5.0,
+        15.0,
+        50.0,
+        160.0
+      ],
+      "counts": [
+        41,
+        45,
+        36,
+        11,
+        2
+      ],
+      "sum": 135
+    }
+  },
+  "maps": [
+    {
+      "file": "outputs/parks_equal_interval.png",
+      "method": "equal_interval"
+    },
+    {
+      "file": "outputs/parks_quantile.png",
+      "method": "quantile"
+    },
+    {
+      "file": "outputs/parks_custom.png",
+      "method": "custom"
+    }
+  ],
+  "columbus_note": "Columbus 不能作位置图；area_km2 不可当真实面积使用（本集未用于出图）。",
+  "files": [
+    {
+      "path": "outputs/parks_naming_audit.json",
+      "bytes": 356
+    },
+    {
+      "path": "outputs/parks_named_area.csv",
+      "bytes": 9386
+    },
+    {
+      "path": "outputs/classification_counts.csv",
+      "bytes": 564
+    },
+    {
+      "path": "outputs/parks_equal_interval.png",
+      "bytes": 279515
+    },
+    {
+      "path": "outputs/parks_quantile.png",
+      "bytes": 280173
+    },
+    {
+      "path": "outputs/parks_custom.png",
+      "bytes": 276005
+    },
+    {
+      "path": "outputs/classification_comparison.png",
+      "bytes": 114247
+    },
+    {
+      "path": "outputs/area_distribution.png",
+      "bytes": 117233
+    },
+    {
+      "path": "outputs/map_notes.md",
+      "bytes": 3983
+    }
+  ]
+}

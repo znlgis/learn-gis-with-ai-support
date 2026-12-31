@@ -1,0 +1,23 @@
+﻿park_id,name,osm_id,area_m2,field_area_ha,geom_area_utm_ha,valid,why,injected_defect
+P01,凤凰山公园,492007818,1503010.4,150.30104,0.002,False,Self-intersection[104.079416576372 30.740840691725],self_intersection_bowtie
+P02,百仁城市文化公园,1122826854,1125510.8,112.55108,45.33,False,Hole lies outside shell[104.984674087757 31.6937288091343],hole_outside_shell
+P03,成都露天音乐公园,740880871,384780.7,38.47807,38.369,False,Ring Self-intersection[104.0731349 30.7330461],duplicate_vertex_spike
+P04,,837167065,346071.2,34.60712,34.607,True,Valid Geometry,missing_name
+P05,沙河东篱翠湖公园,837197360,-999.0,-0.0999,28.511,True,Valid Geometry,negative_area
+P06,塔子山公园,299412561,278803.2,27.88032,27.88,True,Valid Geometry,
+P07,东湖公园,265239442,258501.6,25.85016,25.85,True,Valid Geometry,
+P08,金沙遗址博物馆,418288880,258439.5,25.84395,25.844,True,Valid Geometry,
+P09,沙河公园,605467499,205974.3,20.59743,20.597,True,Valid Geometry,
+P10,沙河源公园,684911317,188955.3,18.895529999999997,18.896,True,Valid Geometry,
+P11,升仙湖公园,836142254,186773.0,18.6773,18.677,True,Valid Geometry,
+P12,成都市青少年宫九里堤校区,836142208,165870.9,16.58709,16.587,True,Valid Geometry,
+P13,杜甫草堂,299409723,151089.4,15.108939999999999,15.109,True,Valid Geometry,
+P14,东郊记忆,259715485,145153.4,14.51534,14.515,True,Valid Geometry,
+P15,新金牛公园,832540526,141718.6,14.17186,14.172,True,Valid Geometry,
+P16,锦江体育公园,607874759,137530.7,13.753070000000001,13.753,True,Valid Geometry,
+P17,望江楼公园,116486191,136462.3,13.64623,13.646,True,Valid Geometry,
+P18,分贝音乐公园,780960484,126736.9,12.673689999999999,12.674,True,Valid Geometry,
+P19,新桥公园,588531013,124305.8,12.43058,12.431,True,Valid Geometry,
+P20,临水雅苑-临水·潮集,836142235,118445.7,11.84457,11.845,True,Valid Geometry,
+P21,人民公园,103295076,114196.3,11.41963,11.42,True,Valid Geometry,
+P22,塔子山公园,299412561,278803.2,27.88032,27.88,True,Valid Geometry,duplicate_osm_id

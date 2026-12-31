@@ -1,0 +1,312 @@
+{
+  "inventory": {
+    "inventory_rows": 18,
+    "directory_jpg_count": 18,
+    "inventory_matches_dir": true,
+    "gps_ok_width_height_groups": [
+      {
+        "gps_ok": "yes",
+        "width": 1600,
+        "height": 900,
+        "count": 18
+      }
+    ],
+    "gps_ok_all_yes": true,
+    "bytes_sum": 10263338,
+    "width_unique": [
+      1600
+    ],
+    "height_unique": [
+      900
+    ]
+  },
+  "hash": {
+    "all_match": true,
+    "mismatch_count": 0,
+    "DJI_0018_sha256": "3E17EAEDF2B561A802FB9FC85163C2B5A5F60F4A2D645E3013FFA558B4E5D99C",
+    "DJI_0018_expected": "3E17EAEDF2B561A802FB9FC85163C2B5A5F60F4A2D645E3013FFA558B4E5D99C",
+    "rows": [
+      {
+        "filename": "DJI_0018.JPG",
+        "sha256": "3E17EAEDF2B561A802FB9FC85163C2B5A5F60F4A2D645E3013FFA558B4E5D99C",
+        "expected": "3E17EAEDF2B561A802FB9FC85163C2B5A5F60F4A2D645E3013FFA558B4E5D99C",
+        "size": 631000,
+        "expected_size": 631000,
+        "match": true
+      },
+      {
+        "filename": "DJI_0019.JPG",
+        "sha256": "EFF5519B7EF363FC7A4C9071D7F229427A6509FA19D2D011F56ED842918B3870",
+        "expected": "EFF5519B7EF363FC7A4C9071D7F229427A6509FA19D2D011F56ED842918B3870",
+        "size": 650585,
+        "expected_size": 650585,
+        "match": true
+      },
+      {
+        "filename": "DJI_0020.JPG",
+        "sha256": "3D0781528312491E3E7287A4B5F470F6D6E30F608CDCF054823815F172875978",
+        "expected": "3D0781528312491E3E7287A4B5F470F6D6E30F608CDCF054823815F172875978",
+        "size": 682625,
+        "expected_size": 682625,
+        "match": true
+      },
+      {
+        "filename": "DJI_0021.JPG",
+        "sha256": "B1BDF8EA5EF74C3FE55053AEAAE2CEE2292E82E3DE928559737E6C16149F7C49",
+        "expected": "B1BDF8EA5EF74C3FE55053AEAAE2CEE2292E82E3DE928559737E6C16149F7C49",
+        "size": 695866,
+        "expected_size": 695866,
+        "match": true
+      },
+      {
+        "filename": "DJI_0022.JPG",
+        "sha256": "3F25F2095546B14996F6052893733E5A700DBB93D98335AC4024E7819E1759B4",
+        "expected": "3F25F2095546B14996F6052893733E5A700DBB93D98335AC4024E7819E1759B4",
+        "size": 699531,
+        "expected_size": 699531,
+        "match": true
+      },
+      {
+        "filename": "DJI_0023.JPG",
+        "sha256": "C94E97248650397BE70B42A5AA1C39EFCF0E0CD23BD1B421B3CED8DEE3AB98F5",
+        "expected": "C94E97248650397BE70B42A5AA1C39EFCF0E0CD23BD1B421B3CED8DEE3AB98F5",
+        "size": 676152,
+        "expected_size": 676152,
+        "match": true
+      },
+      {
+        "filename": "DJI_0024.JPG",
+        "sha256": "6E204B85127701AD0D5724E138001F9E8412019D8DE543B2E41BF73F20B6997D",
+        "expected": "6E204B85127701AD0D5724E138001F9E8412019D8DE543B2E41BF73F20B6997D",
+        "size": 519357,
+        "expected_size": 519357,
+        "match": true
+      },
+      {
+        "filename": "DJI_0025.JPG",
+        "sha256": "2FEE0C180D97321D78CD48D7C191E23C6F4EC138139D645D8BE803EC10361BCC",
+        "expected": "2FEE0C180D97321D78CD48D7C191E23C6F4EC138139D645D8BE803EC10361BCC",
+        "size": 497435,
+        "expected_size": 497435,
+        "match": true
+      },
+      {
+        "filename": "DJI_0026.JPG",
+        "sha256": "CA1E4C80E86D5AB3505507956C45715812B7DF15E4A46C7BF6364B610D5876AB",
+        "expected": "CA1E4C80E86D5AB3505507956C45715812B7DF15E4A46C7BF6364B610D5876AB",
+        "size": 541306,
+        "expected_size": 541306,
+        "match": true
+      },
+      {
+        "filename": "DJI_0027.JPG",
+        "sha256": "4E9774B43E5F1F3139A7244A09964B259B702ECFF1EF456287A0F7C901CEF6C2",
+        "expected": "4E9774B43E5F1F3139A7244A09964B259B702ECFF1EF456287A0F7C901CEF6C2",
+        "size": 556952,
+        "expected_size": 556952,
+        "match": true
+      },
+      {
+        "filename": "DJI_0028.JPG",
+        "sha256": "A4942DEF6D07B326C06C3386D93C0FF7868EAE9070B13E397B34816D0465FFF0",
+        "expected": "A4942DEF6D07B326C06C3386D93C0FF7868EAE9070B13E397B34816D0465FFF0",
+        "size": 542202,
+        "expected_size": 542202,
+        "match": true
+      },
+      {
+        "filename": "DJI_0029.JPG",
+        "sha256": "78BA44317E14B562C876DF6F1AEAD8568D9DF9CC9FC808AA94D6B296C40162B0",
+        "expected": "78BA44317E14B562C876DF6F1AEAD8568D9DF9CC9FC808AA94D6B296C40162B0",
+        "size": 507683,
+        "expected_size": 507683,
+        "match": true
+      },
+      {
+        "filename": "DJI_0030.JPG",
+        "sha256": "48F8F15E1851A86901EE9C6BA53ACE5DC0D32391730CF766ADC98A2E067FD8C9",
+        "expected": "48F8F15E1851A86901EE9C6BA53ACE5DC0D32391730CF766ADC98A2E067FD8C9",
+        "size": 431474,
+        "expected_size": 431474,
+        "match": true
+      },
+      {
+        "filename": "DJI_0031.JPG",
+        "sha256": "03D03B77A4F72C0ABE3547700A4764597165E8ECBC6BC213EEC7C6940229522B",
+        "expected": "03D03B77A4F72C0ABE3547700A4764597165E8ECBC6BC213EEC7C6940229522B",
+        "size": 506910,
+        "expected_size": 506910,
+        "match": true
+      },
+      {
+        "filename": "DJI_0032.JPG",
+        "sha256": "3E1328D3C846D57863C4E4700A6AAFDB4FBE1B4C9FD43A834BB872A987604131",
+        "expected": "3E1328D3C846D57863C4E4700A6AAFDB4FBE1B4C9FD43A834BB872A987604131",
+        "size": 581702,
+        "expected_size": 581702,
+        "match": true
+      },
+      {
+        "filename": "DJI_0033.JPG",
+        "sha256": "61CBE4400681CDE1F2B9F1AAC8F3D088CCA6EF08A7B89F25C46DE044AA25AA72",
+        "expected": "61CBE4400681CDE1F2B9F1AAC8F3D088CCA6EF08A7B89F25C46DE044AA25AA72",
+        "size": 533635,
+        "expected_size": 533635,
+        "match": true
+      },
+      {
+        "filename": "DJI_0034.JPG",
+        "sha256": "4B53461210AA30B1C82168C62874B658B11A5AEFF618F3BEA430AC5271A8B29F",
+        "expected": "4B53461210AA30B1C82168C62874B658B11A5AEFF618F3BEA430AC5271A8B29F",
+        "size": 486543,
+        "expected_size": 486543,
+        "match": true
+      },
+      {
+        "filename": "DJI_0035.JPG",
+        "sha256": "7B28DA75AFA3FA4B6F3C49B212365FDE8E84D4AD87D339AF67F5AC827BE8F06E",
+        "expected": "7B28DA75AFA3FA4B6F3C49B212365FDE8E84D4AD87D339AF67F5AC827BE8F06E",
+        "size": 522380,
+        "expected_size": 522380,
+        "match": true
+      }
+    ]
+  },
+  "flight_geometry": {
+    "alt_min_m": 198.31,
+    "alt_max_m": 198.71,
+    "alt_range_m": 0.4,
+    "spacing_mean_m": 15.03,
+    "spacing_min_m": 13.43,
+    "spacing_max_m": 25.86,
+    "spacing_range_m": 12.43,
+    "spacing_total_m": 255.6,
+    "two_largest_gaps_m": [
+      25.86,
+      25.42,
+      14.09,
+      14.08
+    ],
+    "alt_mean_m": 198.55,
+    "method": "球面近似 R=6371 km；alt 为 EXIF 相机高度读数，不是相对航高"
+  },
+  "boundary": {
+    "odm_outputs_in_data_dir": 0,
+    "gcp_files": 0,
+    "camera_intrinsics_fields": [],
+    "has_odm_outputs": false,
+    "warning": "18 张为连续教学子集、无 GCP/RTK、无相机内参；不能承诺重建成功或绝对精度"
+  },
+  "odm": {
+    "executed": false,
+    "docker_available": false,
+    "docker_version": null,
+    "reason": "环境前提：本机未安装 Docker / OpenDroneMap，未运行重建，不声称已生成正射或 DSM",
+    "command": "docker run --rm -v \"<abs>/数据/06_点云与无人机:/datasets/brighton\" opendronemap/odm:latest --project-path /datasets brighton --orthophoto-resolution 5 --dsm --dtm --feature-quality medium --pc-quality medium --max-concurrency 4",
+    "project_path": "/datasets",
+    "dataset_name": "brighton",
+    "mount": "数据/06_点云与无人机 -> /datasets/brighton（其下直接含 images/）",
+    "images_count": 18,
+    "expected_outputs_if_success": [
+      "odm_orthophoto/odm_orthophoto.tif",
+      "odm_dem/dsm.tif",
+      "odm_dem/dtm.tif",
+      "odm_georeferencing/odm_georeferenced_model.laz",
+      "odm_texturing/odm_textured_model_geo.obj"
+    ],
+    "expected_photo_bbox_gps": {
+      "lat_min": 46.8422816,
+      "lat_max": 46.8430381,
+      "lon_min": -91.9945599,
+      "lon_max": -91.9934553
+    },
+    "caveats": [
+      "不保证成功：18 张连续子集覆盖范围小、无 GCP",
+      "可能空三失败或只得到局部模型",
+      "--orthophoto-resolution 5 只是输出像元大小参数，不是 5 cm 精度承诺"
+    ],
+    "preview_script": "ops/odm_plan.ps1"
+  },
+  "validation": {
+    "docker_available": false,
+    "dem_chengdu_30m": {
+      "size": [
+        1640,
+        1290
+      ],
+      "pixel_size": [
+        10.0,
+        10.0
+      ],
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "min": 483.36,
+      "max": 544.96,
+      "mean": 508.86,
+      "valid_pixels": 2115600,
+      "total_pixels": 2115600,
+      "valid_fraction_pct": 100.0,
+      "epsg": 32648,
+      "bytes": 5736628
+    },
+    "dem_dujiangyan_30m": {
+      "size": [
+        1550,
+        1463
+      ],
+      "pixel_size": [
+        10.0,
+        10.0
+      ],
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "min": 839.51,
+      "max": 2862.28,
+      "mean": 1539.31,
+      "valid_pixels": 2267650,
+      "total_pixels": 2267650,
+      "valid_fraction_pct": 100.0,
+      "epsg": 32648,
+      "bytes": 6933905
+    },
+    "lidar_plot_laz": {
+      "available": true,
+      "count": 782682,
+      "bounds": {
+        "maxx": -8674919.3,
+        "maxy": 4810193.7,
+        "maxz": 294.72,
+        "minx": -8675299.26,
+        "miny": 4809803.7,
+        "minz": 104.16
+      },
+      "crs": "EPSG:3857",
+      "dataformat_id": 7,
+      "compressed": true,
+      "pdal_version": "2.10.0 (git-version: eb9126)",
+      "is_odm_output": false,
+      "note": "USGS 3DEP 马里兰小样区（MD_PotomacP2_TB_2021），非本次 18 张照片的重建成果，非成都"
+    },
+    "lidar_dem": {
+      "size": [
+        191,
+        196
+      ],
+      "pixel_size": [
+        2.0,
+        2.0
+      ],
+      "dtype": "float64",
+      "nodata": -9999.0,
+      "min": 108.85,
+      "max": 118.78,
+      "mean": 114.04,
+      "valid_pixels": 20053,
+      "total_pixels": 37436,
+      "valid_fraction_pct": 53.57,
+      "epsg": 3857,
+      "bytes": 146024
+    },
+    "disclaimer": "以上 DEM/LiDAR 仅用于练习查看范围、像元、值域与 NoData，不是本次 18 张照片的正射或 DSM 成果"
+  }
+}

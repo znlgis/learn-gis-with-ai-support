@@ -1,0 +1,95 @@
+{
+  "episode": "2-20",
+  "title": "MapLibre 与矢量瓦片样式：把地图做快，让样式会说话",
+  "runtime_sec": 11.03,
+  "inputs": {
+    "parks.geojson": {
+      "features": 352,
+      "bytes": 195326
+    },
+    "pois.geojson": {
+      "features": 6942,
+      "bytes": 1749990
+    },
+    "roads_major.geojson": {
+      "features": 2081,
+      "bytes": 901132
+    },
+    "hospitals.geojson": {
+      "features": 129,
+      "bytes": 63021
+    }
+  },
+  "mvt": {
+    "tile_count": 92,
+    "tile_bytes": 124945,
+    "zoom_counts": {
+      "10": 3,
+      "11": 4,
+      "12": 6,
+      "13": 19,
+      "14": 60
+    },
+    "metadata_name": "parks",
+    "vector_layer_id": "parks",
+    "tile_template": "tiles/parks.mvt/{z}/{x}/{y}.pbf"
+  },
+  "mbtiles": {
+    "tile_count": 99,
+    "tile_data_bytes": 986062,
+    "min_zoom": 10,
+    "max_zoom": 14,
+    "file_bytes": 1060864
+  },
+  "screenshots": {
+    "geojson": {
+      "ok": true,
+      "file": "map_geojson.png",
+      "bytes": 129982,
+      "shot_log": "{\"ok\": true, \"last\": {\"ready\": true, \"title\": \"READY 2-20 MapLibre\", \"status\": \"GeoJSON 源：data/parks.geojson（352 个面） · 已加载 4 个图层 · 渲染完成\"}}"
+    },
+    "mvt": {
+      "ok": false,
+      "file": "",
+      "bytes": 0,
+      "note": "headless 下 MVT 模式加载不稳定，未纳入截图产物"
+    }
+  },
+  "browser_verification": {
+    "method": "Microsoft Edge headless (--use-angle=swiftshader --enable-unsafe-swiftshader) + 本地 python http.server",
+    "mvt_mode_ok": false,
+    "geojson_mode_ok": true,
+    "note": "GeoJSON 模式经本地 MapLibre + 本地 vendor 渲染并由 Edge/CDP 实测截图；MVT 模式在 headless 下不稳定，目录与 source-layer 已核对，页面保留 MVT 切换供真实浏览器手动验证；Network 面板逐步交互与错写 source-layer 实验为课堂手动步骤，未自动化。",
+    "mvt_mode_note": "MVT 目录与瓦片统计由 GDAL 实测并通过；headless Edge 中 MVT 瓦片加载不稳定（GeoJSON 模式可稳定渲染），页面默认使用 GeoJSON 模式，MVT 切换按钮保留供真实浏览器手动验证。"
+  },
+  "checks": {
+    "parks_352": true,
+    "pois_6942": true,
+    "roads_2081": true,
+    "hospitals_129": true,
+    "mvt_92_pbf_124945B": true,
+    "mvt_zoom_3_4_6_19_60": true,
+    "mbtiles_99_986062B_z10_14": true,
+    "source_layer_parks": true,
+    "local_vendor_no_cdn": true,
+    "headless_screenshot": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "gdal": "GDAL 3.13.4 \"Iowa City\", released 2026/12/07",
+    "maplibre_gl_js": "5.9.0 (vendored)",
+    "font": "Microsoft YaHei"
+  },
+  "unverified_external": [],
+  "unverified_manual_steps": [
+    "浏览器 DevTools Network 面板逐请求检查（含 MVT 模式与故意写错 source-layer 的空白实验）为课堂手动步骤，未做自动化断言"
+  ],
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/mvt_stats.json",
+    "outputs/mbtiles_stats.json",
+    "outputs/perf_comparison.png",
+    "outputs/map_geojson.png",
+    "outputs/pois.mbtiles"
+  ]
+}

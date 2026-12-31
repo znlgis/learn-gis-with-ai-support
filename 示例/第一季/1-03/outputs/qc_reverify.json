@@ -1,0 +1,18 @@
+{
+  "total_features": 21,
+  "invalid_geometries": 0,
+  "missing_name": 0,
+  "duplicate_osm_id_extra_rows": 0,
+  "negative_or_missing_area": 0,
+  "crs": "EPSG:4326",
+  "area_review_required_ids": [
+    "P01",
+    "P02",
+    "P03"
+  ],
+  "clean_reference_total_ha": 638.34,
+  "repaired_total_recomputed_ha": 860.73,
+  "p05_area_m2": 285109.4,
+  "p04_name": "天府艺术公园",
+  "duplicate_removed": "P22（与 P06 同为 osm_id=299412561）"
+}

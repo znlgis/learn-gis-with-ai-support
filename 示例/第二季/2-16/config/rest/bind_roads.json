@@ -1,0 +1,9 @@
+{
+  "layer": {
+    "defaultStyle": {
+      "name": "roads",
+      "workspace": "gis2"
+    },
+    "enabled": true
+  }
+}

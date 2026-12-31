@@ -1,0 +1,17 @@
+{
+  "name": "青羊区妇幼保健院",
+  "osm_id": "324900607",
+  "centroid_utm": [
+    411635.8,
+    3393700.72
+  ],
+  "snap_m": 118.03,
+  "snap_node": "51469,424210",
+  "hospitals_sharing_snap_node": 1,
+  "buffer_1km_road_segments": 349,
+  "buffer_1km_road_length_km": 52.8,
+  "network_1km_reachable_nodes": 473,
+  "network_1km_reachable_edges": 569,
+  "network_1km_reachable_length_km": 26.98,
+  "network_1km_door_to_door_named_parks": 0
+}

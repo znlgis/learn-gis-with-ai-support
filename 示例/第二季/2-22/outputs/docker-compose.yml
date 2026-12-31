@@ -1,0 +1,19 @@
+# 2-22 预演配置（环境前提：本机未安装 Docker，未启动/未实跑）
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-gis}
+      POSTGRES_USER: ${POSTGRES_USER:-gis}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in local .env, never commit}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"   # 仅本机回环；禁止写成所有网卡映射（0.0.0.0）暴露公网
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gis} -d ${POSTGRES_DB:-gis}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  pgdata:

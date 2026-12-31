@@ -1,0 +1,86 @@
+{
+  "episode": "1-01",
+  "title": "GIS 到底学什么？用 AI 把 GIS 学习地图串成一条线",
+  "environment": {
+    "gdal": "GDAL 3.13.4 \"Iowa City\", released 2026/12/07",
+    "ogr": "GDAL 3.13.4 \"Iowa City\", released 2026/12/07",
+    "python": "3.12.16",
+    "geopandas": "1.2.1",
+    "pandas": "3.1.2"
+  },
+  "natural_earth": {
+    "path": "数据/01_全球底图/natural_earth_110m.gpkg",
+    "crs": "EPSG:4326",
+    "layers": {
+      "land": 127,
+      "places": 243,
+      "rivers": 13,
+      "lakes": 24
+    }
+  },
+  "chengdu_osm": {
+    "path": "数据/02_城市OSM/chengdu_osm.gpkg",
+    "crs": "EPSG:4326",
+    "layers": {
+      "roads": 7685,
+      "parks": 352,
+      "pois": 6942,
+      "water": 160,
+      "hospitals": 129,
+      "universities": 37
+    }
+  },
+  "parks_audit": {
+    "features": 352,
+    "crs": "EPSG:4326",
+    "named": 135,
+    "unnamed": 217,
+    "area_all_ha": 1344.48738,
+    "area_named_ha": 993.0343,
+    "max_area_m2": 1503010.4,
+    "max_area_ha": 150.30104,
+    "max_area_name": "凤凰山公园",
+    "bounds": [
+      103.980948,
+      30.593706,
+      104.134376,
+      30.748203
+    ]
+  },
+  "learning_plan": {
+    "weeks": 8,
+    "total_hours": 76,
+    "modules": [
+      "空间数据基础",
+      "数据获取与质量",
+      "空间分析",
+      "遥感分析",
+      "统计与建模",
+      "工程与交付",
+      "WebGIS 与服务",
+      "三维与行业项目"
+    ]
+  },
+  "self_test_questions": 8,
+  "checks": {
+    "natural_earth_counts": true,
+    "osm_counts": true,
+    "all_epsg4326": true,
+    "parks_352_named_135": true,
+    "area_all_ha": 1344.49,
+    "area_named_ha": 993.03,
+    "max_park": "凤凰山公园 150.30 ha"
+  },
+  "external_notes": {
+    "GeoLibre": "本机 E_NOT_CONNECTED（未连接工作台），步骤 5 以本地真实数据静态图 overview_map.png 降级；实时工作台需按环境前提预演。"
+  },
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/overview_map.png",
+    "outputs/parks_count.png",
+    "outputs/learning_map.png",
+    "outputs/layer_summary.csv",
+    "outputs/parks_stats.csv",
+    "outputs/self_test_and_plan.md"
+  ]
+}

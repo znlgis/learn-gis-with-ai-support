@@ -1,0 +1,10 @@
+k,variable,morans_I,p_perm,permutations,seed,weights
+5,HOVAL,0.157,0.041,999,42,"kNN k=5, row-standardized"
+5,INC,0.425,0.001,999,42,"kNN k=5, row-standardized"
+5,CRIME,0.578,0.001,999,42,"kNN k=5, row-standardized"
+3,HOVAL,0.219,0.023,999,42,"kNN k=3, row-standardized"
+3,INC,0.435,0.001,999,42,"kNN k=3, row-standardized"
+3,CRIME,0.584,0.001,999,42,"kNN k=3, row-standardized"
+8,HOVAL,0.136,0.012,999,42,"kNN k=8, row-standardized"
+8,INC,0.303,0.001,999,42,"kNN k=8, row-standardized"
+8,CRIME,0.392,0.001,999,42,"kNN k=8, row-standardized"

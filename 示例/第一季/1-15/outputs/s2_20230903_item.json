@@ -1,0 +1,94 @@
+{
+  "type": "Feature",
+  "stac_version": "1.0.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/projection/v1.1.0/schema.json"
+  ],
+  "id": "s2_l2a_20230903_chengdu_stack",
+  "collection": "sentinel-2-l2a",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          103.878673,
+          30.724989
+        ],
+        [
+          104.049945,
+          30.726355
+        ],
+        [
+          104.051083,
+          30.609966
+        ],
+        [
+          103.880016,
+          30.608605
+        ],
+        [
+          103.878673,
+          30.724989
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    103.878673,
+    30.608605,
+    104.051083,
+    30.726355
+  ],
+  "properties": {
+    "datetime": "2023-09-03T03:49:52.616000Z",
+    "platform": "sentinel-2a",
+    "constellation": "sentinel-2",
+    "instruments": [
+      "msi"
+    ],
+    "eo:cloud_cover": 0.87074,
+    "gsd": 10,
+    "proj:epsg": 32648,
+    "proj:shape": [
+      1290,
+      1640
+    ],
+    "proj:transform": [
+      10.0,
+      0.0,
+      392642.0278395305,
+      0.0,
+      -10.0,
+      3399661.1896178434
+    ],
+    "license": "Copernicus Sentinel Data Licence",
+    "title": "Sentinel-2 L2A 6-band stack over Chengdu AOI (2023-09-03)"
+  },
+  "links": [],
+  "assets": {
+    "b08_cog": {
+      "href": "b08_cog.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "data"
+      ],
+      "title": "B08 NIR COG generated in step 2 (EPSG:32648, 10 m)",
+      "raster:bands": [
+        {
+          "scale": 0.0001,
+          "nodata": 0,
+          "data_type": "uint16",
+          "spatial_resolution": 10
+        }
+      ]
+    },
+    "stack": {
+      "href": "../../../../数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "data"
+      ],
+      "title": "Sentinel-2 L2A 6-band stack (B02,B03,B04,B08,B11,B12)"
+    }
+  }
+}

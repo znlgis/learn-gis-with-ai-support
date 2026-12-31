@@ -1,0 +1,5 @@
+bandwidth_k,r2,aicc,rss,sig_const,sig_INC,sig_HOVAL,sig_PLUMB,sig_DISCBD,inc_coef_min,inc_coef_max,plumb_coef_min,plumb_coef_max,aicc_note
+8,0.9832,236.53,225.8,37,9,14,9,16,-6.79,3.28,-15.28,125.9,2-12 公式 n*log(RSS/n)+n*log(2π)+n(n+k)/(n-k-2)
+12,0.9521,301.65,643.6,43,9,11,0,10,-4.95,1.22,-8.04,21.02,2-12 公式 n*log(RSS/n)+n*log(2π)+n(n+k)/(n-k-2)
+20,0.8883,382.96,1501.0,49,10,11,0,6,-2.85,0.46,-2.39,5.73,2-12 公式 n*log(RSS/n)+n*log(2π)+n(n+k)/(n-k-2)
+30,0.831,505.73,2271.0,49,14,14,0,8,-1.9,0.1,-0.19,2.05,2-12 公式 n*log(RSS/n)+n*log(2π)+n(n+k)/(n-k-2)

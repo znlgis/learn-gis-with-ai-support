@@ -1,0 +1,4 @@
+threshold,new_hot,new_hot_pct,persistent_hot,persistent_hot_pct,diminishing,diminishing_pct,oscillating,oscillating_pct
+0.45,87584,8.41,174985,16.81,37165,3.57,24847,2.39
+0.5,87844,8.44,128485,12.34,33745,3.24,26484,2.54
+0.55,87406,8.39,88016,8.45,29857,2.87,27397,2.63

@@ -1,0 +1,7 @@
+﻿park_id,name,osm_id,issue_kind,injected_defect_answer_key,measured_evidence,is_valid_answer_key,is_valid_measured,match_answer_key,handling_in_repaired_file
+P01,凤凰山公园,492007818,geometry,self_intersection_bowtie,explain_validity 报 Self-intersection（蝴蝶结自交）,False,False,True,make_valid → MultiPolygon（305.6 ha，约为 clean 参考 150.3 ha 的两倍）；字段不可直接沿用，旗标复核
+P02,百仁城市文化公园,1122826854,geometry,hole_outside_shell,explain_validity 报 Hole lies outside shell（孔洞落在壳外约 110 km）,False,False,True,make_valid → MultiPolygon（壳 112.5 + 远距孔洞独立成面 67.2 = 179.8 ha）；旗标复核，不直接改字段
+P03,成都露天音乐公园,740880871,geometry,duplicate_vertex_spike,explain_validity 报 Ring Self-intersection（重复顶点/尖刺）,False,False,True,make_valid → GeometryCollection；提取面部件 → Polygon，重算 38.37 ha（字段 38.48 ha，-0.3%）
+P04,,837167065,attribute,missing_name,name 为空（osm_id=837167065）,True,True,True,用 parks_clean 同 osm_id 参考补 name=天府艺术公园
+P05,沙河东篱翠湖公园,837197360,attribute,negative_area,area_m2=-999.0 哨兵负值,True,True,True,按 EPSG:32648 重算面积 285109.4 m² 并替换哨兵值
+P22,塔子山公园,299412561,attribute,duplicate_osm_id,osm_id=299412561 与 P06 重复,True,True,True,删除重复记录 P22，保留 P06

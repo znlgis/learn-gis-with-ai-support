@@ -1,0 +1,7 @@
+seed,weights,variable,I,p,sim_mean,sim_std
+42,queen,CRIME,0.5002,0.001,-0.0241,0.0913
+42,queen,HOVAL,0.1801,0.03,-0.0263,0.0859
+7,queen,CRIME,0.5002,0.001,-0.0237,0.09
+7,queen,HOVAL,0.1801,0.048,-0.0224,0.0924
+123,queen,CRIME,0.5002,0.001,-0.0208,0.0936
+123,queen,HOVAL,0.1801,0.047,-0.0223,0.0924

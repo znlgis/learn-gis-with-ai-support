@@ -1,0 +1,27 @@
+{
+  "source": "数据/02_城市OSM/chengdu_osm.gpkg",
+  "crs": "EPSG:4326",
+  "osm_date": "2026-12-27",
+  "layer_counts": {
+    "roads": 7685,
+    "hospitals": 129,
+    "parks": 352,
+    "pois": 6942,
+    "water": 160,
+    "universities": 37,
+    "roads_major(geojson)": 2081
+  },
+  "roads_bounds_wgs84": [
+    103.975726,
+    30.606981,
+    104.13998,
+    30.755052
+  ],
+  "oneway": {
+    "yes": 2098,
+    "no": 83,
+    "null": 5504
+  },
+  "lanes_non_null": 768,
+  "parks_named": 135
+}

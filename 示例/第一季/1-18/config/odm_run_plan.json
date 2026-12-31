@@ -1,0 +1,49 @@
+{
+  "note": "1-18 ODM 最小命令与复现计划（环境前提，未在本机实跑；Docker/ODM 未安装）",
+  "preflight": {
+    "docker_check": "docker --version",
+    "images_count": 18,
+    "images_dir": "数据/06_点云与无人机/images/"
+  },
+  "command": "docker run --rm -v \"<abs>/数据/06_点云与无人机:/datasets/brighton\" opendronemap/odm:latest --project-path /datasets brighton --orthophoto-resolution 5 --dsm --dtm --feature-quality medium --pc-quality medium --max-concurrency 4",
+  "project_path": "/datasets",
+  "dataset_name": "brighton",
+  "mount": "数据/06_点云与无人机 -> /datasets/brighton",
+  "expected_outputs_if_success": [
+    "odm_orthophoto/odm_orthophoto.tif",
+    "odm_dem/dsm.tif",
+    "odm_dem/dtm.tif",
+    "odm_georeferencing/odm_georeferenced_model.laz",
+    "odm_texturing/odm_textured_model_geo.obj"
+  ],
+  "expected_photo_gps_bbox": {
+    "lat": [
+      46.8422816,
+      46.8430381
+    ],
+    "lon": [
+      -91.9945599,
+      -91.9934553
+    ]
+  },
+  "failure_checks": [
+    "照片数量不足/覆盖不足",
+    "弱纹理、运动模糊或过曝",
+    "无 GCP/RTK",
+    "内存不足（降低 max-concurrency）",
+    "中文/空格路径挂载失败"
+  ],
+  "downgrade_order": [
+    "核对照片覆盖与重叠",
+    "降低 --pc-quality 与 --feature-quality",
+    "不要先调高参数或把分辨率调到 1",
+    "改用 PDAL/LiDAR 与 DEM 对照作替代展示并注明非本次成果"
+  ],
+  "non_goals": [
+    "不承诺重建成功",
+    "不报未实测精度",
+    "不写已生成正射/DSM"
+  ],
+  "executed": false,
+  "preview_script": "ops/odm_plan.ps1"
+}

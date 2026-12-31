@@ -1,0 +1,66 @@
+{
+  "episode": "2-22",
+  "season": "第二季",
+  "title": "FastAPI/Node + PostGIS：空间 API 与安全",
+  "summary": "本机以 sqlite 内存库复现 SQL 注入对照（' OR '1'='1、DROP TABLE、UNION、通配符、超长串）、FastAPI Bearer 鉴权/CORS/参数校验 18 个 TestClient 用例与真实 OSM/USGS 空间查询，并产出 PostGIS SQL、Docker 绑定 127.0.0.1、Node/Express 限流示例与安全扫描；PostGIS 服务端与 Node 运行时未实跑。",
+  "kind": [
+    "api",
+    "sql",
+    "security",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-22/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/injection_tests.csv",
+    "outputs/api_test_results.csv",
+    "outputs/openapi.json",
+    "outputs/endpoint_data_stats.csv",
+    "outputs/endpoint_table.md",
+    "outputs/postgis_schema.sql",
+    "outputs/postgis_queries.sql",
+    "outputs/import_osm.ps1",
+    "outputs/postgis_preflight.md",
+    "outputs/docker-compose.yml",
+    "outputs/.env.example",
+    "outputs/node_express_example.js",
+    "outputs/security_checklist.md",
+    "outputs/security_scan.csv",
+    "outputs/security_scan.txt",
+    "outputs/injection_and_auth.png"
+  ],
+  "data_used": [
+    "数据/02_城市OSM/chengdu_osm.gpkg",
+    "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg",
+    "数据/许可/OSM_ODbL_notice.txt",
+    "数据/许可/USGS_earthquake_notice.txt",
+    "数据/README.md"
+  ],
+  "license": [
+    "© OpenStreetMap contributors（ODbL 1.0）",
+    "USGS 地震数据（公有领域；GitHub 镜像 MIT）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "fastapi 0.170+",
+    "httpx",
+    "geopandas",
+    "pyproj",
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "中文字体"
+  ],
+  "unverified_external": [
+    "PostGIS 服务端（Docker/PostgreSQL 未安装，建表/导入/EXPLAIN ANALYZE 未实跑）",
+    "Node/Express 运行时（未安装依赖，限流/helmet/CORS 代码仅作对照审查，未实跑）"
+  ],
+  "steps_covered": [
+    "步骤 1：注入对照（本机实测，sqlite 内存库模拟）",
+    "步骤 2：鉴权与 CORS（本机实测中间件逻辑，TestClient）",
+    "步骤 3：PostGIS 建表、导入与端点（需环境前提/预演）",
+    "步骤 4：Node/Express 对照与限流（要点，需环境前提）"
+  ],
+  "verified": true
+}

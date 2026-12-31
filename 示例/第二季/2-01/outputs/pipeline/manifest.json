@@ -1,0 +1,47 @@
+{
+  "config": "示例/第二季/2-01/pipeline/config.json",
+  "repo_root_relative": true,
+  "steps": {
+    "s2_clip": {
+      "status": "verified",
+      "output": "示例/第二季/2-01/outputs/pipeline/raw/s2_clip.tif",
+      "elapsed_s": 0.676,
+      "verified_at": "2026-12-31T04:01:01+08:00",
+      "verify_message": "800x600, EPSG:32648, bands=6, valid=100.00%",
+      "stats": {
+        "width": 800,
+        "height": 600,
+        "bands": 6,
+        "epsg": 32648,
+        "nodata": 0.0,
+        "dtype": "UInt16",
+        "size_bytes": 4041591,
+        "valid_ratio": 1.0,
+        "expected_width": 800,
+        "expected_height": 600
+      },
+      "last_verified_at": "2026-12-31T04:01:03+08:00"
+    },
+    "dem_wgs84": {
+      "status": "verified",
+      "output": "示例/第二季/2-01/outputs/pipeline/processed/dem_wgs84.tif",
+      "elapsed_s": 0.681,
+      "verified_at": "2026-12-31T04:01:03+08:00",
+      "verify_message": "1736x1185, EPSG:4326, valid=98.16%, min=483.623 m, max=544.787 m, mean=508.866 m",
+      "stats": {
+        "width": 1736,
+        "height": 1185,
+        "bands": 1,
+        "epsg": 4326,
+        "nodata": -9999.0,
+        "dtype": "Float32",
+        "size_bytes": 4110581,
+        "valid_ratio": 0.981648,
+        "min_m": 483.623,
+        "max_m": 544.787,
+        "mean_m": 508.866
+      }
+    }
+  },
+  "updated_at": "2026-12-31T04:01:03+08:00"
+}

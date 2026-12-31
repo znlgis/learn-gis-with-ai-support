@@ -1,0 +1,592 @@
+{
+  "episode": "2-24",
+  "title": "行业应用与移动 GIS：国土/规划/交通/环境/农业/灾害/文旅",
+  "generated_at": "2026-12-31T04:02:36",
+  "cases": [
+    {
+      "id": "C1",
+      "industry": "国土/规划",
+      "question": "2021 年研究区建成区像元占比多大，地形本底如何？",
+      "metric": "WorldCover 10 m 像元占比 / DEM 高程 / 坡度",
+      "value": "54.91%（建成区）；农田 11.16%；成都 DEM 均值 508.86 m；坡度 P95 5.26°",
+      "unit": "% / m / °",
+      "source_files": [
+        "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+        "数据/04_DEM与地形/dem_chengdu_30m.tif",
+        "数据/04_DEM与地形/slope_chengdu.tif",
+        "数据/04_DEM与地形/dem_dujiangyan_30m.tif"
+      ],
+      "limits": [
+        "WorldCover 仅 2021 一期，不能算扩张率",
+        "IO LULC 已弃用，不用于变化数字",
+        "建成区平均高程略低不等于“占用低地”的因果证据"
+      ],
+      "figure": "figures/01_landuse_dem.png"
+    },
+    {
+      "id": "C2",
+      "industry": "交通",
+      "question": "天府广场到川大望江的路网距离与直线距离差多少？路网连通吗？",
+      "metric": "节点/边/连通分量、最短路长度、绕行系数、1 km 生活圈",
+      "value": "路网 32431 节点、37199 边、1874.0 km、57 分量（最大 98.3%）；川大望江 4299.7 m / 直线 3491.1 m / 系数 1.23；春熙路 1852.1 m；火车北站 5068.1 m；天府广场 1 km POI 339（文案 341，差 2）、春熙路 415（文案 414，差 1）；3 km 医院 32（急诊 9）",
+      "unit": "m / 个",
+      "source_files": [
+        "数据/02_城市OSM/chengdu_osm.gpkg"
+      ],
+      "limits": [
+        "道路无单行/限速/转弯约束与实时路况：是长度最短路，不是最快路径",
+        "57 个碎块说明路网非天然全连通，做可达性前须清洗",
+        "WGS84 + haversine 口径，与投影路网结果可能略有差异"
+      ],
+      "figure": "figures/02_transport_network.png"
+    },
+    {
+      "id": "C3",
+      "industry": "环境",
+      "question": "2023 年成都年均夜光与单景热红外亮度温度的量级是多少？",
+      "metric": "VIIRS 2023 年均夜光 nW·cm⁻²·sr⁻¹；Landsat ST_B10 亮度温度 K（2023-04-15）",
+      "value": "夜光均值 75.29、P99 457.6、最大 2569.97（686,000 像元全有效）；ST_B10 均值 309.58 K（299.43–329.28 K）；DN 与 K 换算验证",
+      "unit": "nW·cm⁻²·sr⁻¹ / K",
+      "source_files": [
+        "数据/08_夜间灯光与热红外/chengdu_viirs_nightlight.tif",
+        "数据/08_夜间灯光与热红外/chengdu_landsat_st_b10.tif",
+        "数据/08_夜间灯光与热红外/chengdu_landsat_st_b10_dn.tif"
+      ],
+      "limits": [
+        "ST_B10 是亮度温度，不是地表温度 LST，也不是气温",
+        "夜光为 2023 年年均、原生约 500 m（120 m 展示网格为插值）",
+        "夜光均值不能直接等同于人口/GDP；两图范围与投影不同，不能做像元级对比"
+      ],
+      "figure": "figures/03_environment_nightlight.png"
+    },
+    {
+      "id": "C4",
+      "industry": "农业",
+      "question": "2019–2023 年成都 NDVI 年度均值与有效像元比例怎样？",
+      "metric": "年度 NDVI 有效像元均值、有效像元比例（NoData=-9999）",
+      "value": "2019 均值 0.387、有效 100.0%；2020 均值 0.330、有效 98.88%；2021 均值 0.368、有效 96.94%；2022 均值 0.342、有效 100.0%；2023 均值 0.406、有效 92.69%",
+      "unit": "NDVI 无量纲 / %",
+      "source_files": [
+        "数据/03_遥感影像/ndvi_2019_103.92.tif",
+        "数据/03_遥感影像/ndvi_2020_103.92.tif",
+        "数据/03_遥感影像/ndvi_2021_103.92.tif",
+        "数据/03_遥感影像/ndvi_2022_103.92.tif",
+        "数据/03_遥感影像/ndvi_2023_103.92.tif"
+      ],
+      "limits": [
+        "单景年度值，成像日期 7–9 月不同、物候不一致",
+        "已按 SCL 去云（0/1/3/8/9/10 置 -9999），仍受残余云影响",
+        "有效像元 100% 不代表质量最高；不能直接当严格变化检测、不能推产量或播种面积"
+      ],
+      "figure": "figures/04_agriculture_ndvi.png"
+    },
+    {
+      "id": "C5",
+      "industry": "灾害",
+      "question": "2015–2024 M≥4.5 地震目录在四川框、成都周边 200 km 框与主城框各有多少条？",
+      "metric": "空间框内地震条数、震级/深度、最大事件（目录仅作教学）",
+      "value": "中国框 4163；四川框 286（最大 M7.3，2021-05-21 Southern Qinghai，落在矩形内但实为青海玛多）；成都周边 200 km 框 76；主城框 0",
+      "unit": "条",
+      "source_files": [
+        "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg"
+      ],
+      "limits": [
+        "四川框是经纬度矩形，不等于行政区划",
+        "M≥4.5 目录不完整记录小震，0 条≠无风险；2024 年仅到镜像抓取时点 141 条",
+        "无滑坡/泥石流灾损、活动断层、场地条件：不能做灾害风险评估或预警"
+      ],
+      "figure": "figures/05_disaster_earthquakes.png"
+    },
+    {
+      "id": "C6",
+      "industry": "文旅",
+      "question": "成都的 POI 里旅游类有什么、春熙路 1 km 内 POI 有多少？公园与大学规模如何？",
+      "metric": "POI/tourism 计数、春熙路 1 km POI 分类、公园与大学面积 Top3",
+      "value": "POI 6942（amenity 空 2546、shop 空 4789）；tourism：hotel 219、artwork 50、attraction 40、hostel 36、museum 14…；公园 352（命名 135），前三凤凰山 1.503 / 百仁 1.126 / 成都露天音乐公园 0.385 km²；大学 37，前三 1.62/1.42/1.40 km²；春熙路 1 km POI 415（restaurant 74 / cafe 44 / clothes 40 / hotel 24）",
+      "unit": "个 / km²",
+      "source_files": [
+        "数据/02_城市OSM/chengdu_osm.gpkg"
+      ],
+      "limits": [
+        "OSM 覆盖率不均、标签质量不一、大量无名称（amenity 空 2546）",
+        "POI 数量不能当游客量、商业营收或“文旅吸引力强”的证据",
+        "公园/大学面积来自 OSM 面，不是官方统计口径；春熙路分类计数与文案略有差异（参考点与标签口径）"
+      ],
+      "figure": "figures/06_tourism_poi.png"
+    },
+    {
+      "id": "C7",
+      "industry": "移动 GIS",
+      "question": "NGS 控制点的坐标基准、高程基准与等级如何？外业点到图层如何闭环？",
+      "metric": "控制点数量/范围/基准/高程字段/等级分布；RTK 点 CSV→EPSG:26918 GeoPackage",
+      "value": "681 点，EPSG:4326，范围 lon −77.07957～−76.96、lat 38.86028～38.93944（华盛顿特区）；水平基准全 NAD 83；垂直基准 NAVD 88 648、空 33；elev_m 非空 648（−25.058～181.3 m）；ellipsoid_height_m 34；geoid_height_m 681（GEOID18）；county DC 605/Arlington 72/Prince Georges 3/Alexandria 1；pos_order 2 等 159、3 等 128、1 等 7、空 387；vert_order 1 等 248、2 等 83、3 等 12、空 338",
+      "unit": "个 / m / 等级",
+      "source_files": [
+        "数据/07_测量控制点/control_points.gpkg"
+      ],
+      "limits": [
+        "NGS 控制点在华盛顿特区（NAD83/NAVD88/NAD83 UTM 18N），非成都、非 CGCS2000",
+        "elev_m 是 NAVD88 正高，不是椭球高；ellipsoid_height_m 另有字段",
+        "经纬度不是 Web 墨卡托 EPSG:3857；轴序 lat/lon 勿对调；手机 GPS 米级精度不能冒充 RTK 厘米级"
+      ],
+      "figure": "figures/07_mobile_ngs.png"
+    }
+  ],
+  "landuse_planning": {
+    "worldcover_share_pct": {
+      "10": 25.56,
+      "30": 4.44,
+      "40": 11.16,
+      "50": 54.91,
+      "60": 3.5,
+      "80": 0.43
+    },
+    "worldcover_names": {
+      "10": "树木",
+      "30": "草地",
+      "40": "农田",
+      "50": "建成区",
+      "60": "裸地",
+      "80": "水体"
+    },
+    "dem_chengdu": {
+      "width": 1640,
+      "height": 1290,
+      "nodata": -9999.0,
+      "valid": 2115600,
+      "total": 2115600,
+      "min": 483.3638916015625,
+      "max": 544.957763671875,
+      "mean": 508.863598358463,
+      "p50": 507.56085205078125,
+      "p90": 522.4821166992188,
+      "p95": 527.0,
+      "p99": 532.9914556884765
+    },
+    "slope_chengdu": {
+      "width": 1640,
+      "height": 1290,
+      "nodata": -9999.0,
+      "valid": 2115600,
+      "total": 2115600,
+      "min": 0.0,
+      "max": 24.706457138061523,
+      "mean": 2.41234428923058,
+      "p50": 2.1243115663528442,
+      "p90": 4.300113248825073,
+      "p95": 5.264716672897328,
+      "p99": 7.584809970855713
+    },
+    "dem_dujiangyan": {
+      "width": 1550,
+      "height": 1463,
+      "nodata": -9999.0,
+      "valid": 2267650,
+      "total": 2267650,
+      "min": 839.50537109375,
+      "max": 2862.284912109375,
+      "mean": 1539.3121275365959,
+      "p50": 1487.4736938476562,
+      "p90": 2068.0794921875004,
+      "p95": 2232.010375976562,
+      "p99": 2475.80396484375
+    },
+    "mean_dem_by_class_m": {
+      "10": 512.0,
+      "30": 510.9,
+      "40": 512.2,
+      "50": 506.6,
+      "60": 508.9,
+      "80": 507.1
+    }
+  },
+  "transport": {
+    "graph": {
+      "nodes": 32431,
+      "undirected_edges": 37199,
+      "total_length_km": 1874.0,
+      "components": 57,
+      "largest_component_nodes": 31869,
+      "largest_component_share_pct": 98.3,
+      "method": "折点 6 位小数 + haversine；MultiGraph 保留并行边；最短路用每对节点最短边的简单图"
+    },
+    "shortest_paths": [
+      {
+        "destination": "川大望江",
+        "dest_lon": 104.083667,
+        "dest_lat": 30.630073,
+        "network_m": 4299.7,
+        "straight_m": 3491.1,
+        "detour_ratio": 1.23,
+        "segments": 86
+      },
+      {
+        "destination": "春熙路",
+        "dest_lon": 104.080976,
+        "dest_lat": 30.655678,
+        "network_m": 1852.1,
+        "straight_m": 1473.7,
+        "detour_ratio": 1.26,
+        "segments": 43
+      },
+      {
+        "destination": "火车北站",
+        "dest_lon": 104.072,
+        "dest_lat": 30.697,
+        "network_m": 5068.1,
+        "straight_m": 4444.3,
+        "detour_ratio": 1.14,
+        "segments": 71
+      }
+    ],
+    "tianfu_1km_poi": 339,
+    "chunxi_1km_poi": 415,
+    "tianfu_3km_hospitals": 32,
+    "tianfu_3km_emergency_yes": 9,
+    "total_emergency_yes": 16,
+    "chunxi_1km_category_counts": {
+      "restaurant": 74,
+      "cafe": 44,
+      "clothes": 40,
+      "hotel": 24
+    },
+    "reference_points": {
+      "tianfu_plaza": [
+        104.0657,
+        30.6574
+      ],
+      "chunxi": [
+        104.080976,
+        30.655678
+      ],
+      "train_north_station": [
+        104.072,
+        30.697
+      ],
+      "sichuan_univ_wangjiang_node": [
+        104.083667,
+        30.630073
+      ]
+    },
+    "straight_distances_m": {
+      "川大望江": 3491.1,
+      "春熙路": 1473.7,
+      "火车北站": 4444.3
+    }
+  },
+  "environment": {
+    "nightlight_2023": {
+      "width": 1000,
+      "height": 686,
+      "nodata": -9999.0,
+      "valid": 686000,
+      "total": 686000,
+      "min": 0.0,
+      "max": 2569.965087890625,
+      "mean": 75.28691851768937,
+      "p50": 30.0,
+      "p90": 238.07443847656248,
+      "p95": 320.5995834350584,
+      "p99": 457.58493316650396
+    },
+    "st_b10_bt_k": {
+      "width": 1000,
+      "height": 1000,
+      "nodata": -9999.0,
+      "valid": 1000000,
+      "total": 1000000,
+      "min": 299.4268493652344,
+      "max": 329.28472900390625,
+      "mean": 309.58224813916013,
+      "p50": 309.2914733886719,
+      "p90": 313.19610595703125,
+      "p95": 314.69987030029296,
+      "p99": 317.8493347167969
+    },
+    "st_b10_dn": {
+      "min": 43982.0,
+      "max": 52794.0,
+      "mean": 46981.073748,
+      "nodata": 0.0
+    },
+    "dn_to_k_formula": "K = DN * 0.00341802 + 149",
+    "dn_converted_k": {
+      "min": 299.33,
+      "max": 329.45
+    },
+    "notes": [
+      "ST_B10 为亮度温度，非 LST/气温",
+      "夜光 2023 年均、原生约 500 m，120 m 展示网格为插值"
+    ]
+  },
+  "agriculture_ndvi": {
+    "years": [
+      {
+        "year": 2019,
+        "width": 1159,
+        "height": 1008,
+        "nodata": -9999.0,
+        "mean_valid": 0.387,
+        "valid_ratio_pct": 100.0,
+        "invalid_pixels": 0,
+        "p10": 0.085,
+        "p90": 0.727
+      },
+      {
+        "year": 2020,
+        "width": 1159,
+        "height": 1008,
+        "nodata": -9999.0,
+        "mean_valid": 0.33,
+        "valid_ratio_pct": 98.88,
+        "invalid_pixels": 13084,
+        "p10": 0.081,
+        "p90": 0.635
+      },
+      {
+        "year": 2021,
+        "width": 1159,
+        "height": 1008,
+        "nodata": -9999.0,
+        "mean_valid": 0.368,
+        "valid_ratio_pct": 96.94,
+        "invalid_pixels": 35764,
+        "p10": 0.086,
+        "p90": 0.7
+      },
+      {
+        "year": 2022,
+        "width": 1159,
+        "height": 1008,
+        "nodata": -9999.0,
+        "mean_valid": 0.342,
+        "valid_ratio_pct": 100.0,
+        "invalid_pixels": 0,
+        "p10": 0.112,
+        "p90": 0.617
+      },
+      {
+        "year": 2023,
+        "width": 1159,
+        "height": 1008,
+        "nodata": -9999.0,
+        "mean_valid": 0.406,
+        "valid_ratio_pct": 92.69,
+        "invalid_pixels": 85348,
+        "p10": 0.091,
+        "p90": 0.749
+      }
+    ],
+    "note": "NoData=-9999，仅对有效像元求均值；单景年度值，成像日期不同、受物候与残余云影响"
+  },
+  "disaster_earthquake": {
+    "catalog": {
+      "records": 66453,
+      "mag_min": 4.5,
+      "mag_max": 8.3,
+      "mag_mean": 4.8,
+      "depth_median_km": 14.29,
+      "depth_max_km": 683.36
+    },
+    "box_definitions": {
+      "china": [
+        73,
+        18,
+        135,
+        54
+      ],
+      "sichuan": [
+        97,
+        26,
+        109,
+        35
+      ],
+      "chengdu200": [
+        102.0,
+        29.0,
+        105.8,
+        32.4
+      ],
+      "chengdu_core": [
+        104.0,
+        30.5,
+        104.2,
+        30.8
+      ]
+    },
+    "box_counts": {
+      "china": 4163,
+      "sichuan": 286,
+      "chengdu200": 76,
+      "chengdu_core": 0
+    },
+    "sichuan_box_top3": [
+      {
+        "time_utc": "2021-05-21T18:04:13Z",
+        "mag": 7.3,
+        "place": "Southern Qinghai, China",
+        "lat": 34.6,
+        "lon": 98.25,
+        "depth_km": 10.0
+      },
+      {
+        "time_utc": "2022-09-05T04:52:19Z",
+        "mag": 6.6,
+        "place": "44 km SE of Kangding, China",
+        "lat": 29.68,
+        "lon": 102.24,
+        "depth_km": 12.0
+      },
+      {
+        "time_utc": "2017-08-08T13:19:49Z",
+        "mag": 6.5,
+        "place": "168 km SW of Mawu, China",
+        "lat": 33.19,
+        "lon": 103.86,
+        "depth_km": 9.0
+      }
+    ],
+    "note": "矩形≠行政区；M≥4.5 目录不完整；2024 年仅到抓取时点 141 条；主城框 0 条≠无风险"
+  },
+  "tourism": {
+    "pois_total": 6942,
+    "tourism_top10": {
+      "hotel": 219,
+      "artwork": 50,
+      "attraction": 40,
+      "hostel": 36,
+      "museum": 14,
+      "viewpoint": 10,
+      "apartment": 9,
+      "information": 9,
+      "guest_house": 6,
+      "gallery": 6
+    },
+    "amenity_null": 2546,
+    "shop_null": 4789,
+    "parks_total": 352,
+    "parks_named": 135,
+    "parks_top3": [
+      {
+        "name": "凤凰山公园",
+        "area_km2": 1.503
+      },
+      {
+        "name": "百仁城市文化公园",
+        "area_km2": 1.126
+      },
+      {
+        "name": "成都露天音乐公园",
+        "area_km2": 0.385
+      }
+    ],
+    "universities_total": 37,
+    "universities_top3": [
+      {
+        "name": "西南交通大学（犀浦校区）",
+        "area_km2": 1.624
+      },
+      {
+        "name": "四川大学（望江校区）",
+        "area_km2": 1.415
+      },
+      {
+        "name": "成都理工大学",
+        "area_km2": 1.399
+      }
+    ],
+    "chunxi_1km_poi": 415,
+    "chunxi_1km_category_counts": {
+      "restaurant": 74,
+      "cafe": 44,
+      "clothes": 40,
+      "hotel": 24
+    },
+    "tianfu_1km_poi": 339
+  },
+  "mobile_gis": {
+    "control_points": 681,
+    "crs": "EPSG:4326",
+    "bounds": [
+      -77.07957,
+      38.86028,
+      -76.96,
+      38.93944
+    ],
+    "horizontal_datum": {
+      "NAD 83": 681
+    },
+    "vertical_datum": {
+      "NAVD 88": 648,
+      "nan": 33
+    },
+    "county": {
+      "DISTRICT OF COLUMBIA": 605,
+      "ARLINGTON": 72,
+      "PRINCE GEORGES": 3,
+      "C OF ALEXANDRIA": 1
+    },
+    "pos_order": {
+      "nan": 387,
+      "2": 159,
+      "3": 128,
+      "1": 7
+    },
+    "vert_order": {
+      "nan": 338,
+      "1": 248,
+      "2": 83,
+      "3": 12
+    },
+    "elev_m_nonnull": 648,
+    "elev_m_min": -25.058,
+    "elev_m_max": 181.3,
+    "ellipsoid_height_m_nonnull": 34,
+    "geoid_height_m_nonnull": 681,
+    "geoid_height_m_min": -32.254,
+    "geoid_height_m_max": -31.964,
+    "geoid_height_m_mean": -32.09,
+    "geoid_model": "GEOID18",
+    "utm": "NAD83 UTM 18N (EPSG:26918)",
+    "note": "华盛顿特区，NAD83/NAVD88，非成都、非 CGCS2000；elev_m 为正高"
+  },
+  "limitations": {
+    "C1": [
+      "WorldCover 仅 2021 一期，不能算扩张率",
+      "IO LULC 已弃用，不用于变化数字",
+      "建成区平均高程略低不等于“占用低地”的因果证据"
+    ],
+    "C2": [
+      "道路无单行/限速/转弯约束与实时路况：是长度最短路，不是最快路径",
+      "57 个碎块说明路网非天然全连通，做可达性前须清洗",
+      "WGS84 + haversine 口径，与投影路网结果可能略有差异"
+    ],
+    "C3": [
+      "ST_B10 是亮度温度，不是地表温度 LST，也不是气温",
+      "夜光为 2023 年年均、原生约 500 m（120 m 展示网格为插值）",
+      "夜光均值不能直接等同于人口/GDP；两图范围与投影不同，不能做像元级对比"
+    ],
+    "C4": [
+      "单景年度值，成像日期 7–9 月不同、物候不一致",
+      "已按 SCL 去云（0/1/3/8/9/10 置 -9999），仍受残余云影响",
+      "有效像元 100% 不代表质量最高；不能直接当严格变化检测、不能推产量或播种面积"
+    ],
+    "C5": [
+      "四川框是经纬度矩形，不等于行政区划",
+      "M≥4.5 目录不完整记录小震，0 条≠无风险；2024 年仅到镜像抓取时点 141 条",
+      "无滑坡/泥石流灾损、活动断层、场地条件：不能做灾害风险评估或预警"
+    ],
+    "C6": [
+      "OSM 覆盖率不均、标签质量不一、大量无名称（amenity 空 2546）",
+      "POI 数量不能当游客量、商业营收或“文旅吸引力强”的证据",
+      "公园/大学面积来自 OSM 面，不是官方统计口径；春熙路分类计数与文案略有差异（参考点与标签口径）"
+    ],
+    "C7": [
+      "NGS 控制点在华盛顿特区（NAD83/NAVD88/NAD83 UTM 18N），非成都、非 CGCS2000",
+      "elev_m 是 NAVD88 正高，不是椭球高；ellipsoid_height_m 另有字段",
+      "经纬度不是 Web 墨卡托 EPSG:3857；轴序 lat/lon 勿对调；手机 GPS 米级精度不能冒充 RTK 厘米级"
+    ]
+  },
+  "checks_passed": 38,
+  "elapsed_sec": 7.11
+}

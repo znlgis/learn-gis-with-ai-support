@@ -1,0 +1,5 @@
+factor,factor_zh,weight_eigen,weight_geo
+slope,坡度,0.4768,0.4792
+road,道路,0.174,0.1722
+water,水体,0.0795,0.0791
+landcover,土地覆盖,0.2696,0.2695

@@ -1,0 +1,56 @@
+{
+  "episode": "2-07",
+  "season": "第二季",
+  "title": "LISA 与热点：哪里真的“高-高”？",
+  "summary": "自写 queen/rook 邻接、全局与局部 Moran's I（999 次置换）、Bonferroni/BH-FDR 校正、Gi* 对照与 Welch 分组检验，输出 LISA 地图、散点图、校正图与 49 街区 p 值表；结论限定为探索性热点，不作真实位置图与因果推断。",
+  "kind": [
+    "spatial-stats",
+    "map",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-07/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/lisa_results.csv",
+    "outputs/lisa_map.png",
+    "outputs/lisa_scatter.png",
+    "outputs/correction_comparison.csv",
+    "outputs/correction_and_permutation.png",
+    "outputs/group_compare.csv",
+    "outputs/group_compare.png",
+    "outputs/gi_star_results.csv",
+    "outputs/rook_compare.csv",
+    "outputs/seed_sensitivity.csv"
+  ],
+  "data_used": [
+    "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+    "数据/许可/GeoDa_Columbus_notice.txt",
+    "数据/09_社会经济统计/README.md"
+  ],
+  "license": [
+    "GeoDa Data & Lab · Anselin (1988) Columbus 教学数据（教学研究免费使用，公开署名）",
+    "数据/LICENSE 见 数据/许可/GeoDa_Columbus_notice.txt"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "geopandas 1.2+",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "中文字体"
+  ],
+  "unverified_external": [
+    "esda G_Local（未安装，Gi* 由自写置换等价实现替代；参考 API 调用未实跑）",
+    "libpysal（未安装，邻接与行标准化由自写实现替代）"
+  ],
+  "steps_covered": [
+    "步骤 1：读取数据并构造 queen 权重",
+    "步骤 2：计算 LISA、999 次置换与四象限",
+    "步骤 3：多重比较校正",
+    "步骤 4：分组描述与边界",
+    "步骤 5：Getis-Ord Gi*（实现/对照，需预演）",
+    "步骤 6（选做）：换 rook 权重与随机置换小实验"
+  ],
+  "verified": true
+}

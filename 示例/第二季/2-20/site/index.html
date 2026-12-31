@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2-20 成都公园 · MapLibre 矢量瓦片最小页</title>
+  <link rel="stylesheet" href="vendor/maplibre-gl.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; font-family: "Microsoft YaHei", "Segoe UI", sans-serif; color: #0f172a; }
+    #map { position: absolute; inset: 0; background: #eef4f1; }
+    .panel {
+      position: absolute; top: 14px; left: 14px; z-index: 5; width: 330px;
+      background: rgba(255,255,255,.94); border: 1px solid #cbd5e1; border-radius: 12px;
+      padding: 14px 15px; box-shadow: 0 8px 24px rgba(15,23,42,.14);
+    }
+    .panel h1 { margin: 0 0 4px; font-size: 17px; line-height: 1.35; }
+    .panel p { margin: 4px 0; font-size: 12px; color: #475569; line-height: 1.55; }
+    .btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    button {
+      border: 1px solid #94a3b8; background: #fff; border-radius: 8px; padding: 6px 10px;
+      font-size: 12px; cursor: pointer; color: #0f172a;
+    }
+    button.active { background: #0f766e; border-color: #0f766e; color: #fff; }
+    #status { margin-top: 10px; font-size: 12px; color: #0f766e; min-height: 18px; }
+    .legend { position: absolute; left: 14px; bottom: 34px; z-index: 5; background: rgba(255,255,255,.94);
+      border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; font-size: 12px; line-height: 1.8; }
+    .sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; border: 1px solid #166534; }
+    .footer { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; background: rgba(15,23,42,.82); color: #e2e8f0;
+      font-size: 11px; padding: 6px 12px; }
+    .maplibregl-ctrl-attrib { font-size: 10px; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div class="panel">
+    <h1>成都公园 · MapLibre 矢量瓦片页</h1>
+    <p>数据：© OpenStreetMap contributors（ODbL 1.0，取于 2026-12-27）。“公园面积三档”为数据驱动样式，MVT 与 GeoJSON 两种加载方式可切换。</p>
+    <div class="btns">
+      <button id="btn-geojson" class="active">GeoJSON（352 面）</button>
+      <button id="btn-mvt">MVT 瓦片（z10–14，实验）</button>
+      <button id="btn-hosp">医院（129 面）</button>
+    </div>
+    <div id="status">正在加载瓦片…</div>
+  </div>
+  <div class="legend">
+    <div><span class="sw" style="background:#cfe8c9"></span>&lt; 1 万 m²（小游园）</div>
+    <div><span class="sw" style="background:#7fc97f"></span>1 万 – 100 万 m²</div>
+    <div><span class="sw" style="background:#2f8f4e"></span>≥ 100 万 m²（如凤凰山公园）</div>
+    <div><span class="sw" style="background:#f59e0b;border-color:#b45309"></span>医院（可切换）</div>
+  </div>
+  <div class="footer">© OpenStreetMap contributors · ODbL 1.0 · 取于 2026-12-27 ｜ 教学示例：本地自建样式，无 token、无第三方底图 ｜ MapLibre GL JS 5.9.0（本地 vendor/）</div>
+  <script src="vendor/maplibre-gl.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const initialMode = params.get("mode") === "mvt" ? "mvt" : "geojson";
+    const map = new maplibregl.Map({
+      container: "map",
+      center: [104.065, 30.665],
+      zoom: 12.2,
+      minZoom: 10,
+      maxZoom: 16,
+      attributionControl: false,
+      style: {
+        version: 8,
+        sources: {
+          "parks-mvt": {
+            type: "vector",
+            tiles: [new URL("tiles/parks.mvt/{z}/{x}/{y}.pbf", location.href).href],
+            minzoom: 10, maxzoom: 14,
+            attribution: "© OpenStreetMap contributors (ODbL 1.0)"
+          },
+          "parks-geojson": {
+            type: "geojson",
+            data: new URL("data/parks.geojson", location.href).href,
+            attribution: "© OpenStreetMap contributors (ODbL 1.0)"
+          },
+          "hospitals-geojson": {
+            type: "geojson",
+            data: new URL("data/hospitals.geojson", location.href).href
+          }
+        },
+        layers: [
+          { id: "bg", type: "background", paint: { "background-color": "#eef4f1" } },
+          {
+            id: "parks-mvt-fill", type: "fill", source: "parks-mvt", "source-layer": "parks",
+            layout: { visibility: initialMode === "mvt" ? "visible" : "none" },
+            paint: {
+              "fill-color": ["step", ["to-number", ["get", "area_m2"]], "#cfe8c9", 10000, "#7fc97f", 1000000, "#2f8f4e"],
+              "fill-opacity": 0.78,
+              "fill-outline-color": "#2f6f3f"
+            }
+          },
+          {
+            id: "parks-geojson-fill", type: "fill", source: "parks-geojson",
+            layout: { visibility: initialMode === "geojson" ? "visible" : "none" },
+            paint: {
+              "fill-color": ["step", ["to-number", ["get", "area_m2"]], "#cfe8c9", 10000, "#7fc97f", 1000000, "#2f8f4e"],
+              "fill-opacity": 0.78,
+              "fill-outline-color": "#2f6f3f"
+            }
+          },
+          {
+            id: "hospitals-fill", type: "fill", source: "hospitals-geojson",
+            layout: { visibility: "none" },
+            paint: { "fill-color": "#f59e0b", "fill-outline-color": "#b45309", "fill-opacity": 0.85 }
+          }
+        ]
+      }
+    });
+    window.__map = map;
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    const status = document.getElementById("status");
+    const btnMvt = document.getElementById("btn-mvt");
+    const btnGeo = document.getElementById("btn-geojson");
+    const btnHosp = document.getElementById("btn-hosp");
+    let hospOn = false;
+    function setMode(mode) {
+      const mvt = mode === "mvt";
+      map.setLayoutProperty("parks-mvt-fill", "visibility", mvt ? "visible" : "none");
+      map.setLayoutProperty("parks-geojson-fill", "visibility", mvt ? "none" : "visible");
+      btnMvt.classList.toggle("active", mvt);
+      btnGeo.classList.toggle("active", !mvt);
+      status.textContent = mvt ? "MVT 瓦片源：tiles/parks.mvt/{z}/{x}/{y}.pbf（source-layer=parks）；若空白请切回 GeoJSON（headless 下 MVT 瓦片加载不稳定）"
+                               : "GeoJSON 源：data/parks.geojson（352 个面）";
+    }
+    btnMvt.onclick = () => setMode("mvt");
+    btnGeo.onclick = () => setMode("geojson");
+    btnHosp.onclick = () => {
+      hospOn = !hospOn;
+      map.setLayoutProperty("hospitals-fill", "visibility", hospOn ? "visible" : "none");
+      btnHosp.classList.toggle("active", hospOn);
+    };
+    map.on("error", (e) => {
+      console.error("MapLibre error", e && e.error ? e.error.message : e);
+      status.textContent = "瓦片/数据加载出错，请确认通过本地 HTTP 服务打开页面：" + (e && e.error ? e.error.message : "");
+    });
+    map.on("load", () => {
+      setMode(initialMode);
+      status.textContent += " · 已加载 " + map.getStyle().layers.length + " 个图层";
+    });
+    map.on("idle", () => {
+      if (!window.__ready && map.loaded() && map.isStyleLoaded()) {
+        window.__ready = true;
+        document.title = "READY 2-20 MapLibre";
+        status.textContent += " · 渲染完成";
+      }
+    });
+    setTimeout(() => { if (!window.__ready) status.textContent = status.textContent + " · 仍在渲染（请检查 HTTP 服务与 vendor 资源）"; }, 25000);
+  </script>
+</body>
+</html>

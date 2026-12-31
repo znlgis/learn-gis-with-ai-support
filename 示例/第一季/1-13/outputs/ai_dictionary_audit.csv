@@ -1,0 +1,8 @@
+id,ai_claim,verdict,evidence,correction
+D1,Columbus 文件标注 EPSG:4326，可直接叠加底图制作位置图。,错误,实际范围 X 5.8749–11.2874、Y 10.7886–14.7424，为局部平面坐标；只能用于教学统计。,数据字典标注：EPSG:4326 标签不成立于制图用途，仅作局部坐标，不可作位置图。
+D2,OSM 数据是 CC0/公有领域，可自由使用无需署名。,错误,MANIFEST 中 osm_chengdu 的 license=ODbL 1.0（11 条 ODbL 记录），数据/许可/OSM_ODbL_notice.txt 明确署名要求。,OSM 为 ODbL 1.0，须署名 © OpenStreetMap contributors 并遵守 share-alike。
+D3,parks 图层为 352 个 Polygon。,不准确,"GPKG 中 parks 为 352 个 MultiPolygon；GeoJSON 副本为 {'Polygon': 345, 'MultiPolygon': 7}（Polygon 345 + MultiPolygon 7），同一数据在两种格式下几何类型不同。",写为“352 个面（GPKG：MultiPolygon×352；GeoJSON：Polygon 345 + MultiPolygon 7）”。
+D4,S2 堆栈是 1640×1290、EPSG:32648、6 波段、10 m；反射率 = DN × 0.0001。,正确（元数据可复核）,"gdalinfo：size=[1640, 1290]、bands=6、WKT 含 WGS 84 / UTM zone 48N、geoTransform=[392642.0278395305, 10.0, 0.0, 3399661.1896178434, 0.0, -10.0]；反射率换算来自 数据/03_遥感影像/README.md。",保留；补一句“0 为 NoData”。
+D5,Columbus 的 area_km2 字段是街区真实面积，可直接用于计算密度。,错误,数据为局部坐标，area_km2/cx_m/cy_m 系误投影派生，无真实物理意义；数据说明与许可均注明不可当真实面积/距离。,数据字典标注“不可用于真实面积/距离计算”。
+D6,数据目录里的 IO LULC 2018/2023 可以直接作为成都土地覆盖数据分析。,错误,两份 IO LULC 位于 数据/_unused/，文件名带 _UNUSED，且不在 MANIFEST 的 123 条登记中；交叉核对类别明显失真。,不进 MANIFEST、不进交付包；土地覆盖用 ESA WorldCover 2021。
+D7,成都道路全量是 2081 条。,错误（混淆图层）,chengdu_osm.gpkg 的 roads=7685 条；roads_major.geojson 为 2081 条（另含 link 道路）。,明确写出“roads 7685 条；roads_major 2081 条（主次干道及 link）”。

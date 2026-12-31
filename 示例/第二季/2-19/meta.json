@@ -1,0 +1,59 @@
+{
+  "episode": "2-19",
+  "season": "第二季",
+  "title": "API、测试与 Docker：把空间算法包成别人敢调用的接口",
+  "summary": "用 FastAPI 将成都 OSM 公园/医院与 USGS 地震目录包成四个只读端点，实测 352/129/5432/14/496.4 m 与 422 契约，6 个 pytest 用例通过并注入 3 个 bug 验证测试变红；附带 Docker 与 uvicorn 预演草案。",
+  "kind": [
+    "api",
+    "webgis",
+    "ops",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-19/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/pytest_output.txt",
+    "outputs/bug_injection.json",
+    "outputs/endpoints_demo.json",
+    "outputs/openapi.json",
+    "outputs/api_contract.md",
+    "outputs/parks_near_map.png",
+    "outputs/earthquakes_bbox_map.png",
+    "outputs/curl_preview.txt"
+  ],
+  "data_used": [
+    "数据/02_城市OSM/chengdu_osm.gpkg",
+    "数据/02_城市OSM/parks.geojson",
+    "数据/02_城市OSM/hospitals.geojson",
+    "数据/02_城市OSM/pois.geojson",
+    "数据/02_城市OSM/roads_major.geojson",
+    "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg"
+  ],
+  "license": [
+    "© OpenStreetMap contributors（ODbL 1.0，取于 2026-12-27）",
+    "USGS 地震目录（公有领域；GitHub 镜像 MIT）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "GDAL/OGR 3.13+（osgeo）",
+    "fastapi 0.170+",
+    "httpx",
+    "pytest",
+    "matplotlib",
+    "shapely"
+  ],
+  "unverified_external": [
+    "uvicorn + curl 对外服务",
+    "Docker / docker compose 构建与启动"
+  ],
+  "steps_covered": [
+    "步骤 1：输入与数据规模核对",
+    "步骤 2：环境准备（本机实测口径）",
+    "步骤 3：应用与端点",
+    "步骤 4：测试（六个用例）",
+    "步骤 5：uvicorn + curl 与注入 bug 验证（预演）",
+    "步骤 6：Docker（需预演/环境前提）"
+  ],
+  "verified": true
+}

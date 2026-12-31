@@ -1,0 +1,308 @@
+{
+  "episode": "1-08",
+  "title": "DEM 能做什么？从坡度到流域：把每一格高程算成地形结论",
+  "status": "ok",
+  "steps_verified_locally": [
+    "步骤 1：读取两份 DEM 与坡度、山影元数据",
+    "步骤 2：查看抽样点",
+    "步骤 3：用 gdaldem 复现坡度与山体阴影",
+    "步骤 4（本机实测参考）：填洼前后对比",
+    "步骤 5（本机实测参考）：D8 汇流与边界出口流域"
+  ],
+  "steps_environment_only": [
+    "步骤 6（需预演 / 环境前提）：WhiteboxTools 流域提取（未在本机实跑；提供 whitebox_environment.json 与 pipeline/whitebox_reference.py）"
+  ],
+  "dem_statistics": {
+    "dem_dujiangyan_30m": {
+      "file": "数据/04_DEM与地形/dem_dujiangyan_30m.tif",
+      "width": 1550,
+      "height": 1463,
+      "dtype": "Float32",
+      "pixel_size": [
+        10.0,
+        -10.0
+      ],
+      "statistics": {
+        "min": 839.505,
+        "max": 2862.285,
+        "mean": 1539.312,
+        "std": 364.343,
+        "median": 1487.474,
+        "valid_pixels": 2267650,
+        "total_pixels": 2267650,
+        "valid_percent": 100.0
+      }
+    },
+    "slope_dujiangyan": {
+      "file": "数据/04_DEM与地形/slope_dujiangyan.tif",
+      "width": 1550,
+      "height": 1463,
+      "dtype": "Float32",
+      "pixel_size": [
+        10.0,
+        -10.0
+      ],
+      "statistics": {
+        "min": 0.0,
+        "max": 84.872,
+        "mean": 27.809,
+        "std": 11.419,
+        "median": 27.245,
+        "valid_pixels": 2267650,
+        "total_pixels": 2267650,
+        "valid_percent": 100.0
+      }
+    },
+    "dem_chengdu_30m": {
+      "file": "数据/04_DEM与地形/dem_chengdu_30m.tif",
+      "width": 1640,
+      "height": 1290,
+      "dtype": "Float32",
+      "pixel_size": [
+        10.0,
+        -10.0
+      ],
+      "statistics": {
+        "min": 483.364,
+        "max": 544.958,
+        "mean": 508.864,
+        "std": 9.532,
+        "median": 507.561,
+        "valid_pixels": 2115600,
+        "total_pixels": 2115600,
+        "valid_percent": 100.0
+      }
+    },
+    "slope_chengdu": {
+      "file": "数据/04_DEM与地形/slope_chengdu.tif",
+      "width": 1640,
+      "height": 1290,
+      "dtype": "Float32",
+      "pixel_size": [
+        10.0,
+        -10.0
+      ],
+      "statistics": {
+        "min": 0.0,
+        "max": 24.706,
+        "mean": 2.412,
+        "std": 1.566,
+        "median": 2.124,
+        "valid_pixels": 2115600,
+        "total_pixels": 2115600,
+        "valid_percent": 100.0
+      }
+    },
+    "hillshade_chengdu": {
+      "file": "数据/04_DEM与地形/hillshade_chengdu.tif",
+      "width": 1640,
+      "height": 1290,
+      "dtype": "Byte",
+      "pixel_size": [
+        10.0,
+        -10.0
+      ],
+      "statistics": {
+        "min": 101.0,
+        "max": 238.0,
+        "mean": 180.005,
+        "std": 6.349,
+        "median": 180.0,
+        "valid_pixels": 2109744,
+        "total_pixels": 2115600,
+        "valid_percent": 99.72
+      }
+    }
+  },
+  "slope_classes_dujiangyan": {
+    ">15": {
+      "pixels": 1977009,
+      "pct": 87.18
+    },
+    ">25": {
+      "pixels": 1310710,
+      "pct": 57.8
+    },
+    ">35": {
+      "pixels": 586090,
+      "pct": 25.85
+    },
+    "chengdu_q90": 4.3
+  },
+  "sample_points": {
+    "rows": 90,
+    "elev_count": 90,
+    "elev_mean": 508.76,
+    "elev_min": 491.24,
+    "elev_max": 532.0,
+    "elev_std": 9.54,
+    "elev_std_ddof0": 9.48,
+    "s001": {
+      "sample_id": "S001",
+      "lon": 103.968075,
+      "lat": 30.641591,
+      "x_utm48n": 401117.0,
+      "y_utm48n": 3390336.2,
+      "elev_m": 502.95
+    },
+    "dem_nearest_pixel_check": {
+      "nearest_pixel_max_abs_diff_m": 0.0049,
+      "nearest_pixel_mean_abs_diff_m": 0.0022,
+      "note": "样点 elev_m 与成都 DEM 最近像元最大差约 0.005 m、平均约 0.002 m，属 CSV 两位小数与 Float32 舍入，说明样点取自该 DEM 网格，不能当作独立精度验证。"
+    }
+  },
+  "gdaldem_check": {
+    "commands": [
+      "gdaldem slope 数据/04_DEM与地形/dem_dujiangyan_30m.tif <temp>/slope_dj.tif -compute_edges",
+      "gdaldem hillshade 数据/04_DEM与地形/dem_chengdu_30m.tif <temp>/hill_cd.tif -az 315 -alt 45 -compute_edges"
+    ],
+    "slope_reproduced": {
+      "min": 0.0,
+      "max": 84.872,
+      "mean": 27.809,
+      "std": 11.419,
+      "median": 27.245,
+      "valid_pixels": 2267650,
+      "total_pixels": 2267650,
+      "valid_percent": 100.0
+    },
+    "slope_max_abs_diff_vs_shipped": 0.0,
+    "slope_identical": true,
+    "hillshade_reproduced": {
+      "min": 101.0,
+      "max": 238.0,
+      "mean": 180.006,
+      "std": 6.349,
+      "median": 180.0,
+      "valid_pixels": 2115600,
+      "total_pixels": 2115600,
+      "valid_percent": 100.0
+    },
+    "hillshade_valid_mask_identical": false,
+    "hillshade_max_abs_diff_on_shipped_valid": 0,
+    "hillshade_edge_pixels_shipped_nodata": 5856,
+    "hillshade_edge_reproduced_mean": 180.24,
+    "hillshade_note": "复现命令带 -compute_edges 时全部 2,115,600 像元有效，同参数在随带 hillshade_chengdu.tif 的有效区（不含 5,856 个边缘 NoData）逐像元差 0；随带文件边缘 5,856 个 NoData（复现均值 180.24）是生成时边界处理不同，不是算法差异。统计口径：随带文件 min 101 / max 238 / 有效均值 180.005；复现文件有效 2,115,600（100%），全图均值 180.006。"
+  },
+  "fill_sink": {
+    "algorithm": "Priority-Flood + epsilon（8 邻域，eps=1e-4）",
+    "shape": [
+      1463,
+      1550
+    ],
+    "total_cells": 2267650,
+    "filled_cells_gt_0_01m": 24300,
+    "filled_pct_of_dem": 1.072,
+    "filled_any_gt_0": 24735,
+    "max_fill_depth_m": 58.17,
+    "mean_fill_depth_all_cells_m": 0.0572,
+    "mean_fill_depth_filled_cells_m": 5.34,
+    "filled_ge_dem_everywhere": true,
+    "filled_min_m": 840.343,
+    "filled_max_m": 2862.285,
+    "seconds": 7.43,
+    "note": "填洼仅抬高洼地，最大填深 58.17 m 是极端洼地被垫高的幅度，不等于真实洼地深度；填洼结果只用于汇流实验，不覆盖原始 DEM。"
+  },
+  "d8_flow": {
+    "algorithm": "D8 最陡下降（8 邻域，正交 10 m、对角 14.1421356 m），流向由填洼后 DEM 决定",
+    "total_cells": 2267650,
+    "dem_area_km2": 226.77,
+    "max_acc_cells": 1550633,
+    "max_acc_km2": 155.06,
+    "outlet_row": 0,
+    "outlet_col": 1335,
+    "outlet_elev_m": 840.3,
+    "watershed_cells": 1550633,
+    "watershed_area_km2": 155.06,
+    "watershed_pct_of_dem": 68.4,
+    "channel_threshold_cells": 1000,
+    "channel_threshold_km2": 10.0,
+    "channel_cells_ge_1000": 34962,
+    "channel_area_km2": 3.5,
+    "seconds": 1.45,
+    "note": "最大汇流累积点位于 DEM 第 0 行第 1335 列（边界出口，高程约 840.3 m），其上游流域 155.06 km²，仅占 DEM 226.77 km² 的 68.4%；这是小流域 DEM 内的汇流结果，不是整个都江堰或岷江流域面积。"
+  },
+  "whitebox": {
+    "available_on_this_machine": false,
+    "which": null,
+    "status": "环境前提，未在本机实跑",
+    "reference_commands": [
+      "whitebox_tools --run=FillDepressions --dem=数据/04_DEM与地形/dem_dujiangyan_30m.tif --output=<tmp>/dem_filled.tif",
+      "whitebox_tools --run=D8Pointer --dem=<tmp>/dem_filled.tif --output=<tmp>/d8_pointer.tif",
+      "whitebox_tools --run=D8FlowAccumulation --input=<tmp>/d8_pointer.tif --output=<tmp>/d8_accum.tif --out_type=cells",
+      "whitebox_tools --run=ExtractStreams --flow_accum=<tmp>/d8_accum.tif --output=<tmp>/streams.tif --threshold=1000",
+      "whitebox_tools --run=Watershed --d8_pntr=<tmp>/d8_pointer.tif --pour_pts=<tmp>/outlet.shp --output=<tmp>/watershed.tif"
+    ],
+    "note": "whitebox_tools 本机未安装（shutil.which 返回 None）；以上命令参数须在安装后用 --help 核对，不得把本集参考实现数字当 Whitebox 输出。"
+  },
+  "runtime_seconds": 13.53,
+  "key_numbers_match_copy": {
+    "dujiangyan_dem": "1550×1463; 839.505–2862.285 m; mean 1539.312; median 1487.474; std 364.343",
+    "dujiangyan_slope_mean": 27.809,
+    "chengdu_dem_mean": 508.864,
+    "chengdu_slope_mean": 2.412,
+    "hillshade_valid_pixels": 2109744,
+    "hillshade_mean": 180.005,
+    "sample_elev_mean": 508.76,
+    "fill_cells": 24300,
+    "fill_pct": 1.072,
+    "fill_max_m": 58.17,
+    "max_acc_cells": 1550633,
+    "max_acc_km2": 155.06,
+    "outlet_rc": [
+      0,
+      1335
+    ],
+    "outlet_elev_m": 840.3,
+    "watershed_pct": 68.4,
+    "channel_cells": 34962,
+    "channel_km2": 3.5,
+    "all_matched": true
+  },
+  "files": [
+    {
+      "path": "outputs/dem_metadata.json",
+      "bytes": 3173
+    },
+    {
+      "path": "outputs/dem_stats.csv",
+      "bytes": 754
+    },
+    {
+      "path": "outputs/sample_points_check.json",
+      "bytes": 832
+    },
+    {
+      "path": "outputs/gdaldem_check.json",
+      "bytes": 1392
+    },
+    {
+      "path": "outputs/fill_sink_stats.json",
+      "bytes": 648
+    },
+    {
+      "path": "outputs/d8_stats.json",
+      "bytes": 809
+    },
+    {
+      "path": "outputs/whitebox_environment.json",
+      "bytes": 920
+    },
+    {
+      "path": "outputs/terrain_notes.md",
+      "bytes": 4072
+    },
+    {
+      "path": "outputs/terrain_slope_dujiangyan.png",
+      "bytes": 1137622
+    },
+    {
+      "path": "outputs/terrain_chengdu.png",
+      "bytes": 578459
+    },
+    {
+      "path": "outputs/hydrology_fill_flow.png",
+      "bytes": 744551
+    }
+  ]
+}

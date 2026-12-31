@@ -1,0 +1,145 @@
+{
+  "episode": "2-21",
+  "title": "前端交互与性能：弹窗、过滤、画框、懒加载，让地图能查又不卡",
+  "runtime_sec": 24.63,
+  "stats": {
+    "parks": 352,
+    "parks_named": 135,
+    "parks_ge_100k_m2": 26,
+    "parks_median_area_m2": 9459.5,
+    "parks_max_area_m2": 1503010.4,
+    "pois": 6942,
+    "hospitals": 129,
+    "roads_major": 2081,
+    "tianfu_1km_poi": 341,
+    "chunxi_1km_poi": 414,
+    "nearest_park_centroid_median_m": 389.7,
+    "poi_within_500m_of_park": 4683,
+    "poi_within_1000m_of_park": 6858,
+    "poi_types": {
+      "restaurant": 996,
+      "cafe": 385,
+      "hotel": 219,
+      "museum": 14,
+      "attraction": 40,
+      "artwork": 50
+    },
+    "amenity_null": 2546,
+    "shop_null": 4789,
+    "api_parks_near_count": 10,
+    "api_nearest_m": 496.4,
+    "api_nearest_osm_id": 993208574,
+    "earthquakes_default_bbox": 14,
+    "earthquakes_maincity_bbox": 0
+  },
+  "copy_expected_diff": {
+    "nearest_park_median_m": 389.7,
+    "copy_expected_median_m": 390.5,
+    "within_500m": 4683,
+    "copy_expected_within_500m": 4665,
+    "within_1000m": 6858,
+    "copy_expected_within_1000m": 6844,
+    "note": "本机用 shapely 质心 + haversine（R=6371008.8）实测为 389.7 m / 4,683 / 6,858；视频文案为 390.5 m / 4,665 / 6,844，差异小于 0.5%，源于质心/距离实现口径，不硬凑数字。"
+  },
+  "file_bytes": {
+    "parks.geojson": 195326,
+    "pois.geojson": 1749990,
+    "hospitals.geojson": 63021,
+    "roads_major.geojson": 901132,
+    "usgs_earthquakes_2015_2024_m45.gpkg": 14086144
+  },
+  "first_screen_lazy_bytes": 258347,
+  "node_tests": {
+    "command": "node --test tests/logic.test.mjs",
+    "exit_code": 0,
+    "pass": 9,
+    "fail": 0,
+    "output_file": "outputs/node_test_output.txt"
+  },
+  "screenshots": {
+    "page_default.png": {
+      "ok": true,
+      "bytes": 165678,
+      "log": "{\"ok\": true, \"last\": {\"ready\": true, \"title\": \"READY 2-21 交互页\", \"status\": \"范围内 14 条，显示 14 条（默认成都周边）· bbox 102.50–105.00°E, 29.50–31.50°N\"}}"
+    },
+    "page_maincity_zero.png": {
+      "ok": true,
+      "bytes": 166714,
+      "log": "{\"ok\": true, \"last\": {\"ready\": true, \"title\": \"READY 2-21 交互页\", \"status\": \"范围内 0 条：当前范围内没有 M≥4.5 地震记录（不代表无地震风险）。bbox 104.00–104.20°E, 30.50–30.80°N\"}}"
+    }
+  },
+  "request_ledger": {
+    "single_drag": {
+      "duration_ms": 3000,
+      "move_events": 180,
+      "moveend_events": 1,
+      "requests_without_debounce": 180,
+      "requests_with_moveend_plus_300ms": 1
+    },
+    "five_rapid_drags": {
+      "move_events": 10,
+      "estimated_requests_with_move": 10,
+      "requests_moveend_debounced": "2–5",
+      "aborted_old_requests": "至少 1",
+      "final_status_example": "范围内 14 条，显示 14 条",
+      "limit_max": 200,
+      "total_earthquakes": 66453
+    },
+    "first_screen": {
+      "lazy": {
+        "files": [
+          "data/parks.geojson",
+          "data/hospitals.geojson"
+        ],
+        "bytes": 258347,
+        "note": "公园 195,326 B + 医院 63,021 B；POI 仅点击“加载 POI”后请求"
+      },
+      "all_geojson": {
+        "files": [
+          "parks",
+          "pois",
+          "hospitals",
+          "roads_major"
+        ],
+        "bytes": 2909469
+      },
+      "pois_bytes": 1749990,
+      "roads_bytes": 901132,
+      "hospitals_bytes": 63021
+    }
+  },
+  "checks": {
+    "parks_352": true,
+    "pois_6942": true,
+    "tianfu_341": true,
+    "chunxi_414": true,
+    "filter_26_135": true,
+    "poi_types_996_385_219_14": true,
+    "api_near_10": true,
+    "earthquakes_14_0": true,
+    "node_tests_9_pass": true,
+    "page_screenshot": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "node": "v26.15.1",
+    "maplibre_gl_js": "5.9.0 (vendored)",
+    "font": "Microsoft YaHei"
+  },
+  "unverified_external": [
+    "真实鼠标点选与 DevTools Network 逐步验收（浏览器交互预演，未自动化）"
+  ],
+  "unverified_manual_steps": [
+    "真实浏览器中手动点击弹窗/过滤/POI 类型/画框与 Network 面板检查；本机仅自动化截图默认页与主城 0 条空态"
+  ],
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/stats.json",
+    "outputs/node_test_output.txt",
+    "outputs/data_ledger.png",
+    "outputs/page_default.png",
+    "outputs/page_maincity_zero.png",
+    "outputs/request_ledger.json",
+    "outputs/INTERACTION.md"
+  ]
+}

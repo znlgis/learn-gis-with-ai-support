@@ -1,0 +1,9 @@
+{
+  "total_features": 352,
+  "named_features": 135,
+  "unnamed_features": 217,
+  "crs": "EPSG:4326",
+  "area_field_ha_max": 150.3,
+  "area_field_ha_second": 112.6,
+  "note": "352 是成都 OSM 片区内 parks 图层全部面（含 217 个无 name 面），不是成都市官方公园总数；本集专题图只用其中 135 个有 name 的面。"
+}

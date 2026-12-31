@@ -1,0 +1,50 @@
+{
+  "episode": "1-14",
+  "season": "第一季",
+  "title": "DuckDB Spatial：不装 PostGIS 也能做空间 SQL",
+  "summary": "用 DuckDB spatial 扩展复现 5 条空间 SQL（公园统计、Top3、UTM 距离/DWithin、地震与四川筛选）、GPKG/GeoParquet 导出边界，并给出 PostGIS 预演配置；产出 2 张图、结果报告与导出数据。",
+  "kind": [
+    "sql",
+    "data-audit",
+    "map",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第一季/1-14/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/results.md",
+    "outputs/parks_analysis.png",
+    "outputs/earthquakes_analysis.png",
+    "outputs/parks_big.gpkg",
+    "outputs/parks.geoparquet"
+  ],
+  "data_used": [
+    "数据/02_城市OSM/chengdu_osm.gpkg",
+    "数据/02_城市OSM/parks.geojson",
+    "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg"
+  ],
+  "license": [
+    "© OpenStreetMap contributors（ODbL 1.0）",
+    "USGS Earthquake Catalog（ANSS ComCat，公有领域；经 GitHub 镜像 nadeeshafdo/SeismicDataWorldwide, MIT 获取）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "DuckDB 2.0.1 + spatial 扩展（已安装）",
+    "GDAL 3.13+（ogr2ogr，用于 GeoParquet）",
+    "geopandas、pyproj、matplotlib、numpy"
+  ],
+  "unverified_external": [
+    "PostGIS 服务端与 Docker（环境前提，未在本机实跑；仅提供 sql/postgis_equivalent.sql 与 config/postgis_compose.yml 预演配置）"
+  ],
+  "steps_covered": [
+    "步骤 1：安装并加载 spatial 扩展",
+    "步骤 2：读 GPKG 图层与地震数据",
+    "步骤 3：SQL 1–2：公园统计与面积 Top3",
+    "步骤 4：SQL 3–4：距离与 DWithin",
+    "步骤 5：SQL 5：全球与四川范围地震",
+    "步骤 6：导出 GeoPackage 与 GeoParquet 的边界",
+    "步骤 7：PostGIS 对照（环境前提，仅预演配置）"
+  ],
+  "verified": true
+}

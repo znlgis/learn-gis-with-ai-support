@@ -1,0 +1,61 @@
+{
+  "episode": "2-15",
+  "checks": {
+    "CR_0.0220": {
+      "expected": 0.022,
+      "actual": 0.022,
+      "passed": true
+    },
+    "Top10_211560": {
+      "expected": 211560,
+      "actual": 211560,
+      "passed": true,
+      "source": "2-14 本机实跑重建 2-09 评分层"
+    },
+    "OLS_R2_0.6855": {
+      "expected": 0.6855,
+      "actual": 0.6855,
+      "passed": true
+    },
+    "resid_MoranI_0.0258": {
+      "expected": 0.0258,
+      "actual": 0.0258,
+      "passed": true
+    },
+    "GWR_AICc_k12_301.65": {
+      "expected": 301.65,
+      "actual": 301.65,
+      "passed": true
+    },
+    "bootstrap_CI_506.80_510.76": {
+      "expected": "506.80-510.76",
+      "actual": "506.80-510.76",
+      "passed": true,
+      "source": "2-14 本机实跑 2000 次"
+    },
+    "OLS_AICc": {
+      "expected_reference": 369.99,
+      "actual_statsmodels_style": 368.85,
+      "status": "口径差异已注明"
+    },
+    "report_files_exist": {
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    "relative_paths_only": {
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  },
+  "keys_checked": [
+    "CR=0.0220",
+    "Top10=211560",
+    "OLS R2=0.6855",
+    "resid Moran I=0.0258",
+    "GWR AICc k12=301.65",
+    "bootstrap CI=506.80-510.76"
+  ],
+  "all_critical_passed": true
+}

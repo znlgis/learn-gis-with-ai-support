@@ -1,0 +1,135 @@
+{
+  "episode": "1-20",
+  "title": "遥感物理：波段、分辨率与辐射定标",
+  "method": "GDAL/NumPy 读取 Sentinel-2 L2A 单波段与 6 波段堆栈，DN×0.0001 换算反射率；Landsat ST_B10 用 K=DN×0.00341802+149.0 校验；2%–98% 拉伸生成真/假彩色显示产品。",
+  "environment": {
+    "python": "3.12.16",
+    "gdal": "3.13.4",
+    "numpy": "2.5.5",
+    "matplotlib_font": "Microsoft YaHei"
+  },
+  "key_results": {
+    "stack_size": [
+      1640,
+      1290
+    ],
+    "b08_native_size": [
+      1640,
+      1290
+    ],
+    "b11_native_size": [
+      820,
+      645
+    ],
+    "b03_native_origin": [
+      392642.028,
+      3399661.19
+    ],
+    "b08_dn_min": 47.0,
+    "b08_dn_max": 16776.0,
+    "b08_dn_mean": 2551.894,
+    "b11_native_dn_mean": 2063.648,
+    "b11_stack_dn_mean": 2063.679,
+    "reflectance": {
+      "B02_blue": {
+        "valid_px": 2115599,
+        "mean": 0.0924,
+        "min": 0.0001,
+        "max": 1.6074
+      },
+      "B03_green": {
+        "valid_px": 2115600,
+        "mean": 0.1113,
+        "min": 0.0079,
+        "max": 1.4443
+      },
+      "B04_red": {
+        "valid_px": 2115600,
+        "mean": 0.104,
+        "min": 0.0027,
+        "max": 1.8966
+      },
+      "B08_nir": {
+        "valid_px": 2115600,
+        "mean": 0.2552,
+        "min": 0.0047,
+        "max": 1.6776
+      },
+      "B11_swir16": {
+        "valid_px": 2115600,
+        "mean": 0.2064,
+        "min": 0.016,
+        "max": 1.5169
+      },
+      "B12_swir22": {
+        "valid_px": 2115600,
+        "mean": 0.1485,
+        "min": 0.0116,
+        "max": 1.5084
+      }
+    },
+    "tci": {
+      "dtype": "Byte",
+      "min_per_channel": [
+        3.0,
+        9.0,
+        1.0
+      ],
+      "max_per_channel": [
+        255.0,
+        255.0,
+        255.0
+      ]
+    },
+    "st_b10": {
+      "formula": "K = DN * 0.00341802 + 149.0",
+      "n_pixels": 1000000,
+      "dn_min": 43982.0,
+      "dn_max": 52794.0,
+      "dn_mean": 46981.07,
+      "k_min": 299.427,
+      "k_max": 329.285,
+      "k_mean": 309.582,
+      "k_mean_celsius": 36.43,
+      "max_abs_diff": 4.1087,
+      "mean_abs_diff": 0.1485,
+      "max_abs_diff_display": 4.109,
+      "diff_note": "差值来自 30m 原生 DN 重采样到 15m 展示网格与 K 文件的处理顺序差异，不是公式错误",
+      "checks": [
+        "公式 K = DN×0.00341802 + 149.0",
+        "ST_B10 为地表亮度温度，未做发射率校正，不等于 LST",
+        "差值 4.109 K 来自 30m→15m 重采样顺序差异"
+      ]
+    }
+  },
+  "checks_passed": [
+    "GDAL 3.x 可用",
+    "B08 1640×1290/10m",
+    "B11 820×645/20m",
+    "同原点",
+    "堆栈波段顺序正确",
+    "B08 DN 范围/均值",
+    "B11 原生均值",
+    "TCI 为 Byte 展示产品",
+    "六波段反射率均值与文案一致",
+    "B02 仅 1 个 DN=0",
+    "DN×0.0001 自洽",
+    "TCI 与堆栈量纲/位深区别已核对",
+    "ST_B10 DN→K 范围/均值",
+    "DN→K 重算差值 4.109/0.1485",
+    "真/假彩色 GeoTIFF（1640×1290×3 Byte）已生成",
+    "band_combo_preview.png 已生成",
+    "band_table.csv / band_table.md / summary.json 已写出",
+    "band_combo_preview.png 含标题、面板标注、坐标与数据署名"
+  ],
+  "external_unverified": [
+    "QGIS GUI 波段合成（环境前提，未在本机实跑）",
+    "GeoLibre 工作台波段合成（环境前提，未在本机实跑）"
+  ],
+  "notes": [
+    "B11 原生 20m 均值 2063.648，堆栈 10m 双线性对齐后均值 2063.679。",
+    "ST_B10 为地表亮度温度（未做发射率校正），不是 LST，也不是气温。",
+    "true_color.tif / false_color.tif 采用 JPEG 压缩（质量 90）+ YCBCR，仅用于显示；定量计算请使用原始堆栈。"
+  ],
+  "generated_by": "示例/第一季/1-20/run.py"
+}

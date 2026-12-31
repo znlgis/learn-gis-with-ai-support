@@ -1,0 +1,21 @@
+# 示例目录 Python 依赖（2026-12-30 实测环境为 OSGeo4W Python 3.12）
+# 系统级工具（非 pip）：GDAL 3.13+（含 osgeo Python 绑定）、PDAL 2.10+、Node.js 22+、Microsoft Edge（网页截图）。
+numpy>=2.0
+pandas>=2.2
+geopandas>=1.0
+shapely>=2.0
+pyproj>=3.6
+scipy>=1.13
+scikit-learn>=1.5
+statsmodels>=0.14
+matplotlib>=3.9
+Pillow>=10
+duckdb>=1.1
+networkx>=3.3
+fastapi>=0.115
+httpx>=0.27
+pytest>=8
+pyarrow>=17
+exifread>=3
+# 可选：uvicorn（本地启动 FastAPI 演示）；示例默认用 FastAPI TestClient，无需额外安装。
+# 不要求：rasterio（栅格读写统一用 GDAL/osgeo）、folium、osmnx、libpysal/esda/mgwr。

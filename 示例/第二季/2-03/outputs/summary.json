@@ -1,0 +1,227 @@
+{
+  "episode": "2-03",
+  "generated_at": "2026-12-31T04:01:20",
+  "template": {
+    "width": 1640,
+    "height": 1290,
+    "epsg": 32648,
+    "pixel_size_m": 10,
+    "cell_area_m2": 100
+  },
+  "worldcover_pct": {
+    "树木": 25.56,
+    "草地": 4.44,
+    "农田": 11.16,
+    "建成区": 54.91,
+    "裸地/稀疏植被": 3.5,
+    "永久水体": 0.43
+  },
+  "slope": {
+    "min_deg": 0.0,
+    "max_deg": 24.706,
+    "mean_deg": 2.412,
+    "std_deg": 1.566,
+    "percentiles": {
+      "P50": 2.124,
+      "P90": 4.3,
+      "P95": 5.265,
+      "P99": 7.585
+    },
+    "le_2deg_pct": 46.19,
+    "gt_5deg_pct": 5.94,
+    "gt_8deg_pct": 0.78,
+    "gt_15deg_pct": 0.02
+  },
+  "distance_layers": {
+    "road_mask_pct": 4.02,
+    "water_mask_pct": 0.39,
+    "road_dist_m": {
+      "min": 0.0,
+      "median": 3080.2,
+      "mean": 3844.8,
+      "max": 11561.0
+    },
+    "water_dist_m": {
+      "min": 0.0,
+      "median": 3070.8,
+      "mean": 4017.4,
+      "max": 11546.7
+    },
+    "note": "EPSG:32648 下 10 m 模板栅格化后用 scipy.ndimage.distance_transform_edt(~mask)*10 近似；道路 ALL_TOUCHED，水体不 ALL_TOUCHED"
+  },
+  "layer_score_stats": {
+    "slope": {
+      "min": 10.0,
+      "max": 100.0,
+      "mean": 90.5,
+      "std": 10.705
+    },
+    "worldcover": {
+      "min": 10.0,
+      "max": 90.0,
+      "mean": 54.13,
+      "std": 22.863
+    },
+    "road_dist": {
+      "min": 20.0,
+      "max": 90.0,
+      "mean": 43.09,
+      "std": 30.139
+    },
+    "water_dist": {
+      "min": 25.0,
+      "max": 95.0,
+      "mean": 83.44,
+      "std": 18.212
+    }
+  },
+  "weights": {
+    "base": {
+      "label": "基准 0.25/0.25/0.30/0.20",
+      "slope": 0.25,
+      "worldcover": 0.25,
+      "road_dist": 0.3,
+      "water_dist": 0.2
+    },
+    "terrain_first": {
+      "label": "地形优先 0.50/0.15/0.20/0.15",
+      "slope": 0.5,
+      "worldcover": 0.15,
+      "road_dist": 0.2,
+      "water_dist": 0.15
+    },
+    "access_first": {
+      "label": "可达优先 0.15/0.20/0.50/0.15",
+      "slope": 0.15,
+      "worldcover": 0.2,
+      "road_dist": 0.5,
+      "water_dist": 0.15
+    }
+  },
+  "score_stats": {
+    "base": {
+      "min": 26.75,
+      "max": 92.25,
+      "mean": 65.77,
+      "std": 7.72
+    },
+    "terrain_first": {
+      "min": 28.5,
+      "max": 95.0,
+      "mean": 74.5,
+      "std": 6.74
+    },
+    "access_first": {
+      "min": 28.5,
+      "max": 91.25,
+      "mean": 58.46,
+      "std": 12.41
+    }
+  },
+  "base_classes": {
+    "thresholds_quantile": [
+      58.75,
+      63.75,
+      67.75,
+      71.25
+    ],
+    "areas_km2": {
+      "1": 33.99,
+      "2": 48.66,
+      "3": 44.19,
+      "4": 24.19,
+      "5": 60.53
+    },
+    "pixels": {
+      "1": 339895,
+      "2": 486560,
+      "3": 441902,
+      "4": 241940,
+      "5": 605303
+    }
+  },
+  "sensitivity": {
+    "p90_thresholds": {
+      "base": 74.75,
+      "terrain_first": 81.75,
+      "access_first": 77.5
+    },
+    "high_suitability_pixels": {
+      "base": 226216,
+      "terrain_first": 253146,
+      "access_first": 258428
+    },
+    "jaccard_top10": {
+      "base__terrain_first": 0.6566,
+      "base__access_first": 0.632,
+      "terrain_first__access_first": 0.4617
+    },
+    "spearman_full": {
+      "base__terrain_first": 0.8667,
+      "base__access_first": 0.8674,
+      "terrain_first__access_first": 0.6518
+    },
+    "high_suitability_worldcover_pct": {
+      "base": {
+        "树木": 46.52,
+        "草地": 3.47,
+        "农田": 3.51,
+        "建成区": 41.93,
+        "裸地/稀疏植被": 4.57,
+        "永久水体": 0.0
+      },
+      "terrain_first": {
+        "树木": 32.4,
+        "草地": 19.56,
+        "农田": 2.92,
+        "建成区": 41.31,
+        "裸地/稀疏植被": 3.8,
+        "永久水体": 0.0
+      },
+      "access_first": {
+        "树木": 35.91,
+        "草地": 1.82,
+        "农田": 2.98,
+        "建成区": 55.44,
+        "裸地/稀疏植被": 3.85,
+        "永久水体": 0.0
+      }
+    }
+  },
+  "water_check": {
+    "water_pixels_mean_score": 51.7,
+    "nonwater_pixels_mean_score": 65.83,
+    "water_pixels_in_top10pct": 0
+  },
+  "data_notes": [
+    "成都 AOI 坡度平缓（均值 2.412°），地形层区分度有限；WorldCover 2021 10 m；10 m 栅格距离为 EDT 近似；分值主观仅示意；不用于正式规划"
+  ],
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/input_stats.json",
+    "outputs/worldcover_stats.csv",
+    "outputs/slope_distribution.csv",
+    "outputs/distance_layers.json",
+    "outputs/weights_and_scores.json",
+    "outputs/suitability_area_by_class.csv",
+    "outputs/sensitivity_metrics.csv",
+    "outputs/sensitivity_class_composition.csv",
+    "outputs/suitability_base.tif",
+    "outputs/suitability_base_classes.tif",
+    "outputs/suitability_terrain_first.tif",
+    "outputs/suitability_access_first.tif",
+    "outputs/suitability_base.png",
+    "outputs/sensitivity_comparison.png",
+    "outputs/sensitivity_jaccard.png",
+    "outputs/pytest_output.txt"
+  ],
+  "elapsed_s": 15.19,
+  "checks": {
+    "all_passed": true
+  },
+  "tests": {
+    "command": "python -m pytest 示例/第二季/2-03/tests -q",
+    "result": "passed",
+    "output": "outputs/pytest_output.txt"
+  }
+}

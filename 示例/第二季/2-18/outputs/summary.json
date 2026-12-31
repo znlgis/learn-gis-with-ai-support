@@ -1,0 +1,675 @@
+{
+  "episode": "2-18",
+  "title": "开发最小栈与空间算法：Python/JS/Git、索引、拓扑、最短路",
+  "data": {
+    "earthquakes": 66453,
+    "bbox": [
+      102.5,
+      29.5,
+      105.0,
+      31.5
+    ],
+    "bbox_hits": 14,
+    "roads": 7685,
+    "road_nodes": 32431,
+    "road_edges": 37199,
+    "road_total_km": 1874.0,
+    "parks": 352
+  },
+  "index_benchmark": [
+    {
+      "operation": "bbox query (102.5,29.5,105.0,31.5)",
+      "method": "brute_force",
+      "build_ms": 0.0,
+      "query_ms": 3.796,
+      "hits": 14,
+      "equal_to_brute": true
+    },
+    {
+      "operation": "bbox query (102.5,29.5,105.0,31.5)",
+      "method": "grid_cell_1deg",
+      "build_ms": 27.92,
+      "query_ms": 0.009,
+      "hits": 14,
+      "equal_to_brute": true
+    },
+    {
+      "operation": "bbox query (102.5,29.5,105.0,31.5)",
+      "method": "packed_rtree_M32",
+      "build_ms": 63.98,
+      "query_ms": 6.572,
+      "hits": 14,
+      "equal_to_brute": true
+    },
+    {
+      "operation": "bbox query (102.5,29.5,105.0,31.5)",
+      "method": "shapely_STRtree",
+      "build_ms": 524.22,
+      "query_ms": 3.331,
+      "hits": 14,
+      "equal_to_brute": true
+    }
+  ],
+  "components": {
+    "nodes": 32431,
+    "components": 57,
+    "largest_component_nodes": 31869,
+    "largest_component_pct": 98.3,
+    "top_components": [
+      {
+        "nodes": 31869,
+        "share_pct": 98.27
+      },
+      {
+        "nodes": 150,
+        "share_pct": 0.46
+      },
+      {
+        "nodes": 57,
+        "share_pct": 0.18
+      },
+      {
+        "nodes": 25,
+        "share_pct": 0.08
+      },
+      {
+        "nodes": 24,
+        "share_pct": 0.07
+      }
+    ],
+    "singleton_nodes": 0
+  },
+  "dijkstra": {
+    "pairs": [
+      {
+        "pair": "天府广场→四川大学望江校区",
+        "src_lon": 104.0657,
+        "src_lat": 30.657,
+        "dst_lon": 104.0836,
+        "dst_lat": 30.63,
+        "snap_src_m": 19.1,
+        "snap_dst_m": 10.3,
+        "road_m": 4299.7,
+        "straight_m": 3456.3,
+        "ratio": 1.24,
+        "edges": 86,
+        "dijkstra_ms": 46.4,
+        "coords_source": "视频文案给定",
+        "lecture_road_m": 4299.7,
+        "lecture_straight_m": 3456.3,
+        "match_lecture_road": true
+      },
+      {
+        "pair": "天府广场→春熙路",
+        "src_lon": 104.0657,
+        "src_lat": 30.657,
+        "dst_lon": 104.0803,
+        "dst_lat": 30.6553,
+        "snap_src_m": 19.1,
+        "snap_dst_m": 11.2,
+        "road_m": 1761.7,
+        "straight_m": 1409.3,
+        "ratio": 1.25,
+        "edges": 41,
+        "dijkstra_ms": 9.5,
+        "coords_source": "公开地图近似坐标（文案未给手选坐标）",
+        "lecture_road_m": 1852.1,
+        "lecture_straight_m": 1467.7,
+        "match_lecture_road": false
+      },
+      {
+        "pair": "春熙路→华西医院",
+        "src_lon": 104.0803,
+        "src_lat": 30.6553,
+        "dst_lon": 104.0647,
+        "dst_lat": 30.6424,
+        "snap_src_m": 11.2,
+        "snap_dst_m": 34.5,
+        "road_m": 3896.8,
+        "straight_m": 2069.9,
+        "ratio": 1.88,
+        "edges": 94,
+        "dijkstra_ms": 59.9,
+        "coords_source": "公开地图近似坐标（文案未给手选坐标）",
+        "lecture_road_m": 5256.4,
+        "lecture_straight_m": 4196.3,
+        "match_lecture_road": false
+      },
+      {
+        "pair": "天府广场→火车北站",
+        "src_lon": 104.0657,
+        "src_lat": 30.657,
+        "dst_lon": 104.0718,
+        "dst_lat": 30.697,
+        "snap_src_m": 19.1,
+        "snap_dst_m": 52.8,
+        "road_m": 5068.0,
+        "straight_m": 4485.9,
+        "ratio": 1.13,
+        "edges": 71,
+        "dijkstra_ms": 64.3,
+        "coords_source": "公开地图近似坐标（文案未给手选坐标）",
+        "lecture_road_m": 5068.0,
+        "lecture_straight_m": 4488.4,
+        "match_lecture_road": true
+      }
+    ],
+    "east_station_snap_offset_m": 1957.2,
+    "coordinate_note": "仅主对坐标由文案给定；其余三对采用公开地图近似坐标，数值与讲稿参考不同"
+  },
+  "mbr": {
+    "n_polygons": 352,
+    "mbr_intersect_pairs": 101,
+    "exact_intersect_pairs": 11,
+    "false_positive_pairs": 90,
+    "named_fp_examples": [
+      {
+        "i": 7,
+        "j": 265,
+        "name_i": "后子门游园",
+        "name_j": "成都东华门遗址公园(外场遗址区)"
+      },
+      {
+        "i": 9,
+        "j": 100,
+        "name_i": "东郊记忆",
+        "name_j": ""
+      },
+      {
+        "i": 9,
+        "j": 136,
+        "name_i": "东郊记忆",
+        "name_j": ""
+      },
+      {
+        "i": 9,
+        "j": 267,
+        "name_i": "东郊记忆",
+        "name_j": ""
+      },
+      {
+        "i": 10,
+        "j": 342,
+        "name_i": "成华公园",
+        "name_j": "活水公园"
+      },
+      {
+        "i": 11,
+        "j": 119,
+        "name_i": "东湖公园",
+        "name_j": "沙河东篱翠湖公园"
+      },
+      {
+        "i": 11,
+        "j": 121,
+        "name_i": "东湖公园",
+        "name_j": ""
+      },
+      {
+        "i": 18,
+        "j": 135,
+        "name_i": "塔子山公园",
+        "name_j": ""
+      },
+      {
+        "i": 18,
+        "j": 341,
+        "name_i": "塔子山公园",
+        "name_j": "东站绿轴公园"
+      },
+      {
+        "i": 28,
+        "j": 159,
+        "name_i": "金沙遗址博物馆",
+        "name_j": "金沙滨河公园"
+      },
+      {
+        "i": 28,
+        "j": 175,
+        "name_i": "金沙遗址博物馆",
+        "name_j": ""
+      },
+      {
+        "i": 37,
+        "j": 159,
+        "name_i": "黄忠公园",
+        "name_j": "金沙滨河公园"
+      },
+      {
+        "i": 37,
+        "j": 345,
+        "name_i": "黄忠公园",
+        "name_j": "金沙滨河公园"
+      },
+      {
+        "i": 38,
+        "j": 82,
+        "name_i": "运动场",
+        "name_j": "运动场"
+      },
+      {
+        "i": 38,
+        "j": 83,
+        "name_i": "运动场",
+        "name_j": "运动场"
+      },
+      {
+        "i": 38,
+        "j": 84,
+        "name_i": "运动场",
+        "name_j": "运动场"
+      },
+      {
+        "i": 39,
+        "j": 170,
+        "name_i": "东坡公园",
+        "name_j": ""
+      },
+      {
+        "i": 41,
+        "j": 93,
+        "name_i": "",
+        "name_j": "多宝寺公园"
+      },
+      {
+        "i": 53,
+        "j": 102,
+        "name_i": "新桥公园",
+        "name_j": ""
+      },
+      {
+        "i": 53,
+        "j": 115,
+        "name_i": "新桥公园",
+        "name_j": "府河摄影公园"
+      },
+      {
+        "i": 54,
+        "j": 240,
+        "name_i": "",
+        "name_j": "甲府园"
+      },
+      {
+        "i": 57,
+        "j": 60,
+        "name_i": "沙河公园",
+        "name_j": "沙河公园"
+      },
+      {
+        "i": 58,
+        "j": 77,
+        "name_i": "沙河公园",
+        "name_j": "沙河源公园"
+      },
+      {
+        "i": 58,
+        "j": 97,
+        "name_i": "沙河公园",
+        "name_j": ""
+      },
+      {
+        "i": 60,
+        "j": 62,
+        "name_i": "沙河公园",
+        "name_j": "沙河公园"
+      },
+      {
+        "i": 61,
+        "j": 62,
+        "name_i": "沙河公园",
+        "name_j": "沙河公园"
+      },
+      {
+        "i": 61,
+        "j": 98,
+        "name_i": "沙河公园",
+        "name_j": ""
+      },
+      {
+        "i": 61,
+        "j": 107,
+        "name_i": "沙河公园",
+        "name_j": ""
+      },
+      {
+        "i": 62,
+        "j": 107,
+        "name_i": "沙河公园",
+        "name_j": ""
+      },
+      {
+        "i": 63,
+        "j": 95,
+        "name_i": "金牛公园",
+        "name_j": "新金牛公园"
+      },
+      {
+        "i": 66,
+        "j": 137,
+        "name_i": "麻石烟云公园",
+        "name_j": ""
+      },
+      {
+        "i": 74,
+        "j": 330,
+        "name_i": "南站公园",
+        "name_j": ""
+      },
+      {
+        "i": 76,
+        "j": 226,
+        "name_i": "苏坡公园",
+        "name_j": "百仁城市文化公园"
+      },
+      {
+        "i": 77,
+        "j": 97,
+        "name_i": "沙河源公园",
+        "name_j": ""
+      },
+      {
+        "i": 77,
+        "j": 102,
+        "name_i": "沙河源公园",
+        "name_j": ""
+      },
+      {
+        "i": 77,
+        "j": 106,
+        "name_i": "沙河源公园",
+        "name_j": "临水雅苑-临水·潮集"
+      },
+      {
+        "i": 83,
+        "j": 84,
+        "name_i": "运动场",
+        "name_j": "运动场"
+      },
+      {
+        "i": 95,
+        "j": 261,
+        "name_i": "新金牛公园",
+        "name_j": ""
+      },
+      {
+        "i": 99,
+        "j": 109,
+        "name_i": "",
+        "name_j": "升仙湖公园"
+      },
+      {
+        "i": 101,
+        "j": 102,
+        "name_i": "成都市青少年宫九里堤校区",
+        "name_j": ""
+      },
+      {
+        "i": 101,
+        "j": 231,
+        "name_i": "成都市青少年宫九里堤校区",
+        "name_j": ""
+      },
+      {
+        "i": 106,
+        "j": 115,
+        "name_i": "临水雅苑-临水·潮集",
+        "name_j": "府河摄影公园"
+      },
+      {
+        "i": 109,
+        "j": 148,
+        "name_i": "升仙湖公园",
+        "name_j": ""
+      },
+      {
+        "i": 114,
+        "j": 155,
+        "name_i": "天府艺术公园",
+        "name_j": ""
+      },
+      {
+        "i": 119,
+        "j": 120,
+        "name_i": "沙河东篱翠湖公园",
+        "name_j": ""
+      },
+      {
+        "i": 126,
+        "j": 342,
+        "name_i": "天府四川金融博物馆",
+        "name_j": "活水公园"
+      },
+      {
+        "i": 151,
+        "j": 350,
+        "name_i": "红仓·完美文创公园",
+        "name_j": "二仙桥公园"
+      },
+      {
+        "i": 156,
+        "j": 157,
+        "name_i": "武侯生态体育公园",
+        "name_j": "清水河公园"
+      },
+      {
+        "i": 165,
+        "j": 226,
+        "name_i": "",
+        "name_j": "百仁城市文化公园"
+      },
+      {
+        "i": 166,
+        "j": 225,
+        "name_i": "簇锦公园",
+        "name_j": ""
+      },
+      {
+        "i": 177,
+        "j": 228,
+        "name_i": "五大花园体育运动公园",
+        "name_j": ""
+      },
+      {
+        "i": 186,
+        "j": 187,
+        "name_i": "",
+        "name_j": "劼人公园"
+      },
+      {
+        "i": 191,
+        "j": 226,
+        "name_i": "",
+        "name_j": "百仁城市文化公园"
+      },
+      {
+        "i": 219,
+        "j": 221,
+        "name_i": "",
+        "name_j": "顺江社区公园"
+      },
+      {
+        "i": 246,
+        "j": 247,
+        "name_i": "",
+        "name_j": "天府艺术公园蜀园"
+      },
+      {
+        "i": 248,
+        "j": 345,
+        "name_i": "金沙演艺综合体",
+        "name_j": "金沙滨河公园"
+      }
+    ],
+    "real_intersection_pairs": [
+      {
+        "i": 10,
+        "j": 126,
+        "name_i": "成华公园",
+        "name_j": "天府四川金融博物馆",
+        "exact_intersects": true
+      },
+      {
+        "i": 15,
+        "j": 31,
+        "name_i": "杜甫草堂",
+        "name_j": "盆景园",
+        "exact_intersects": true
+      },
+      {
+        "i": 51,
+        "j": 157,
+        "name_i": "海斯凯体育公园",
+        "name_j": "清水河公园",
+        "exact_intersects": true
+      },
+      {
+        "i": 51,
+        "j": 170,
+        "name_i": "海斯凯体育公园",
+        "name_j": "",
+        "exact_intersects": true
+      },
+      {
+        "i": 53,
+        "j": 77,
+        "name_i": "新桥公园",
+        "name_j": "沙河源公园",
+        "exact_intersects": true
+      },
+      {
+        "i": 81,
+        "j": 171,
+        "name_i": "运动场",
+        "name_j": "运动场",
+        "exact_intersects": true
+      },
+      {
+        "i": 102,
+        "j": 231,
+        "name_i": "",
+        "name_j": "",
+        "exact_intersects": true
+      },
+      {
+        "i": 116,
+        "j": 247,
+        "name_i": "易园园林艺术博物馆",
+        "name_j": "天府艺术公园蜀园",
+        "exact_intersects": true
+      },
+      {
+        "i": 165,
+        "j": 241,
+        "name_i": "",
+        "name_j": "",
+        "exact_intersects": true
+      },
+      {
+        "i": 221,
+        "j": 222,
+        "name_i": "顺江社区公园",
+        "name_j": "",
+        "exact_intersects": true
+      },
+      {
+        "i": 258,
+        "j": 259,
+        "name_i": "",
+        "name_j": "",
+        "exact_intersects": true
+      }
+    ]
+  },
+  "unittest": {
+    "tests": 14,
+    "passed": true,
+    "log": "outputs/unittest_log.txt"
+  },
+  "checks": [
+    {
+      "name": "earthquake_points_66453",
+      "passed": true,
+      "detail": 66453
+    },
+    {
+      "name": "bbox_hits_14_all_methods_equal",
+      "passed": true,
+      "detail": "brute/grid/rtree/STRtree"
+    },
+    {
+      "name": "graph_stats",
+      "passed": true,
+      "detail": "32431 nodes, 37199 edges, 1874.0 km"
+    },
+    {
+      "name": "components_57_largest_31869",
+      "passed": true,
+      "detail": {
+        "nodes": 32431,
+        "components": 57,
+        "largest_component_nodes": 31869,
+        "largest_component_pct": 98.3,
+        "top_components": [
+          {
+            "nodes": 31869,
+            "share_pct": 98.27
+          },
+          {
+            "nodes": 150,
+            "share_pct": 0.46
+          },
+          {
+            "nodes": 57,
+            "share_pct": 0.18
+          },
+          {
+            "nodes": 25,
+            "share_pct": 0.08
+          },
+          {
+            "nodes": 24,
+            "share_pct": 0.07
+          }
+        ],
+        "singleton_nodes": 0
+      }
+    },
+    {
+      "name": "main_route_4299.7_3456.3_86",
+      "passed": true,
+      "detail": {
+        "pair": "天府广场→四川大学望江校区",
+        "src_lon": 104.0657,
+        "src_lat": 30.657,
+        "dst_lon": 104.0836,
+        "dst_lat": 30.63,
+        "snap_src_m": 19.1,
+        "snap_dst_m": 10.3,
+        "road_m": 4299.7,
+        "straight_m": 3456.3,
+        "ratio": 1.24,
+        "edges": 86,
+        "dijkstra_ms": 46.4,
+        "coords_source": "视频文案给定",
+        "lecture_road_m": 4299.7,
+        "lecture_straight_m": 3456.3,
+        "match_lecture_road": true
+      }
+    },
+    {
+      "name": "mbr_101_11_90",
+      "passed": true,
+      "detail": {
+        "mbr_intersect_pairs": 101,
+        "exact_intersect_pairs": 11,
+        "false_positive_pairs": 90
+      }
+    },
+    {
+      "name": "unittest_all_pass",
+      "passed": true,
+      "detail": 14
+    }
+  ],
+  "runtime_seconds": 12.5
+}

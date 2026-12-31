@@ -1,0 +1,53 @@
+{
+  "cluster_counts": {
+    "HH": 10,
+    "LL": 3,
+    "LH": 1,
+    "HL": 0,
+    "ns": 35
+  },
+  "hh_polyids": [
+    11,
+    15,
+    16,
+    18,
+    24,
+    25,
+    26,
+    28,
+    29,
+    37
+  ],
+  "ll_polyids": [
+    32,
+    36,
+    40
+  ],
+  "lh_polyids": [
+    7
+  ],
+  "hl_polyids": [],
+  "hh_crime_range": [
+    38.3,
+    62.27
+  ],
+  "hh_mean_INC": 10.25,
+  "rest_mean_INC": 15.43,
+  "welch_INC_p": 0.001108,
+  "welch_INC_t": -3.699,
+  "hh_mean_HOVAL": 30.66,
+  "rest_mean_HOVAL": 40.43,
+  "welch_HOVAL_p": 0.114819,
+  "welch_HOVAL_t": -1.668,
+  "permutations": 999,
+  "seed": 42,
+  "alpha": 0.05,
+  "multiple_comparison": "49 次局部检验未做多重比较校正；探索性结果，不同置换实现可能略有差异",
+  "expected_from_script": {
+    "HH": 7,
+    "LL": 3,
+    "LH": 1,
+    "ns": 38,
+    "note": "文案参考值；本示例采用经典条件置换（固定 z_i，从其余 n-1 个值无放回抽邻居数个值），实测 HH=10/LL=3/LH=1/ns=35，差异如实报告，不硬凑。"
+  }
+}

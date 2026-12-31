@@ -1,0 +1,204 @@
+{
+  "episode": "2-16",
+  "title": "GeoServer 进阶与矢量瓦片：权限、SLD、缓存、MVT",
+  "executed_locally": [
+    "data check",
+    "shapefile zip",
+    "MVT export (roads)",
+    "MVT readback",
+    "quake bbox MVT (supplementary)",
+    "SLD/compose/scripts static validation",
+    "data overview figure"
+  ],
+  "unverified_external": [
+    "GeoServer 3.0.2 服务端（Docker 或 Java 17/21）",
+    "GeoWebCache 缓存/seeding/truncate",
+    "GeoServer REST 发布与权限验证（WFS/WMS/WFS-T）",
+    "Docker Compose 运行"
+  ],
+  "data": {
+    "earthquakes": 66453,
+    "roads": 7685,
+    "roads_length_km": 1872.5,
+    "roads_named": 2842,
+    "quake_bbox_hits": 14,
+    "year_counts": {
+      "2015": 7121,
+      "2016": 7423,
+      "2017": 6356,
+      "2018": 7484,
+      "2019": 7188,
+      "2020": 6493,
+      "2021": 8936,
+      "2022": 7765,
+      "2023": 7546,
+      "2024": 141
+    }
+  },
+  "mvt": {
+    "file_count": 83,
+    "pbf_count": 82,
+    "total_bytes": 1144285,
+    "minzoom": 10,
+    "maxzoom": 14,
+    "name": "mvt_roads",
+    "layer_ids": [
+      "roads"
+    ],
+    "largest_tile": "11/1615/840.pbf",
+    "largest_tile_features": 4440,
+    "quake_bbox_files": 76
+  },
+  "publish_bundle": {
+    "roads_zip": "publish/roads.zip",
+    "roads_zip_bytes": 741957,
+    "files": [
+      "roads.cpg",
+      "roads.dbf",
+      "roads.prj",
+      "roads.shp",
+      "roads.shx"
+    ]
+  },
+  "static_validation": {
+    "sld": {
+      "quakes": {
+        "file": "config/quakes.sld",
+        "valid_xml": true,
+        "rules": 3,
+        "fields_referenced": [
+          "mag"
+        ],
+        "uses_expected_field": true
+      },
+      "roads": {
+        "file": "config/roads.sld",
+        "valid_xml": true,
+        "rules": 3,
+        "fields_referenced": [
+          "highway"
+        ],
+        "uses_expected_field": true
+      }
+    },
+    "compose": {
+      "file": "config/geoserver-compose.yaml",
+      "image": "docker.osgeo.org/geoserver:3.0.2",
+      "port_binding": "127.0.0.1:8080:8080",
+      "no_default_password": true,
+      "skip_demo_data": true
+    },
+    "rest_bodies": [
+      "bind_quakes.json",
+      "bind_roads.json",
+      "gwc_seed_roads.json",
+      "gwc_truncate_roads.json",
+      "style_quakes.json",
+      "style_roads.json",
+      "workspace.json",
+      "workspace_gis2.json"
+    ],
+    "scripts": [
+      "scripts/publish_geoserver.ps1",
+      "scripts/verify_permissions.ps1"
+    ],
+    "roles": {
+      "anonymous": {
+        "read": true,
+        "wfs_t_write": false,
+        "rest_admin": false,
+        "gwc_seed": false
+      },
+      "viewer": {
+        "read": true,
+        "wfs_t_write": false,
+        "rest_admin": false,
+        "gwc_seed": false
+      },
+      "admin": {
+        "read": true,
+        "wfs_t_write": true,
+        "rest_admin": true,
+        "gwc_seed": true
+      }
+    },
+    "secret_scan": {
+      "files_scanned": 14,
+      "findings": []
+    },
+    "syntax_checks": {
+      "xml_parse": true,
+      "json_parse": true,
+      "ps1_ast_parse_errors": {
+        "publish_geoserver.ps1": 0,
+        "verify_permissions.ps1": 0
+      }
+    }
+  },
+  "executed_against_live_geoserver": false,
+  "checks": [
+    {
+      "name": "earthquakes_66453",
+      "passed": true,
+      "detail": 66453
+    },
+    {
+      "name": "roads_7685",
+      "passed": true,
+      "detail": 7685
+    },
+    {
+      "name": "mvt_files_83",
+      "passed": true,
+      "detail": "83 files, 82 pbf, 1144285 bytes"
+    },
+    {
+      "name": "mvt_zoom_10_14",
+      "passed": true,
+      "detail": [
+        10,
+        14
+      ]
+    },
+    {
+      "name": "mvt_readback",
+      "passed": true,
+      "detail": "11/1615/840.pbf: 4440 features"
+    },
+    {
+      "name": "sld_xml_valid",
+      "passed": true,
+      "detail": {
+        "quakes": {
+          "file": "config/quakes.sld",
+          "valid_xml": true,
+          "rules": 3,
+          "fields_referenced": [
+            "mag"
+          ],
+          "uses_expected_field": true
+        },
+        "roads": {
+          "file": "config/roads.sld",
+          "valid_xml": true,
+          "rules": 3,
+          "fields_referenced": [
+            "highway"
+          ],
+          "uses_expected_field": true
+        }
+      }
+    },
+    {
+      "name": "no_secret_or_abs_path",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "roads_zip",
+      "passed": true,
+      "detail": "741957 bytes, ['roads.cpg', 'roads.dbf', 'roads.prj', 'roads.shp', 'roads.shx']"
+    }
+  ],
+  "runtime_seconds": 8.3
+}

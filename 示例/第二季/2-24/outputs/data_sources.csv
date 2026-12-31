@@ -1,0 +1,13 @@
+file,content,license
+数据/05_土地覆盖/worldcover_2021_chengdu.tif,ESA WorldCover 2021 v200，10 m，1640×1290,CC BY 4.0（ESA WorldCover）
+数据/04_DEM与地形/dem_chengdu_30m.tif,成都 DEM（约 30 m 源重采样 10 m 网格）,Mapzen Terrain Tiles / SRTMGL1，CC BY 4.0
+数据/04_DEM与地形/slope_chengdu.tif,成都坡度（度）,Mapzen Terrain Tiles / SRTMGL1，CC BY 4.0
+数据/04_DEM与地形/dem_dujiangyan_30m.tif,都江堰 DEM,Mapzen Terrain Tiles / SRTMGL1，CC BY 4.0
+数据/02_城市OSM/chengdu_osm.gpkg,roads 7685 / parks 352 / pois 6942 / water 160 / hospitals 129 / universities 37,© OpenStreetMap contributors，ODbL 1.0
+数据/08_夜间灯光与热红外/chengdu_viirs_nightlight.tif,VIIRS/VNL V2 2023 年均夜光，1000×686，EPSG:4326，原生约 500 m,CC BY 4.0（Hengl 2025 / Elvidge et al. 2021）
+数据/08_夜间灯光与热红外/chengdu_landsat_st_b10.tif,Landsat C2 L2 ST_B10 亮度温度 K，2023-04-15，1000×1000，EPSG:32648,USGS/NASA，公有领域
+数据/08_夜间灯光与热红外/chengdu_landsat_st_b10_dn.tif,ST_B10 DN 版（K = DN×0.00341802 + 149）,USGS/NASA，公有领域
+数据/03_遥感影像/ndvi_2019_103.92.tif … ndvi_2023_103.92.tif,五年 NDVI，1159×1008，EPSG:32648，10 m，NoData -9999,Copernicus Sentinel-2 L2A 派生，免费开放需署名
+数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg,"66,453 条，2015–2024，M≥4.5，2024 仅到抓取时点 141 条",USGS 公有领域；GitHub 镜像 MIT
+数据/07_测量控制点/control_points.gpkg,NGS 控制点 681 个，华盛顿特区，NAD 83 / NAVD 88 / NAD83 UTM 18N,NOAA/NGS，CC0 1.0
+数据/09_社会经济统计/columbus_neighborhoods.gpkg,仅作边界说明（局部平面坐标，不作位置图），本示例未用于行业数字,GeoDa Data & Lab，教学研究使用，引用 Anselin (1988)

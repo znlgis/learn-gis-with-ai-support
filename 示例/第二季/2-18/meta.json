@@ -1,0 +1,59 @@
+{
+  "episode": "2-18",
+  "season": "第二季",
+  "title": "开发最小栈与空间算法：Python/JS/Git、索引、拓扑、最短路",
+  "summary": "用纯 Python 实现网格索引、packed R-tree、并查集与 Dijkstra，并在 66,453 个地震点、7,685 条成都道路、352 个公园上完成索引对拍、连通性统计、最短路对比、MBR 假阳性复核与 14 项 unittest。",
+  "kind": [
+    "data-audit",
+    "algorithm",
+    "map",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-18/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/benchmark_results.csv",
+    "outputs/dijkstra_pairs.csv",
+    "outputs/mbr_false_positive.csv",
+    "outputs/mbr_true_intersections.csv",
+    "outputs/unittest_log.txt",
+    "outputs/route_map.png",
+    "outputs/dijkstra_pairs.png",
+    "outputs/mbr_false_positive.png",
+    "outputs/report.md",
+    "outputs/ai_audit.md"
+  ],
+  "data_used": [
+    "数据/02_城市OSM/chengdu_osm.gpkg",
+    "数据/02_城市OSM/parks.geojson",
+    "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg",
+    "数据/许可/OSM_ODbL_notice.txt",
+    "数据/许可/USGS_earthquake_notice.txt"
+  ],
+  "license": [
+    "© OpenStreetMap contributors（ODbL 1.0，数据取于 2026-12-27）",
+    "USGS 地震目录（公有领域，经 GitHub 镜像 MIT）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "GDAL/osgeo 3.13+",
+    "geopandas",
+    "shapely 2.2+",
+    "numpy",
+    "matplotlib"
+  ],
+  "unverified_external": [
+    "PostGIS GiST / R-tree 扩展性能对照（本机未安装 PostgreSQL/PostGIS 服务端，纯 Python 实现不等价于 GiST）"
+  ],
+  "steps_covered": [
+    "步骤 1：确认环境与数据",
+    "步骤 2：网格索引与暴力对拍",
+    "步骤 3：packed R-tree",
+    "步骤 4：项目骨架、Git 与对拍测试",
+    "步骤 5：并查集统计路网连通性",
+    "步骤 6：Dijkstra 最短路与直线对比",
+    "步骤 7：MBR 假阳性复核（shapely 对照）"
+  ],
+  "verified": true
+}

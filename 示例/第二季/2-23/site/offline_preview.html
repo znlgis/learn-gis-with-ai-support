@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>2-23 离线降级预览：三维数据核对与预渲染</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #0b1220; color: #e2e8f0; font-family: 'Microsoft YaHei', 'SimHei', sans-serif; line-height: 1.65; }
+    h1 { color: #7dd3fc; font-size: 22px; } h2 { color: #fbbf24; font-size: 17px; margin-top: 26px; }
+    .warn { background: #422006; border: 1px solid #b45309; padding: 10px 14px; border-radius: 8px; }
+    img { max-width: 100%; border: 1px solid #334155; border-radius: 8px; margin: 10px 0; background: #fff; }
+    table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13px; }
+    th, td { border: 1px solid #334155; padding: 6px 9px; text-align: left; } th { background: #1e293b; color: #7dd3fc; }
+    code { color: #93c5fd; } a { color: #7dd3fc; }
+  </style>
+</head>
+<body>
+  <h1>2-23 离线降级预览：Cesium 三维演示的数据核对与预渲染</h1>
+  <div class="warn">本页不加载 Cesium CDN，用于断网/WebGL 不可用时的降级查看；交互式 Cesium 页面见 <a href="index.html">index.html</a>（需联网加载 jsDelivr 上的 CesiumJS 1.123.0，并从仓库根用 <code>python -m http.server 8000</code> 访问）。</div>
+  <h2>1. 数据核对摘要（真实数据实测）</h2>
+  <table>
+    <tr><th>对象</th><th>实测</th><th>边界</th></tr>
+    <tr><td>3D Tiles 样例</td><td>asset 1.0；顶层 geometricError 500；三级 1 / 0.1 / 0；dragon_low/medium/high.b3dm 44,960 / 269,432 / 4,475,008 字节；b3dm v1，featureTableJSON=20 字节</td><td>Stanford Dragon 样例，非校园；CC0</td></tr>
+    <tr><td>校园建筑</td><td>1,097 栋 Polygon；151 个 name；20 个 building:levels（字符串）；无 height；范围 104.0741–104.0959°E / 30.6246–30.6462°N</td><td>OSM ODbL 1.0；高度为估算（levels×3 m 或默认 1.5 层×3 m），仅教学示意</td></tr>
+    <tr><td>LiDAR 点云</td><td>782,682 点；LAS 1.4、点格式 7、含 RGB；Z 104.16–294.72 m；分类 1:427,369 / 2:147,800 / 7:46,130 / 8:1,248 / 9:156,925 / 10:647 / 13:2,250 / 18:313</td><td>USGS 3DEP，马里兰 Poolesville 附近，非成都；公有领域</td></tr>
+    <tr><td>LiDAR DEM</td><td>主 lidar_dem.tif：191×196、2 m、EPSG:3857、108.85–118.78 m、均值 114.04 m、有效 53.6%；对照 smrf：190×196、105.23–118.97 m、均值 112.72 m、有效 67.9%</td><td>EPSG:3857 非等距；无真值不判优劣；smrf 仅作对照</td></tr>
+  </table>
+  <h2>2. 预渲染图（matplotlib，非 Cesium 实时渲染）</h2>
+  <img src="../outputs/campus_3d_preview.png" alt="校园建筑足迹与估算高度" />
+  <img src="../outputs/lidar_dem_compare.png" alt="两个 LiDAR DEM 对照与差值" />
+  <img src="../outputs/lidar_and_tiles_chart.png" alt="点云分类计数与 b3dm 大小" />
+  <h2>3. 三种三维边界</h2>
+  <p>① 实景观测：USGS LiDAR 点云与派生 DEM（非成都）；② 人工估算：OSM 校园建筑轮廓 + 层数×3 m 估算高度（无 height 字段，仅示意）；③ 样例资产：dragon 3D Tiles、Box/Duck glTF、Brighton Beach 无人机影像（未生成正射/DSM）。详见 <code>outputs/three_3d_boundaries.md</code> 与 <code>outputs/license_matrix.csv</code>。</p>
+</body>
+</html>

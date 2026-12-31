@@ -1,0 +1,8 @@
+# 2-19 预演：uvicorn + curl（本机未安装 uvicorn，未实跑；仅命令与预期）
+# 先安装依赖：python -m pip install fastapi uvicorn httpx
+uvicorn app.main:app --host 127.0.0.1 --port 8000
+curl.exe -s http://127.0.0.1:8000/healthz
+curl.exe -s "http://127.0.0.1:8000/parks?q=%E5%87%A4%E5%87%B0%E5%B1%B1"
+curl.exe -s "http://127.0.0.1:8000/parks/near?lon=104.0657&lat=30.6570&radius_m=1000&limit=3"
+curl.exe -s -o NUL -w "%{http_code}" "http://127.0.0.1:8000/earthquakes?west=105&east=103&south=29.5&north=31.5"
+# 预期：healthz 352/129/5432；q=凤凰山 1 条；near count=10 最近 496.4 m；非法 bbox 输出 422

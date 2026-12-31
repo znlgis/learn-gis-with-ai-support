@@ -1,0 +1,5 @@
+operation,method,build_ms,query_ms,hits,equal_to_brute
+"bbox query (102.5,29.5,105.0,31.5)",brute_force,0.0,3.796,14,True
+"bbox query (102.5,29.5,105.0,31.5)",grid_cell_1deg,27.92,0.009,14,True
+"bbox query (102.5,29.5,105.0,31.5)",packed_rtree_M32,63.98,6.572,14,True
+"bbox query (102.5,29.5,105.0,31.5)",shapely_STRtree,524.22,3.331,14,True

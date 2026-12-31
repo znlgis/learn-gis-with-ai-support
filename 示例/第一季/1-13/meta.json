@@ -1,0 +1,67 @@
+{
+  "episode": "1-13",
+  "season": "第一季",
+  "title": "GIS 数据一多就乱？先搭一个能交付的数据工程",
+  "summary": "只读审计课程 数据/ 的目录、MANIFEST（123 条记录/21 个数据集/全量 SHA-256）、CRS 与字段抽检、GeoParquet 导出与 DuckDB 校验，并审计 7 条 AI 数据字典说法。",
+  "kind": [
+    "data-audit",
+    "pipeline",
+    "report",
+    "sql"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第一季/1-13/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/audit_report.md",
+    "outputs/data_package_dictionary.md",
+    "outputs/directory_inventory.csv",
+    "outputs/manifest_issues.json",
+    "outputs/manifest_records_audit.csv",
+    "outputs/crs_register.csv",
+    "outputs/dataset_fields.csv",
+    "outputs/ai_dictionary_audit.csv",
+    "outputs/geoparquet_check.json",
+    "outputs/parks.geoparquet",
+    "outputs/audit_chart.png"
+  ],
+  "data_used": [
+    "数据/MANIFEST.csv",
+    "数据/按集索引.csv",
+    "数据/数据字典.md",
+    "数据/02_城市OSM/chengdu_osm.gpkg",
+    "数据/02_城市OSM/parks.geojson",
+    "数据/01_全球底图/natural_earth_110m.gpkg",
+    "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+    "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+    "数据/04_DEM与地形/dem_chengdu_30m.tif",
+    "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+    "数据/_unused/io_lulc_2018_chengdu_UNUSED.tif",
+    "数据/_unused/README.txt",
+    "数据/_staging/tts_duration_report.json",
+    "数据/许可/OSM_ODbL_notice.txt"
+  ],
+  "license": [
+    "© OpenStreetMap contributors（ODbL 1.0）",
+    "Copernicus Sentinel Data Licence",
+    "Natural Earth（公有领域）",
+    "Mapzen Terrain Tiles / SRTMGL1（CC BY 4.0）",
+    "ESA WorldCover 2021（CC BY 4.0）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "GDAL 3.13+（ogr2ogr、gdalinfo、Parquet 驱动）",
+    "geopandas/pyogrio",
+    "duckdb 2.0.1",
+    "matplotlib"
+  ],
+  "unverified_external": [],
+  "steps_covered": [
+    "步骤 1：清点目录与 MANIFEST（已实测）",
+    "步骤 2：审计脚本 audit_data.py（已实测逻辑）",
+    "步骤 3：抽检 CRS、字段、要素数（已实测）",
+    "步骤 4：导出 GeoParquet（已实测）",
+    "步骤 5：AI 数据字典审计"
+  ],
+  "verified": true
+}

@@ -1,0 +1,50 @@
+{
+  "episode": "2-20",
+  "season": "第二季",
+  "title": "MapLibre 与矢量瓦片样式：把地图做快，让样式会说话",
+  "summary": "用 GDAL 将成都公园切成 z10–14 MVT（实测 92 个 pbf、124,945 字节）并把 6,942 个 POI 打成 MBTiles（99 瓦片、986,062 字节）；用本地化 MapLibre 5.9.0 页面做三档面积数据驱动样式，Edge headless 实截 GeoJSON 模式渲染结果。",
+  "kind": [
+    "webgis",
+    "map",
+    "performance",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-20/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/mvt_stats.json",
+    "outputs/mbtiles_stats.json",
+    "outputs/perf_comparison.png",
+    "outputs/map_geojson.png",
+    "outputs/pois.mbtiles"
+  ],
+  "data_used": [
+    "数据/02_城市OSM/parks.geojson",
+    "数据/02_城市OSM/pois.geojson",
+    "数据/02_城市OSM/roads_major.geojson",
+    "数据/02_城市OSM/hospitals.geojson"
+  ],
+  "license": [
+    "© OpenStreetMap contributors（ODbL 1.0，取于 2026-12-27）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "GDAL 3.13+（ogr2ogr MVT/MBTiles 驱动）",
+    "Node 26",
+    "Chromium 系浏览器（Edge/Chrome，可选；headless/CDP 截图，可用 EXAMPLE_BROWSER 指定）"
+  ],
+  "unverified_external": [
+    "MapLibre MVT 模式浏览器渲染（headless 下不稳定；页面保留手动校验）",
+    "DevTools Network 逐请求验收与 source-layer 错误实验",
+    "浏览器截图（可选）：无 Chromium 系浏览器时跳过"
+  ],
+  "steps_covered": [
+    "步骤 1：输入核对",
+    "步骤 2：把 parks 切成 MVT 目录（已实测）",
+    "步骤 3：把 pois 打成 MBTiles（已实测）",
+    "步骤 4：MapLibre 最小页面与加载瓦片（需预演）",
+    "步骤 5：10 万级要素的取舍与验证（方法）"
+  ],
+  "verified": true
+}

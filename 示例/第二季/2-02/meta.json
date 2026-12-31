@@ -1,0 +1,58 @@
+{
+  "episode": "2-02",
+  "season": "第二季",
+  "title": "网络分析：从缓冲区到真实路网，1 公里到底能走到哪",
+  "summary": "用成都 OSM 数据在 EPSG:32648 下按 8 m 格点建无向路网（30,274 节点/35,226 边/53 分量），计算 129 家医院与 135 个命名公园的吸附距离，对比 1 km 直线缓冲（101/135）与 Dijkstra 路网服务区（节点口径 70/135、门到门口径 36/135），并给出 1.2 km 步行版本、青羊区单院样例、地图与测试。",
+  "kind": [
+    "network-analysis",
+    "map",
+    "report",
+    "tests"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-02/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/layer_audit.json",
+    "outputs/layer_counts.csv",
+    "outputs/graph_stats.json",
+    "outputs/hospital_snap_distances.csv",
+    "outputs/park_snap_distances.csv",
+    "outputs/park_accessibility.csv",
+    "outputs/accessibility_compare.csv",
+    "outputs/qingyang_hospital.json",
+    "outputs/accessibility_map.png",
+    "outputs/snap_distance_hist.png",
+    "outputs/qingyang_service_area.png",
+    "outputs/report.md",
+    "outputs/pytest_output.txt"
+  ],
+  "data_used": [
+    "数据/02_城市OSM/chengdu_osm.gpkg",
+    "数据/02_城市OSM/roads_major.geojson"
+  ],
+  "license": [
+    "© OpenStreetMap contributors（ODbL 1.0）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "geopandas 1.2+",
+    "shapely 2.2+",
+    "networkx 3.7+",
+    "scipy 1.18+",
+    "pandas",
+    "matplotlib",
+    "pytest"
+  ],
+  "unverified_external": [
+    "OSMnx（可选对照，环境前提，未在本机实跑；提供 osmnx_optional_preview.py 与 requirements-optional.txt）"
+  ],
+  "steps_covered": [
+    "步骤 1：看数据与字段",
+    "步骤 2：投影与节点化建图",
+    "步骤 3：连通性与吸附检查",
+    "步骤 4：1 km 直线缓冲对照与路网服务区",
+    "步骤 5（可选对照，环境前提）：OSMnx"
+  ],
+  "verified": true
+}

@@ -1,0 +1,40 @@
+{
+  "single_drag": {
+    "duration_ms": 3000,
+    "move_events": 180,
+    "moveend_events": 1,
+    "requests_without_debounce": 180,
+    "requests_with_moveend_plus_300ms": 1
+  },
+  "five_rapid_drags": {
+    "move_events": 10,
+    "estimated_requests_with_move": 10,
+    "requests_moveend_debounced": "2–5",
+    "aborted_old_requests": "至少 1",
+    "final_status_example": "范围内 14 条，显示 14 条",
+    "limit_max": 200,
+    "total_earthquakes": 66453
+  },
+  "first_screen": {
+    "lazy": {
+      "files": [
+        "data/parks.geojson",
+        "data/hospitals.geojson"
+      ],
+      "bytes": 258347,
+      "note": "公园 195,326 B + 医院 63,021 B；POI 仅点击“加载 POI”后请求"
+    },
+    "all_geojson": {
+      "files": [
+        "parks",
+        "pois",
+        "hospitals",
+        "roads_major"
+      ],
+      "bytes": 2909469
+    },
+    "pois_bytes": 1749990,
+    "roads_bytes": 901132,
+    "hospitals_bytes": 63021
+  }
+}

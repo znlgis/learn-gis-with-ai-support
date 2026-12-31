@@ -1,0 +1,14 @@
+﻿method,class_index,lower_ha,upper_ha,upper_inclusive,count,pct_of_named
+equal_interval,1,0.0,37.58,True,132,97.8
+equal_interval,2,37.58,75.15,True,1,0.7
+equal_interval,3,75.15,112.73,True,1,0.7
+equal_interval,4,112.73,150.31,True,1,0.7
+quantile,1,0.1175,0.5447,True,34,25.2
+quantile,2,0.5447,2.9775,True,33,24.4
+quantile,3,2.9775,7.5379,True,34,25.2
+quantile,4,7.5379,150.301,True,34,25.2
+custom,1,0.0,1.0,False,41,30.4
+custom,2,1.0,5.0,False,45,33.3
+custom,3,5.0,15.0,False,36,26.7
+custom,4,15.0,50.0,False,11,8.1
+custom,5,50.0,160.0,False,2,1.5

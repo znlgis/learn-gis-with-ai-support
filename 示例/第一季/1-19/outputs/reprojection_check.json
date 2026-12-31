@@ -1,0 +1,50 @@
+{
+  "source": {
+    "file": "outputs/lidar_dem_32618.tif",
+    "from": "EPSG:3857",
+    "to": "EPSG:32618",
+    "tr": [
+      2,
+      2
+    ]
+  },
+  "warped": {
+    "size": [
+      152,
+      156
+    ],
+    "pixel_size": [
+      2.0,
+      2.0
+    ],
+    "origin": [
+      248334.31,
+      4389166.774
+    ],
+    "dtype": "float64",
+    "nodata": -9999.0,
+    "min": 108.85,
+    "max": 118.783,
+    "mean": 114.033,
+    "std": 2.49,
+    "valid_pixels": 11895,
+    "total_pixels": 23712,
+    "valid_fraction_pct": 50.16,
+    "epsg": 32618,
+    "compression": "DEFLATE",
+    "bytes": 88746
+  },
+  "center_lat_deg": 39.6139,
+  "center_lon_deg": -77.92984,
+  "scale_factor_3857_over_ground": 1.2981,
+  "ground_m_per_3857_pixel_m": 1.54,
+  "ground_m_per_utm_pixel_m": 2.0,
+  "distance_check": {
+    "delta_x_3857_m": 100.0,
+    "utm_ground_m": 77.17,
+    "ratio_3857_over_utm": 1.2958,
+    "note": "在 EPSG:3857 上量 100 m，对应地面约 77 m；2 m 像元对应地面约 1.54 m（文案约 1.55 m）"
+  },
+  "conclusion": "EPSG:3857 非等距投影：不能直接算长度、面积、坡度、体积；应重投影到当地 UTM（本区 EPSG:32618）后再计算",
+  "valid_pixels_note": "文案记 11,894，本机 GDAL 3.13.4 gdalwarp 实测 11,895（差 1 像元，边界重采样差异），比例均约 50.16%"
+}

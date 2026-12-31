@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>成都公园与医院 · 最小静态 WebGIS（2-17 部署演示）</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>成都公园与医院 · 最小静态 WebGIS</h1>
+      <p class="sub">离线演示：本地 GeoJSON + 原生 Canvas 渲染，无外部 CDN 依赖 · 2-17 部署与运维示例</p>
+    </div>
+    <div class="stats" id="stats">加载数据中…</div>
+  </header>
+  <main>
+    <aside class="panel">
+      <h2>图层开关</h2>
+      <label><input type="checkbox" id="toggle-roads" checked> 主要道路 <span id="count-roads">…</span></label>
+      <label><input type="checkbox" id="toggle-parks" checked> 公园 <span id="count-parks">…</span></label>
+      <label><input type="checkbox" id="toggle-hospitals" checked> 医院 <span id="count-hospitals">…</span></label>
+      <hr>
+      <h2>操作</h2>
+      <button id="btn-reset">重置视图</button>
+      <button id="btn-fit">适应全图</button>
+      <p class="hint">点击地图上的公园或医院查看属性；滚轮缩放、拖拽平移。</p>
+      <div id="popup" class="popup" hidden></div>
+      <hr>
+      <h2>数据口径</h2>
+      <ul class="notes">
+        <li>范围：成都 OSM 抽样的公园面、医院面与主要道路线（EPSG:4326，WGS84）。</li>
+        <li>绘制方式：等距圆柱近似（按纬度余弦校正），仅用于浏览，不作测量。</li>
+        <li>公园/医院为面要素，地图上以质心点或简化边界表示；面积字段为源数据属性。</li>
+      </ul>
+    </aside>
+    <section class="map-wrap">
+      <canvas id="map" width="1200" height="820" aria-label="成都公园医院道路地图"></canvas>
+      <div class="legend">
+        <span><i class="sw roads"></i>主要道路</span>
+        <span><i class="sw parks"></i>公园</span>
+        <span><i class="sw hospitals"></i>医院</span>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>数据：© OpenStreetMap contributors，ODbL 1.0，数据取于 2026-12-27（课程数据包）</span>
+    <span>许可原文见 数据/许可/OSM_ODbL_notice.txt · 仅作教学演示，不用于导航或规划</span>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

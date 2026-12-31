@@ -1,0 +1,196 @@
+{
+  "episode": "2-17",
+  "title": "部署 WebGIS 与运维：Docker Compose、Nginx、HTTPS、监控",
+  "executed_locally": [
+    "site build",
+    "python http.server probe",
+    "local_server probe",
+    "backup-delete-restore drill",
+    "Edge headless screenshot",
+    "config static review"
+  ],
+  "unverified_external": [
+    "Docker Compose 运行（本机无 Docker）",
+    "Nginx 1.27 服务（本机未安装）",
+    "HTTPS 证书与 Caddy/Let's Encrypt（需公网域名与云服务器）"
+  ],
+  "site_assets": {
+    "parks.geojson": {
+      "bytes": 195326,
+      "sha256": "4c4a58fa1df0c970f1826e78a3f6b1e701ab05d334e7c7807f27fbc51b06545f",
+      "source": "数据/02_城市OSM/parks.geojson"
+    },
+    "hospitals.geojson": {
+      "bytes": 63021,
+      "sha256": "03bf1b24d057351318a6d4e7821bc4d4a428329e6d190c03368928ace4298199",
+      "source": "数据/02_城市OSM/hospitals.geojson"
+    },
+    "roads_major.geojson": {
+      "bytes": 901132,
+      "sha256": "d2cc4fb5392810e7af39a966aedc2fc50ec30c6257841e68c112cccc14462253",
+      "source": "数据/02_城市OSM/roads_major.geojson"
+    }
+  },
+  "http_probes": {
+    "python_http_server": {
+      "base_url": "http://127.0.0.1:63655",
+      "bind": "127.0.0.1",
+      "head_parks": {
+        "status": 200,
+        "headers": {
+          "server": "SimpleHTTP/0.6 Python/3.12.16",
+          "date": "Wed, 30 Dec 2026 20:01:53 GMT",
+          "content-type": "application/octet-stream",
+          "content-length": "195326",
+          "last-modified": "Wed, 30 Dec 2026 14:35:55 GMT"
+        }
+      },
+      "get_parks": {
+        "status": 200,
+        "bytes": 195326,
+        "sha256": "4c4a58fa1df0c970f1826e78a3f6b1e701ab05d334e7c7807f27fbc51b06545f"
+      },
+      "note": "python -m http.server 的 Content-Type 可能为 application/octet-stream 或 application/geo+json，以实际响应为准"
+    },
+    "local_server_nginx_equivalent": {
+      "base_url": "http://127.0.0.1:63659",
+      "bind": "127.0.0.1",
+      "healthz": {
+        "status": 200,
+        "body": "ok\n",
+        "headers": {
+          "server": "gis2-2-17/1.0 Python/3.12.16",
+          "date": "Wed, 30 Dec 2026 20:01:54 GMT",
+          "content-type": "text/plain; charset=utf-8",
+          "content-length": "3",
+          "cache-control": "no-store"
+        }
+      },
+      "head_parks": {
+        "status": 200,
+        "headers": {
+          "server": "gis2-2-17/1.0 Python/3.12.16",
+          "date": "Wed, 30 Dec 2026 20:01:54 GMT",
+          "content-type": "application/geo+json; charset=utf-8",
+          "content-length": "195326",
+          "cache-control": "public, max-age=300"
+        }
+      },
+      "missing_data": {
+        "status": 404,
+        "bytes": 14
+      },
+      "index": {
+        "status": 200,
+        "bytes": 2383
+      }
+    },
+    "edge_screenshot": {
+      "file": "outputs/site_screenshot.png",
+      "bytes": 200036,
+      "window": "1440x900",
+      "url": "http://127.0.0.1:63659/index.html",
+      "note": "Edge 输出可能包含无关 stderr 日志；截图非空即页面已渲染"
+    }
+  },
+  "backup_restore": {
+    "timestamp": "20261231-040155",
+    "site": "site/",
+    "backup_zip": "ops/backup/site-20261231-040155.zip",
+    "backup_zip_bytes": 217120,
+    "backup_zip_sha256": "e9b1e733eea1d7f538255cfeb15b0a9de3adfc7cae3bc3b9cdfd2e780684d6ff",
+    "sha256_file": "ops/backup/site-20261231-040155.sha256",
+    "drill_copy": "ops/drill/site（恢复演练临时副本，结束后清理）",
+    "deleted": "ops/drill/site/data/parks.geojson",
+    "restore_dir": "ops/restore（恢复目录，结束后清理）",
+    "restored_parks_sha256": "4c4a58fa1df0c970f1826e78a3f6b1e701ab05d334e7c7807f27fbc51b06545f",
+    "source_parks_sha256": "4c4a58fa1df0c970f1826e78a3f6b1e701ab05d334e7c7807f27fbc51b06545f",
+    "hash_match_source": true,
+    "restored_http": {
+      "status": 200,
+      "content_length": 195326,
+      "sha256_match": true
+    },
+    "note": "删除与恢复均在演练副本/恢复目录执行，未删除正式 site/；zip 哈希记录于 .sha256 文件"
+  },
+  "config_review": {
+    "static_checks": {
+      "compose_image_nginx_1_27_alpine": true,
+      "compose_binds_loopback_only": true,
+      "compose_healthcheck_healthz": true,
+      "compose_site_readonly": true,
+      "nginx_healthz_exact": true,
+      "nginx_data_cache_control": true,
+      "nginx_data_404_no_spa_fallback": true,
+      "nginx_no_hidden_files": true,
+      "caddy_https_draft_present": true,
+      "https_checklist_present": true
+    },
+    "compose_file": "ops/compose.yaml",
+    "nginx_file": "ops/nginx.conf",
+    "caddy_file": "ops/Caddyfile",
+    "https_checklist": "ops/https_checklist.md",
+    "scripts": [
+      "ops/backup.ps1",
+      "ops/deploy_check.ps1",
+      "ops/local_server.py"
+    ],
+    "published_ports": [
+      "127.0.0.1:8080:80"
+    ],
+    "exposure_warnings": [],
+    "executed_with_docker": false,
+    "executed_with_nginx": false,
+    "executed_with_https": false,
+    "note": "Docker Compose、Nginx 1.27、HTTPS/Let's Encrypt/Caddy 未在本机安装/执行；本机用 local_server.py 对齐 nginx.conf 语义实测（仅 127.0.0.1）"
+  },
+  "checks": [
+    {
+      "name": "site_assets_hash_match",
+      "passed": true,
+      "detail": "parks 195326, hospitals 63021, roads_major 901132"
+    },
+    {
+      "name": "http_parks_200_195326",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "name": "http_missing_404",
+      "passed": true,
+      "detail": 404
+    },
+    {
+      "name": "http_healthz_200",
+      "passed": true,
+      "detail": "ok\n"
+    },
+    {
+      "name": "backup_restore_hash",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "edge_screenshot",
+      "passed": true,
+      "detail": 200036
+    },
+    {
+      "name": "config_review",
+      "passed": true,
+      "detail": {
+        "compose_image_nginx_1_27_alpine": true,
+        "compose_binds_loopback_only": true,
+        "compose_healthcheck_healthz": true,
+        "compose_site_readonly": true,
+        "nginx_healthz_exact": true,
+        "nginx_data_cache_control": true,
+        "nginx_data_404_no_spa_fallback": true,
+        "nginx_no_hidden_files": true,
+        "caddy_https_draft_present": true,
+        "https_checklist_present": true
+      }
+    }
+  ],
+  "runtime_seconds": 3.7
+}

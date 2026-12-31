@@ -1,0 +1,145 @@
+{
+  "episode": "1-17",
+  "title": "一张照片怎么变成地图？摄影测量基础",
+  "inventory": {
+    "rows": 18,
+    "jpg_files_in_dir": 18,
+    "bytes_sum": 10263338,
+    "width_unique": [
+      1600
+    ],
+    "height_unique": [
+      900
+    ],
+    "gps_ok_all_yes": true,
+    "filename_sequence": [
+      "DJI_0018.JPG",
+      "DJI_0035.JPG"
+    ]
+  },
+  "hash": {
+    "DJI_0018_sha256": "3E17EAEDF2B561A802FB9FC85163C2B5A5F60F4A2D645E3013FFA558B4E5D99C",
+    "all_18_match_inventory": true,
+    "mismatches": []
+  },
+  "exif_DJI_0018": {
+    "filename": "DJI_0018.JPG",
+    "size": [
+      1600,
+      900
+    ],
+    "make": "DJI",
+    "model": "FC300S",
+    "datetime": "2016:06:23 16:31:59",
+    "gps_lat_dms": [
+      46.0,
+      50.0,
+      33.3855
+    ],
+    "gps_lon_dms": [
+      91.0,
+      59.0,
+      40.4156
+    ],
+    "gps_lat_ref": "N",
+    "gps_lon_ref": "W",
+    "gps_alt": 198.309,
+    "lat_dd": 46.842607,
+    "lon_dd": -91.99456,
+    "inventory_lat": 46.8426071,
+    "inventory_lon": -91.9945599,
+    "inventory_alt_m": 198.31
+  },
+  "spacing": {
+    "segments": 17,
+    "mean_m": 15.03,
+    "min_m": 13.43,
+    "max_m": 25.86,
+    "total_m": 255.6,
+    "two_largest_gaps_m": [
+      25.86,
+      25.42,
+      14.09,
+      14.08
+    ],
+    "method": "球面近似：dlat=R*Δφ，dlon=R*Δλ*cos(φ)，R=6371000 m（米级误差）"
+  },
+  "overlap_assumption": {
+    "assumptions": {
+      "fov_deg": 80.0,
+      "height_m": 198.55,
+      "note": "FOV 与 H 均为教学假设，不是实测相机参数；数据无地面高程/内参"
+    },
+    "ground_width_m": 333.2,
+    "mean_pct": 95.5,
+    "min_pct": 92.2,
+    "max_pct": 96.0,
+    "formula": "ground_width = 2 * H * tan(FOV/2); overlap% = (1 - spacing / ground_width) * 100"
+  },
+  "data_boundaries": {
+    "inventory_rows": 18,
+    "jpg_files": 18,
+    "lat_range": [
+      46.8422816,
+      46.8430381
+    ],
+    "lon_range": [
+      -91.9945599,
+      -91.9934553
+    ],
+    "alt_range": [
+      198.31,
+      198.71
+    ],
+    "alt_mean_m": 198.554,
+    "all_gps_ok": true,
+    "has_gcp_files": 0,
+    "odm_outputs_present": 0,
+    "camera_intrinsics_fields": [],
+    "license_file": "LICENSE_brighton_beach_BSD-2-Clause.txt",
+    "license_bytes": 1319
+  },
+  "lidar_reference": {
+    "available": true,
+    "file": "数据/06_点云与无人机/lidar_plot.laz",
+    "pdal_version": "2.10.0 (git-version: eb9126)",
+    "count": 782682,
+    "bounds": {
+      "maxx": -8674919.3,
+      "maxy": 4810193.7,
+      "maxz": 294.72,
+      "minx": -8675299.26,
+      "miny": 4809803.7,
+      "minz": 104.16
+    },
+    "crs": "EPSG:3857",
+    "dataformat_id": 7,
+    "compressed": true,
+    "is_from_these_photos": false,
+    "is_chengdu": false,
+    "note": "USGS 3DEP 马里兰 Poolesville 附近小样区（非本航片重建、非成都）"
+  },
+  "odm": {
+    "executed": false,
+    "reason": "环境前提：本机未安装 Docker / OpenDroneMap，未运行重建，也不声称已生成正射/DSM",
+    "preview_script": "ops/odm_brighton.ps1"
+  },
+  "figures": [
+    "outputs/photo_geometry.png",
+    "outputs/photogrammetry_diagram.png",
+    "outputs/photo_contact_sheet.png"
+  ],
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/results.md",
+    "outputs/inventory_qc.json",
+    "outputs/spacing.csv",
+    "outputs/lidar_summary.json",
+    "outputs/odm_plan.json",
+    "outputs/photo_geometry.png",
+    "outputs/photogrammetry_diagram.png",
+    "outputs/photo_contact_sheet.png"
+  ],
+  "checks_passed": true,
+  "elapsed_sec": 1.46
+}

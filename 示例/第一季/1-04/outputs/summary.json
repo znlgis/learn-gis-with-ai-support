@@ -1,0 +1,362 @@
+{
+  "episode": "1-04",
+  "title": "遥感影像一打开全是黑？栅格与 NDVI 入门",
+  "status": "ok",
+  "steps_verified_locally": [
+    "步骤 1：读取堆栈、SCL 与年度 NDVI 元数据",
+    "步骤 2：生成真彩色预览（GDAL/Python 线性拉伸；QGIS 可选查看不作为前提）",
+    "步骤 3：计算 NDVI（gdal_calc 实测命令）",
+    "步骤 4：SCL 统计与去云对比",
+    "步骤 5（可选验证）：重投影后的像元变化（gdalwarp）"
+  ],
+  "steps_environment_only": [],
+  "stack": {
+    "width": 1640,
+    "height": 1290,
+    "bands": 6,
+    "dtype": "UInt16",
+    "nodata": 0.0,
+    "pixel_size": [
+      10.0,
+      -10.0
+    ],
+    "crs": "EPSG:32648",
+    "corner_ul_wgs84": [
+      103.878673,
+      30.724989
+    ],
+    "corner_lr_wgs84": [
+      104.051083,
+      30.609966
+    ],
+    "utm_grid_km2": 211.56
+  },
+  "stack_band_stats": [
+    {
+      "index": 1,
+      "name": "B02",
+      "dtype": "UInt16",
+      "nodata": 0.0,
+      "min": 1.0,
+      "max": 16074.0,
+      "mean": 924.4877,
+      "std": 983.9067,
+      "valid_pixels": 2115599,
+      "total_pixels": 2115600,
+      "valid_percent": 100.0
+    },
+    {
+      "index": 2,
+      "name": "B03",
+      "dtype": "UInt16",
+      "nodata": 0.0,
+      "min": 79.0,
+      "max": 14443.0,
+      "mean": 1112.953,
+      "std": 866.7122,
+      "valid_pixels": 2115600,
+      "total_pixels": 2115600,
+      "valid_percent": 100.0
+    },
+    {
+      "index": 3,
+      "name": "B04",
+      "dtype": "UInt16",
+      "nodata": 0.0,
+      "min": 27.0,
+      "max": 18966.0,
+      "mean": 1040.2988,
+      "std": 874.5768,
+      "valid_pixels": 2115600,
+      "total_pixels": 2115600,
+      "valid_percent": 100.0
+    },
+    {
+      "index": 4,
+      "name": "B08",
+      "dtype": "UInt16",
+      "nodata": 0.0,
+      "min": 47.0,
+      "max": 16776.0,
+      "mean": 2551.8945,
+      "std": 1043.4712,
+      "valid_pixels": 2115600,
+      "total_pixels": 2115600,
+      "valid_percent": 100.0
+    },
+    {
+      "index": 5,
+      "name": "B11",
+      "dtype": "UInt16",
+      "nodata": 0.0,
+      "min": 160.0,
+      "max": 15169.0,
+      "mean": 2063.6791,
+      "std": 664.9828,
+      "valid_pixels": 2115600,
+      "total_pixels": 2115600,
+      "valid_percent": 100.0
+    },
+    {
+      "index": 6,
+      "name": "B12",
+      "dtype": "UInt16",
+      "nodata": 0.0,
+      "min": 116.0,
+      "max": 15084.0,
+      "mean": 1485.3099,
+      "std": 638.6815,
+      "valid_pixels": 2115600,
+      "total_pixels": 2115600,
+      "valid_percent": 100.0
+    }
+  ],
+  "single_band_check": {
+    "b04_mean": 1040.2988,
+    "b08_mean": 2551.8945,
+    "matches_stack": true
+  },
+  "true_color_preview": {
+    "size": [
+      1640,
+      1290
+    ],
+    "dtype": "Byte",
+    "preview_size": [
+      546,
+      430
+    ],
+    "preview_mean_rgb": [
+      83.46,
+      89.16,
+      72.34
+    ],
+    "preview_nonzero_pct": 100.0,
+    "official_tci_mean_band1": 99.25,
+    "official_tci_range": [
+      3,
+      255
+    ],
+    "gdal_translate_equivalent_command": "gdal_translate -b 3 -b 2 -b 1 -scale 0 3000 0 255 -ot Byte 数据/03_遥感影像/s2_l2a_20230903_stack.tif outputs/tci_preview_full.tif"
+  },
+  "ndvi": {
+    "min": -0.621,
+    "max": 0.9633,
+    "mean": 0.4186,
+    "std": 0.2629,
+    "valid_pixels": 2115600,
+    "total_pixels": 2115600,
+    "valid_percent": 100.0,
+    "dtype": "Float32",
+    "nodata": -9999.0,
+    "size": [
+      1640,
+      1290
+    ],
+    "pixel_size": [
+      10.0,
+      -10.0
+    ],
+    "b04_zero_pixels": 0,
+    "b08_zero_pixels": 0,
+    "max_abs_diff_gdal_calc_vs_numpy": 0.0,
+    "file_bytes": 6904108,
+    "compress": "DEFLATE, PREDICTOR=3, ZLEVEL=9, TILED=YES",
+    "negative_pixels": 61499,
+    "negative_pct": 2.9,
+    "min_signed_note": "DN 直接相减前已 astype(float32)，无 UInt16 下溢；B04/B08 无 0 值，无除零像元。"
+  },
+  "scl": {
+    "total_pixels": 2115600,
+    "class_counts": {
+      "2": 4,
+      "3": 95832,
+      "4": 783620,
+      "5": 1183268,
+      "6": 1844,
+      "7": 3012,
+      "8": 13264,
+      "9": 34756
+    },
+    "class_table": [
+      {
+        "scl_class": 2,
+        "meaning": "暗区/黑像素",
+        "pixels": 4,
+        "pct": 0.0,
+        "is_cloud_related": false
+      },
+      {
+        "scl_class": 3,
+        "meaning": "云影",
+        "pixels": 95832,
+        "pct": 4.53,
+        "is_cloud_related": true
+      },
+      {
+        "scl_class": 4,
+        "meaning": "植被",
+        "pixels": 783620,
+        "pct": 37.04,
+        "is_cloud_related": false
+      },
+      {
+        "scl_class": 5,
+        "meaning": "裸地",
+        "pixels": 1183268,
+        "pct": 55.93,
+        "is_cloud_related": false
+      },
+      {
+        "scl_class": 6,
+        "meaning": "水体",
+        "pixels": 1844,
+        "pct": 0.09,
+        "is_cloud_related": false
+      },
+      {
+        "scl_class": 7,
+        "meaning": "未分类",
+        "pixels": 3012,
+        "pct": 0.14,
+        "is_cloud_related": false
+      },
+      {
+        "scl_class": 8,
+        "meaning": "云中置信",
+        "pixels": 13264,
+        "pct": 0.63,
+        "is_cloud_related": true
+      },
+      {
+        "scl_class": 9,
+        "meaning": "云高置信",
+        "pixels": 34756,
+        "pct": 1.64,
+        "is_cloud_related": true
+      }
+    ],
+    "cloud_related_classes": [
+      0,
+      1,
+      3,
+      8,
+      9,
+      10
+    ],
+    "cloud_pixels": 143852,
+    "cloud_pct": 6.8,
+    "valid_after_scl": 1971748,
+    "ndvi_all_mean": 0.4186,
+    "ndvi_after_scl_mean": 0.4337,
+    "mean_shift": 0.0151,
+    "check_sum_valid_plus_cloud": 2115600,
+    "negative_pixels": 61499,
+    "negative_pct": 2.9,
+    "note": "云掩膜类别 0/1/3/8/9/10；掩膜后均值略高于全图均值。年度 ndvi_2023_103.92.tif 是另一 AOI/网格（1159×1008），不可与本景均值直接比较。"
+  },
+  "reprojection_3857": {
+    "command": "gdalwarp -t_srs EPSG:3857 -te 11570000 3560000 11600000 3585000 数据/03_遥感影像/s2_S2A_20230903_B04.tif <temp>/b04_3857.tif -overwrite",
+    "source_size": [
+      1640,
+      1290
+    ],
+    "source_pixel_size_m": [
+      10.0,
+      -10.0
+    ],
+    "target_crs": "EPSG:3857",
+    "target_bounds": [
+      11570000,
+      3560000,
+      11600000,
+      3585000
+    ],
+    "target_size": [
+      2582,
+      2151
+    ],
+    "target_pixel_size_m": [
+      11.6189,
+      -11.6225
+    ],
+    "target_valid_pixels": 273091,
+    "note": "从 10 m UTM 网格换到 Web Mercator 后像元变为约 11.62 m（该纬度尺度放大）；重投影会重采样，面积/距离分析不应在 3857 上直接做。"
+  },
+  "annual_ndvi_2023": {
+    "file": "数据/03_遥感影像/ndvi_2023_103.92.tif",
+    "dtype": "Float32",
+    "nodata": -9999.0,
+    "size": [
+      1159,
+      1008
+    ],
+    "pixel_size": [
+      10.0,
+      -10.0
+    ],
+    "min": -0.6047,
+    "max": 0.9315,
+    "mean": 0.4058,
+    "std": 0.2413,
+    "valid_pixels": 1082924,
+    "total_pixels": 1168272,
+    "valid_percent": 92.69
+  },
+  "key_numbers_match_copy": {
+    "stack_size": "1640×1290×6, EPSG:32648, 10 m",
+    "b04_mean": 1040.3,
+    "b08_mean": 2551.89,
+    "ndvi_min": -0.6209677,
+    "ndvi_max": 0.9632845,
+    "ndvi_mean": 0.4186026,
+    "ndvi_valid_pixels": 2115600,
+    "cloud_pixels": 143852,
+    "cloud_pct": 6.8,
+    "valid_after_scl": 1971748,
+    "ndvi_after_scl_mean": 0.4337,
+    "negative_pixels": 61499,
+    "reproj_size": [
+      2582,
+      2151
+    ],
+    "reproj_pixel_size": [
+      11.6189,
+      -11.6225
+    ],
+    "annual_ndvi_valid": 1082924,
+    "annual_ndvi_mean": 0.4058,
+    "all_matched": true
+  },
+  "external_optional_note": "QGIS 仅作为可选查看方式（步骤 2 文案注明 QGIS/GDAL 均可），本示例用 GDAL/Python 完成，QGIS 未在本机实跑也不构成复现前提。",
+  "files": [
+    {
+      "path": "outputs/raster_metadata.json",
+      "bytes": 3779
+    },
+    {
+      "path": "outputs/scl_stats.json",
+      "bytes": 1912
+    },
+    {
+      "path": "outputs/reprojection_check.json",
+      "bytes": 706
+    },
+    {
+      "path": "outputs/ndvi_20230903.tif",
+      "bytes": 6904108
+    },
+    {
+      "path": "outputs/tci_preview.png",
+      "bytes": 559635
+    },
+    {
+      "path": "outputs/ndvi_scl_comparison.png",
+      "bytes": 1618492
+    },
+    {
+      "path": "outputs/ndvi_notes.md",
+      "bytes": 3279
+    }
+  ]
+}

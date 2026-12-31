@@ -1,0 +1,207 @@
+{
+  "episode": "1-07",
+  "title": "缓冲区不是随便画：矢量空间分析",
+  "status": "ok",
+  "steps_verified_locally": [
+    "步骤 1：确认数据与 CRS",
+    "步骤 2：验证 4326 缓冲陷阱与 0.01 度真实距离",
+    "步骤 3：正确的 1 公里缓冲并集与覆盖统计",
+    "步骤 4：单公园缓冲与体积感检查",
+    "步骤 5：裁剪/范围筛选（S2 范围）"
+  ],
+  "steps_environment_only": [
+    "步骤 6（环境前提）：网络分析与交互出图（OSMnx 未安装 / QGIS 未实跑；提供 pipeline/osmnx_reference.py 与 config/ 说明）"
+  ],
+  "layer_counts": {
+    "parks": 352,
+    "hospitals": 129,
+    "pois": 6942,
+    "universities": 37,
+    "roads": 7685,
+    "water": 160
+  },
+  "crs": "EPSG:4326",
+  "coverage_1000m": {
+    "radius_m": 1000,
+    "sum_buffer_km2": 1385.07,
+    "union_km2": 246.51,
+    "overlap_km2": 1138.56,
+    "study_bbox_km2": 251.8,
+    "coverage_pct_of_bbox": 97.9,
+    "hospitals_total": 129,
+    "hospitals_inside": 107,
+    "hospitals_pct": 82.9,
+    "pois_total": 6942,
+    "pois_inside": 6921,
+    "pois_pct": 99.7,
+    "universities_total": 37,
+    "universities_inside": 28,
+    "universities_pct": 75.7,
+    "hosp_dist_le_radius": 107,
+    "hosp_dist_median_m": 397.5,
+    "hosp_dist_min_m": 0.0,
+    "hosp_dist_max_m": 5096.6
+  },
+  "coverage_500m": {
+    "radius_m": 500,
+    "sum_buffer_km2": 424.53,
+    "union_km2": 175.4,
+    "overlap_km2": 249.13,
+    "study_bbox_km2": 251.8,
+    "coverage_pct_of_bbox": 69.7,
+    "hospitals_total": 129,
+    "hospitals_inside": 84,
+    "hospitals_pct": 65.1,
+    "pois_total": 6942,
+    "pois_inside": 5434,
+    "pois_pct": 78.3,
+    "universities_total": 37,
+    "universities_inside": 21,
+    "universities_pct": 56.8,
+    "hosp_dist_le_radius": 84,
+    "hosp_dist_median_m": 397.5,
+    "hosp_dist_min_m": 0.0,
+    "hosp_dist_max_m": 5096.6
+  },
+  "comparison_500_vs_1000": [
+    {
+      "radius_m": 500,
+      "sum_buffer_km2": 424.53,
+      "union_km2": 175.4,
+      "overlap_km2": 249.13,
+      "study_bbox_km2": 251.8,
+      "coverage_pct_of_bbox": 69.7,
+      "hospitals_total": 129,
+      "hospitals_inside": 84,
+      "hospitals_pct": 65.1,
+      "pois_total": 6942,
+      "pois_inside": 5434,
+      "pois_pct": 78.3,
+      "universities_total": 37,
+      "universities_inside": 21,
+      "universities_pct": 56.8,
+      "hosp_dist_le_radius": 84,
+      "hosp_dist_median_m": 397.5,
+      "hosp_dist_min_m": 0.0,
+      "hosp_dist_max_m": 5096.6
+    },
+    {
+      "radius_m": 1000,
+      "sum_buffer_km2": 1385.07,
+      "union_km2": 246.51,
+      "overlap_km2": 1138.56,
+      "study_bbox_km2": 251.8,
+      "coverage_pct_of_bbox": 97.9,
+      "hospitals_total": 129,
+      "hospitals_inside": 107,
+      "hospitals_pct": 82.9,
+      "pois_total": 6942,
+      "pois_inside": 6921,
+      "pois_pct": 99.7,
+      "universities_total": 37,
+      "universities_inside": 28,
+      "universities_pct": 75.7,
+      "hosp_dist_le_radius": 107,
+      "hosp_dist_median_m": 397.5,
+      "hosp_dist_min_m": 0.0,
+      "hosp_dist_max_m": 5096.6
+    }
+  ],
+  "trap_4326": {
+    "parks_4326_buffer_1000_bounds": [
+      -895.79,
+      -968.97,
+      1104.06,
+      1030.28
+    ],
+    "parks_4326_buffer_1000_note": "在 EPSG:4326（单位：度）上对凤凰山公园 buffer(1000) 得到的是约 1000° 的包围盒，完全不是 1 km。",
+    "center": [
+      104.0,
+      30.67
+    ],
+    "buffer_001_bounds": [
+      103.99,
+      30.66,
+      104.01,
+      30.68
+    ],
+    "east_km": 0.958,
+    "north_km": 1.109,
+    "area_km2_001": 3.332,
+    "one_km_in_deg_lon": 0.010435,
+    "one_km_in_deg_lat": 0.009019,
+    "note": "在 30.67°N，0.01° 经度约 0.958 km、纬度约 1.109 km；要 1 km 应分别在经/纬方向取约 0.010435° / 0.009020°，或投影到 EPSG:32648 再做 buffer(1000)。"
+  },
+  "single_park": {
+    "park": "凤凰山公园",
+    "park_area_km2": 1.503,
+    "buffer_1000m_area_km2": 9.845,
+    "note": "1 km 缓冲后面积 9.845 km²，约为公园本体的 6.5 倍；用“公园面积 + 周长×1km + π×1km²”粗略估算会因形状/孔洞/狭长产生偏差，以几何 buffer 为准。"
+  },
+  "clip_s2": {
+    "s2_bbox_wgs84": [
+      103.8787,
+      30.61,
+      104.0511,
+      30.725
+    ],
+    "parks_intersects": 153,
+    "hospitals_intersects": 48,
+    "pois_within": 2175,
+    "rule": "面（parks/hospitals）用 intersects（含压线）；点（pois）用 within（落入框内）；两者不能混用后直接比较数量。",
+    "note": "S2 影像外包范围约 103.8787–104.0511°E、30.6100–30.7250°N；不能把 UTM 外框直接当 4326 坐标。"
+  },
+  "max_parks_within_1000m": {
+    "max": 14,
+    "hospitals": [
+      "通用医疗三六三医院（武侯院区）",
+      "成都市第七人民医院",
+      "成都满地可医院"
+    ],
+    "huaxi_nearby": 8
+  },
+  "study_bbox_wgs84": [
+    103.98,
+    30.594,
+    104.134,
+    30.748
+  ],
+  "files": [
+    {
+      "path": "outputs/reach_metrics.json",
+      "bytes": 3615
+    },
+    {
+      "path": "outputs/accessibility_table.csv",
+      "bytes": 414
+    },
+    {
+      "path": "outputs/comparison_500_vs_1000.csv",
+      "bytes": 486
+    },
+    {
+      "path": "outputs/hospital_distance_to_park.csv",
+      "bytes": 8220
+    },
+    {
+      "path": "outputs/reach_map.png",
+      "bytes": 585409
+    },
+    {
+      "path": "outputs/buffer_trap.png",
+      "bytes": 198684
+    },
+    {
+      "path": "outputs/distance_histogram.png",
+      "bytes": 87340
+    },
+    {
+      "path": "outputs/single_park_and_thresholds.png",
+      "bytes": 157337
+    },
+    {
+      "path": "outputs/reach_notes.md",
+      "bytes": 3004
+    }
+  ]
+}

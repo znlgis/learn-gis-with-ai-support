@@ -1,0 +1,139 @@
+{
+  "criteria": {
+    "slope": {
+      "direction": "cost（越陡越低分）",
+      "type": "分段反转",
+      "breaks_deg": [
+        2,
+        5,
+        8,
+        15
+      ],
+      "scores": [
+        100,
+        85,
+        65,
+        35,
+        10
+      ],
+      "rule": "≤2°→100；2–5°→85；5–8°→65；8–15°→35；>15°→10"
+    },
+    "worldcover": {
+      "direction": "查表（类别无大小意义）",
+      "type": "查表",
+      "mapping": {
+        "10": 85,
+        "30": 90,
+        "40": 60,
+        "50": 35,
+        "60": 70,
+        "80": 10
+      },
+      "rule": "10 树木 85；30 草地 90；40 农田 60；50 建成区 35；60 裸地 70；80 水体 10"
+    },
+    "road_dist": {
+      "direction": "benefit（越近越方便）",
+      "type": "分段",
+      "breaks_m": [
+        100,
+        300,
+        600,
+        1000,
+        2000
+      ],
+      "scores": [
+        90,
+        80,
+        65,
+        50,
+        35,
+        20
+      ],
+      "rule": "≤100 m→90；100–300→80；300–600→65；600–1000→50；1000–2000→35；>2000→20"
+    },
+    "water_dist": {
+      "direction": "cost（近水岸留退距）",
+      "type": "分段",
+      "breaks_m": [
+        100,
+        300,
+        500,
+        1000,
+        2000
+      ],
+      "scores": [
+        25,
+        40,
+        55,
+        70,
+        85,
+        95
+      ],
+      "rule": "≤100 m→25；100–300→40；300–500→55；500–1000→70；1000–2000→85；>2000→95"
+    }
+  },
+  "weights": {
+    "base": {
+      "label": "基准 0.25/0.25/0.30/0.20",
+      "slope": 0.25,
+      "worldcover": 0.25,
+      "road_dist": 0.3,
+      "water_dist": 0.2
+    },
+    "terrain_first": {
+      "label": "地形优先 0.50/0.15/0.20/0.15",
+      "slope": 0.5,
+      "worldcover": 0.15,
+      "road_dist": 0.2,
+      "water_dist": 0.15
+    },
+    "access_first": {
+      "label": "可达优先 0.15/0.20/0.50/0.15",
+      "slope": 0.15,
+      "worldcover": 0.2,
+      "road_dist": 0.5,
+      "water_dist": 0.15
+    }
+  },
+  "layer_score_stats": {
+    "slope": {
+      "min": 10.0,
+      "max": 100.0,
+      "mean": 90.5,
+      "std": 10.705
+    },
+    "worldcover": {
+      "min": 10.0,
+      "max": 90.0,
+      "mean": 54.13,
+      "std": 22.863
+    },
+    "road_dist": {
+      "min": 20.0,
+      "max": 90.0,
+      "mean": 43.09,
+      "std": 30.139
+    },
+    "water_dist": {
+      "min": 25.0,
+      "max": 95.0,
+      "mean": 83.44,
+      "std": 18.212
+    }
+  },
+  "base_score_stats": {
+    "min": 26.75,
+    "max": 92.25,
+    "mean": 65.77,
+    "std": 7.72
+  },
+  "water_pixels_mean_score": 51.7,
+  "nonwater_pixels_mean_score": 65.83,
+  "class_thresholds_quantile": [
+    58.75,
+    63.75,
+    67.75,
+    71.25
+  ],
+  "note": "打分为教学示意；水体距离采用避让退距口径（非亲水效益），WorldCover 80 本身给 10 分；权重变化不改变各层打分。"
+}

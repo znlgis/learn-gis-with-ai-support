@@ -1,0 +1,342 @@
+{
+  "episode": "2-22",
+  "title": "FastAPI/Node + PostGIS：空间 API 与安全",
+  "executed_locally": [
+    "sqlite 内存库注入对照",
+    "FastAPI + CORSMiddleware + Bearer 鉴权 + TestClient",
+    "真实 OSM/USGS 数据空间统计（质心近似）",
+    "PostGIS/Node 配置与安全扫描（静态）"
+  ],
+  "not_executed_locally": [
+    "PostGIS 服务端建表/导入/EXPLAIN ANALYZE（无 Docker/PostgreSQL 服务端）",
+    "Node/Express 运行时与限流实测（未安装 Node 依赖，仅对照代码）"
+  ],
+  "db_counts": {
+    "parks": 352,
+    "hospitals": 129,
+    "earthquakes": 66453
+  },
+  "injection_tests": [
+    {
+      "case": "normal",
+      "payload": "凤凰",
+      "payload_len": 2,
+      "vulnerable_rows": 1,
+      "parameterized_rows": 1,
+      "safe_escaped_rows": 1,
+      "parameterized_error": "",
+      "vulnerable_error": "",
+      "vulnerable_sql_preview": "SELECT name FROM parks WHERE name LIKE '%凤凰%'",
+      "note": "参数化把输入当字面量；通配符转义避免 % 查全表"
+    },
+    {
+      "case": "or_true",
+      "payload": "' OR '1'='1",
+      "payload_len": 11,
+      "vulnerable_rows": 352,
+      "parameterized_rows": 0,
+      "safe_escaped_rows": 0,
+      "parameterized_error": "",
+      "vulnerable_error": "",
+      "vulnerable_sql_preview": "SELECT name FROM parks WHERE name LIKE '%' OR '1'='1%'",
+      "note": "OR 恒真导致全表返回"
+    },
+    {
+      "case": "drop_table",
+      "payload": "'; DROP TABLE parks; --",
+      "payload_len": 23,
+      "vulnerable_rows": 0,
+      "parameterized_rows": 0,
+      "safe_escaped_rows": 0,
+      "parameterized_error": "",
+      "vulnerable_error": "ProgrammingError: You can only execute one statement at a time.",
+      "vulnerable_sql_preview": "SELECT name FROM parks WHERE name LIKE '%'; DROP TABLE parks; --%'",
+      "note": "参数化后作为普通字符串，0 行；表未受影响"
+    },
+    {
+      "case": "union",
+      "payload": "' UNION SELECT sql FROM sqlite_master --",
+      "payload_len": 40,
+      "vulnerable_rows": 131,
+      "parameterized_rows": 0,
+      "safe_escaped_rows": 0,
+      "parameterized_error": "",
+      "vulnerable_error": "",
+      "vulnerable_sql_preview": "SELECT name FROM parks WHERE name LIKE '%' UNION SELECT sql FROM sqlite_master --%'",
+      "note": "参数化把输入当字面量；通配符转义避免 % 查全表"
+    },
+    {
+      "case": "wildcard_percent",
+      "payload": "%",
+      "payload_len": 1,
+      "vulnerable_rows": 352,
+      "parameterized_rows": 352,
+      "safe_escaped_rows": 0,
+      "parameterized_error": "",
+      "vulnerable_error": "",
+      "vulnerable_sql_preview": "SELECT name FROM parks WHERE name LIKE '%%%'",
+      "note": "参数化把输入当字面量；通配符转义避免 % 查全表"
+    },
+    {
+      "case": "long_string",
+      "payload": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...",
+      "payload_len": 5000,
+      "vulnerable_rows": 0,
+      "parameterized_rows": 0,
+      "safe_escaped_rows": 0,
+      "parameterized_error": "",
+      "vulnerable_error": "",
+      "vulnerable_sql_preview": "SELECT name FROM parks WHERE name LIKE '%AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "note": "参数化把输入当字面量；通配符转义避免 % 查全表"
+    }
+  ],
+  "api_cases": [
+    {
+      "case": "无 Authorization → 401",
+      "method": "GET",
+      "url": "/parks/near?lon=104.0657&lat=30.6570&radius_m=1000",
+      "status": 401,
+      "expected": 401,
+      "pass": true,
+      "body_preview": "{\"detail\":\"missing bearer token\"}",
+      "allow_origin": "",
+      "content_type": "application/json"
+    },
+    {
+      "case": "错误 token → 401",
+      "method": "GET",
+      "url": "/parks/near?lon=104.0657&lat=30.6570",
+      "status": 401,
+      "expected": 401,
+      "pass": true,
+      "body_preview": "{\"detail\":\"invalid token\"}",
+      "allow_origin": "",
+      "content_type": "application/json"
+    },
+    {
+      "case": "只读 token → 200 /parks/near",
+      "method": "GET",
+      "url": "/parks/near?lon=104.0657&lat=30.6570&radius_m=1000&limit=20",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "body_preview": "{\"count\":10,\"items\":[{\"osm_id\":993208574,\"name\":\"\",\"x_utm48n\":410494.05,\"y_utm48n\":3392459.72,\"dist_m\":497.7},{\"osm_id\":653685145,\"name\":\"\",\"x_utm48n\":411104.4,\"y_utm48n\":3391568.75,\"dist_m\":732.5},{\"osm_id\":1204383950,\"name\":\"成都东华门遗址公园(外场遗",
+      "allow_origin": "",
+      "content_type": "application/json"
+    },
+    {
+      "case": "只读 token 访问 /admin/stats → 403",
+      "method": "GET",
+      "url": "/admin/stats",
+      "status": 403,
+      "expected": 403,
+      "pass": true,
+      "body_preview": "{\"detail\":\"admin role required\"}",
+      "allow_origin": "",
+      "content_type": "application/json"
+    },
+    {
+      "case": "管理员 token → 200 /admin/stats",
+      "method": "GET",
+      "url": "/admin/stats",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "body_preview": "{\"parks\":352,\"hospitals\":129,\"earthquakes\":66453,\"note\":\"admin only; 403 for reader token\"}",
+      "allow_origin": "",
+      "content_type": "application/json"
+    },
+    {
+      "case": "limit=999999 → 422",
+      "method": "GET",
+      "url": "/parks/near?lon=104.0657&lat=30.6570&limit=999999",
+      "status": 422,
+      "expected": 422,
+      "pass": true,
+      "body_preview": "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"query\",\"limit\"],\"msg\":\"Input should be less than or equal to 20\",\"input\":\"999999\",\"ctx\":{\"le\":20}}]}",
+      "allow_origin": "",
+      "content_type": "application/json"
+    },
+    {
+      "case": "radius_m=999999 → 422",
+      "method": "GET",
+      "url": "/parks/near?lon=104.0657&lat=30.6570&radius_m=999999",
+      "status": 422,
+      "expected": 422,
+      "pass": true,
+      "body_preview": "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"query\",\"radius_m\"],\"msg\":\"Input should be less than or equal to 10000\",\"input\":\"999999\",\"ctx\":{\"le\":10000.0}}]}",
+      "allow_origin": "",
+      "content_type": "application/json"
+    },
+    {
+      "case": "非法 bbox（west>east）→ 422",
+      "method": "GET",
+      "url": "/earthquakes?west=105&south=30&east=104&north=31",
+      "status": 422,
+      "expected": 422,
+      "pass": true,
+      "body_preview": "{\"detail\":\"invalid bbox\"}",
+      "allow_origin": "",
+      "content_type": "application/json"
+    },
+    {
+      "case": "OPTIONS 预检（允许来源）",
+      "method": "OPTIONS",
+      "url": "/parks/near",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "body_preview": "OK",
+      "allow_origin": "http://127.0.0.1:8080",
+      "content_type": "text/plain; charset=utf-8"
+    },
+    {
+      "case": "OPTIONS 预检（非白名单来源）",
+      "method": "OPTIONS",
+      "url": "/parks/near",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "body_preview": "Disallowed CORS origin",
+      "allow_origin": "",
+      "content_type": "text/plain; charset=utf-8"
+    },
+    {
+      "case": "CORS 实际 GET（允许来源）",
+      "method": "GET",
+      "url": "/parks/near?lon=104.0657&lat=30.6570",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "body_preview": "{\"count\":5,\"items\":[{\"osm_id\":993208574,\"name\":\"\",\"x_utm48n\":410494.05,\"y_utm48n\":3392459.72,\"dist_m\":497.7},{\"osm_id\":653685145,\"name\":\"\",\"x_utm48n\":411104.4,\"y_utm48n\":3391568.75,\"dist_m\":732.5},{\"osm_id\":1204383950,\"name\":\"成都东华门遗址公园(外场遗址",
+      "allow_origin": "http://127.0.0.1:8080",
+      "content_type": "application/json"
+    },
+    {
+      "case": "CORS 实际 GET（非白名单来源）",
+      "method": "GET",
+      "url": "/parks/near?lon=104.0657&lat=30.6570",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "body_preview": "{\"count\":5,\"items\":[{\"osm_id\":993208574,\"name\":\"\",\"x_utm48n\":410494.05,\"y_utm48n\":3392459.72,\"dist_m\":497.7},{\"osm_id\":653685145,\"name\":\"\",\"x_utm48n\":411104.4,\"y_utm48n\":3391568.75,\"dist_m\":732.5},{\"osm_id\":1204383950,\"name\":\"成都东华门遗址公园(外场遗址",
+      "allow_origin": "",
+      "content_type": "application/json"
+    },
+    {
+      "case": "医院 3 km（全部）→ 200",
+      "method": "GET",
+      "url": "/hospitals/near?lon=104.0657&lat=30.6570&radius_m=3000&limit=50",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "body_preview": "{\"count\":32,\"items\":[{\"osm_id\":1355152187,\"name\":\"中山骨科医院\",\"x_utm48n\":409838.36,\"y_utm48n\":3391478.82,\"dist_m\":808.5},{\"osm_id\":1509505907,\"name\":\"成都肛肠医院\",\"x_utm48n\":411165.99,\"y_utm48n\":3392858.29,\"dist_m\":1124.7},{\"osm_id\":391145287,\"name\"",
+      "allow_origin": "",
+      "content_type": "application/json"
+    },
+    {
+      "case": "医院 3 km（仅急诊）→ 200",
+      "method": "GET",
+      "url": "/hospitals/near?lon=104.0657&lat=30.6570&radius_m=3000&limit=50&emergency_only=true",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "body_preview": "{\"count\":9,\"items\":[{\"osm_id\":391145288,\"name\":\"华西第四医院\",\"x_utm48n\":410211.75,\"y_utm48n\":3390376.15,\"dist_m\":1609.6},{\"osm_id\":391145281,\"name\":\"华西医院\",\"x_utm48n\":409743.14,\"y_utm48n\":3390515.96,\"dist_m\":1626.0},{\"osm_id\":827798341,\"name\":\"成都",
+      "allow_origin": "",
+      "content_type": "application/json"
+    },
+    {
+      "case": "地震 bbox（成都周边）→ 200",
+      "method": "GET",
+      "url": "/earthquakes?west=102.5&south=29.5&east=105.5&north=31.5&min_mag=4.5&limit=100",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "body_preview": "{\"count\":15,\"items\":[{\"event_id\":\"us7000he1h\",\"time_utc\":\"2022-06-01T09:00:08Z\",\"lon\":102.9582,\"lat\":30.3951,\"mag\":5.8,\"depth_km\":12.0,\"place\":\"48 km W of Linqiong, China\"},{\"event_id\":\"us7000hfbu\",\"time_utc\":\"2022-06-01T09:03:08Z\",\"lon\":10",
+      "allow_origin": "",
+      "content_type": "application/json"
+    },
+    {
+      "case": "地震 bbox（成都主城）→ 200",
+      "method": "GET",
+      "url": "/earthquakes?west=104.0&south=30.55&east=104.15&north=30.75&min_mag=4.5&limit=100",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "body_preview": "{\"count\":0,\"items\":[]}",
+      "allow_origin": "",
+      "content_type": "application/json"
+    },
+    {
+      "case": "注入串作为 lon 参数 → 422",
+      "method": "GET",
+      "url": "/parks/near?lon=' OR '1'='1&lat=30.6570",
+      "status": 422,
+      "expected": 422,
+      "pass": true,
+      "body_preview": "{\"detail\":[{\"type\":\"float_parsing\",\"loc\":[\"query\",\"lon\"],\"msg\":\"Input should be a valid number, unable to parse string as a number\",\"input\":\"' OR '1'='1\"}]}",
+      "allow_origin": "",
+      "content_type": "application/json"
+    },
+    {
+      "case": "注入串作为 radius_m → 422",
+      "method": "GET",
+      "url": "/parks/near?lon=104.0657&lat=30.6570&radius_m=1;DROP TABLE parks",
+      "status": 422,
+      "expected": 422,
+      "pass": true,
+      "body_preview": "{\"detail\":[{\"type\":\"float_parsing\",\"loc\":[\"query\",\"radius_m\"],\"msg\":\"Input should be a valid number, unable to parse string as a number\",\"input\":\"1;DROP TABLE parks\"}]}",
+      "allow_origin": "",
+      "content_type": "application/json"
+    }
+  ],
+  "api_all_pass": true,
+  "spatial_stats_centroid_approx": {
+    "tianfu_1km_parks_centroid": 10,
+    "tianfu_1km_nearest_park_m": 497.7,
+    "tianfu_1km_pois_centroid": 339,
+    "chunxi_1km_pois_centroid": 404,
+    "tianfu_3km_hospitals_centroid": 32,
+    "tianfu_3km_hospitals_emergency_yes": 9,
+    "hospitals_total": 129,
+    "hospitals_emergency_nonnull": 16,
+    "hospitals_emergency_yes_total": 16,
+    "parks_total": 352,
+    "parks_area_ha": 1344.5,
+    "pois_total": 6942,
+    "earthquakes_total": 66453,
+    "eq_chengdu_around_bbox_count": 15,
+    "eq_main_city_bbox_count": 0
+  },
+  "cors": {
+    "allowed_origins": [
+      "http://127.0.0.1:8080",
+      "http://localhost:8080"
+    ],
+    "allow_credentials": false,
+    "allow_methods": [
+      "GET"
+    ],
+    "allow_headers": [
+      "Authorization"
+    ]
+  },
+  "tokens_note": "本示例使用明确标注的 demo 占位 token（非真实密钥）；生产必须从环境变量读取随机强 token，不写入仓库。",
+  "security_scan": [
+    {
+      "file": "run.py",
+      "pattern": "fstring_sql",
+      "hits": 0,
+      "sample": ""
+    }
+  ],
+  "checks": {
+    "db_counts_352_129_66453": true,
+    "or_injection_vuln_352_safe_0": true,
+    "drop_table_blocked": true,
+    "api_401_403_200_preflight_422": true,
+    "parks_1km_10": true,
+    "hospitals_3km_32_emergency_9": true
+  },
+  "elapsed_sec": 2.15
+}

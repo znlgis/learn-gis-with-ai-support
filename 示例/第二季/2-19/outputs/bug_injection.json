@@ -1,0 +1,91 @@
+{
+  "baseline": {
+    "description": "原始代码（基线）",
+    "passed": 6,
+    "failed": 0,
+    "passed_tests": [
+      "test_healthz_counts",
+      "test_parks_pagination",
+      "test_parks_query_fenghuangshan",
+      "test_near_parks_radius",
+      "test_earthquakes_default_bbox",
+      "test_invalid_bbox_and_limits"
+    ],
+    "failed_tests": []
+  },
+  "default_bbox_zero": {
+    "description": "默认 bbox 改为 (0,0,0,0)",
+    "passed": 5,
+    "failed": 1,
+    "passed_tests": [
+      "test_healthz_counts",
+      "test_parks_pagination",
+      "test_parks_query_fenghuangshan",
+      "test_near_parks_radius",
+      "test_invalid_bbox_and_limits"
+    ],
+    "failed_tests": [
+      {
+        "test": "test_earthquakes_default_bbox",
+        "error": "AssertionError: "
+      }
+    ]
+  },
+  "limit_cap_removed": {
+    "description": "/parks limit 上限 100 改为 100000",
+    "passed": 5,
+    "failed": 1,
+    "passed_tests": [
+      "test_healthz_counts",
+      "test_parks_pagination",
+      "test_parks_query_fenghuangshan",
+      "test_near_parks_radius",
+      "test_earthquakes_default_bbox"
+    ],
+    "failed_tests": [
+      {
+        "test": "test_invalid_bbox_and_limits",
+        "error": "AssertionError: "
+      }
+    ]
+  },
+  "min_mag_filter_removed": {
+    "description": "删除 min_mag 过滤",
+    "passed": 5,
+    "failed": 1,
+    "passed_tests": [
+      "test_healthz_counts",
+      "test_parks_pagination",
+      "test_parks_query_fenghuangshan",
+      "test_near_parks_radius",
+      "test_invalid_bbox_and_limits"
+    ],
+    "failed_tests": [
+      {
+        "test": "test_earthquakes_default_bbox",
+        "error": "AssertionError: "
+      }
+    ]
+  },
+  "all_three_bugs": {
+    "description": "三个 bug 同时注入",
+    "passed": 4,
+    "failed": 2,
+    "passed_tests": [
+      "test_healthz_counts",
+      "test_parks_pagination",
+      "test_parks_query_fenghuangshan",
+      "test_near_parks_radius"
+    ],
+    "failed_tests": [
+      {
+        "test": "test_earthquakes_default_bbox",
+        "error": "AssertionError: "
+      },
+      {
+        "test": "test_invalid_bbox_and_limits",
+        "error": "AssertionError: "
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "episode": "1-01",
+  "season": "第一季",
+  "title": "GIS 到底学什么？用 AI 把 GIS 学习地图串成一条线",
+  "summary": "用 ogrinfo/Python 核对 Natural Earth 四图层与成都 OSM 六图层，讲清 352 个公园面 ≠ 全市公园总数，并产出 8 周学习地图、8 题自测与作业截图卡。",
+  "kind": [
+    "data-audit",
+    "map",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第一季/1-01/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/overview_map.png",
+    "outputs/parks_count.png",
+    "outputs/learning_map.png",
+    "outputs/layer_summary.csv",
+    "outputs/parks_stats.csv",
+    "outputs/self_test_and_plan.md"
+  ],
+  "data_used": [
+    "数据/01_全球底图/natural_earth_110m.gpkg",
+    "数据/02_城市OSM/chengdu_osm.gpkg",
+    "数据/02_城市OSM/parks.geojson",
+    "数据/02_城市OSM/roads_major.geojson"
+  ],
+  "license": [
+    "© OpenStreetMap contributors（ODbL 1.0，2026-12-27 快照）",
+    "Natural Earth 110m（公有领域）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "GDAL 3.13+（ogrinfo/gdalinfo）",
+    "geopandas 1.2+",
+    "matplotlib 3.11+"
+  ],
+  "unverified_external": [
+    "GeoLibre 实时工作台（本机未连接，步骤 5 已用本地静态图降级；需预演）"
+  ],
+  "steps_covered": [
+    "步骤 1：确认环境",
+    "步骤 2：列出 Natural Earth 图层与要素数",
+    "步骤 3：读取成都 OSM 并核对 6 个图层",
+    "步骤 4：用 Python 核对“352 不等于成都公园总数”",
+    "步骤 5（环境前提，需预演）：GeoLibre 实时地图（降级为本地静态图）"
+  ],
+  "verified": true
+}

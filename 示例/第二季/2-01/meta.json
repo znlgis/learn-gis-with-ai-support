@@ -1,0 +1,56 @@
+{
+  "episode": "2-01",
+  "season": "第二季",
+  "title": "把批处理做成流水线：GDAL + Python + 测试，让“重跑”不心虚",
+  "summary": "用 GDAL + Python 搭建带配置校验、独立 verify、manifest 幂等、自愈和 unittest 的可重跑遥感预处理流水线：S2 裁剪 800×600、DEM 重投影到 EPSG:4326，并实跑首跑/重跑 SKIP/删文件自愈/坏配置非 0 退出全流程。",
+  "kind": [
+    "pipeline",
+    "raster",
+    "tests"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-01/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/input_checks.json",
+    "outputs/scl_stats.csv",
+    "outputs/pipeline/raw/s2_clip.tif",
+    "outputs/pipeline/processed/dem_wgs84.tif",
+    "outputs/pipeline/processed/dem_wgs84_stats.json",
+    "outputs/pipeline/manifest.json",
+    "outputs/logs/run_first.log",
+    "outputs/logs/run_second.log",
+    "outputs/logs/run_selfheal.log",
+    "outputs/logs/run_bad_config.log",
+    "outputs/tests_output.txt",
+    "outputs/resample_20m_check.json",
+    "outputs/pipeline_demo.png"
+  ],
+  "data_used": [
+    "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+    "数据/03_遥感影像/s2_S2A_20230903_SCL.tif",
+    "数据/04_DEM与地形/dem_chengdu_30m.tif"
+  ],
+  "license": [
+    "Copernicus Sentinel-2 L2A（免费开放，需署名）",
+    "Mapzen Terrain Tiles / SRTMGL1（CC BY 4.0；底层 NASA/USGS SRTM 公有领域）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "GDAL 3.13+（含 COG/ZSTD 驱动）",
+    "numpy",
+    "matplotlib"
+  ],
+  "unverified_external": [],
+  "steps_covered": [
+    "步骤 1：输入核对",
+    "步骤 2：单条命令跑通裁剪（COG）",
+    "步骤 3：单条命令跑通 DEM 重投影",
+    "步骤 4：写 pipeline/config.json",
+    "步骤 5：写 pipeline/run.py 并首次运行",
+    "步骤 6：幂等与自愈演示",
+    "步骤 7：写并运行测试（unittest）",
+    "加分项：SCL 云掩膜统计 + 可重采样到 20 m 配置（COG 输出已包含）"
+  ],
+  "verified": true
+}

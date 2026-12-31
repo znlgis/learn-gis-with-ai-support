@@ -1,0 +1,14 @@
+# 1-15 TiTiler 预演配置（环境前提：本机未安装 Docker / TiTiler / uvicorn，未在本机实跑）
+# 目标环境：docker compose -f 示例/第一季/1-15/config/titiler_compose.yml up -d
+# 说明：镜像需联网拉取；服务默认只绑定本机回环地址。示例 COG 可通过同目录静态 HTTP 服务或对象存储 URL 传入。
+services:
+  titiler:
+    image: ghcr.io/developmentseed/titiler:latest
+    container_name: gis-course-titiler
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      - TITILER_API_CORS_ORIGINS=*
+      - TITILER_API_ROOT_PATH=
+    command: ["uvicorn", "titiler.application.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    restart: unless-stopped

@@ -1,0 +1,92 @@
+{
+  "episode": "1-10",
+  "title": "AI 直接改地图？GeoLibre 实时工作台：让每一次修改都可预览、可回滚、可审计",
+  "generated_at": "2026-12-31T04:00:43",
+  "data_check": {
+    "parks": 352,
+    "named_parks": 135,
+    "pois": 6942,
+    "water": 160,
+    "roads_major": 2081,
+    "area_m2_geojson_type": [
+      "str"
+    ],
+    "gpkg_area_m2_numeric": true
+  },
+  "filter": {
+    "threshold_m2": 1000000,
+    "count": 2,
+    "names": [
+      "凤凰山公园",
+      "百仁城市文化公园"
+    ],
+    "areas_m2": [
+      1503010.4,
+      1125510.8
+    ],
+    "areas_ha": {
+      "凤凰山公园": 150.3,
+      "百仁城市文化公园": 112.6
+    },
+    "count_ge_1000m2": 346,
+    "total_area_km2": 13.445,
+    "named_area_km2": 9.93
+  },
+  "style": {
+    "fill": "#f59e0b",
+    "stroke": "#92400e",
+    "stroke_width": 1.5,
+    "fill_opacity": 0.75
+  },
+  "filter_expression": [
+    ">=",
+    [
+      "get",
+      "area_m2"
+    ],
+    1000000
+  ],
+  "filter_expression_fallback": [
+    ">=",
+    [
+      "to-number",
+      [
+        "get",
+        "area_m2"
+      ]
+    ],
+    1000000
+  ],
+  "legend_title": "成都中心城区公园（area_m2 ≥ 1 km²）",
+  "geolibre": {
+    "connected": false,
+    "code": "E_NOT_CONNECTED",
+    "baseRevision": null,
+    "afterRevision": null,
+    "steps_executed_in_workbench": [],
+    "note": "步骤 3/5/6 为预演，未在本机 GeoLibre 实跑；不伪造修订号与截图。"
+  },
+  "kuanzhai_500m": {
+    "center_lon": 104.051002,
+    "center_lat": 30.666053,
+    "pois_within_500m": 131,
+    "food_count": 44,
+    "food_by_amenity": {
+      "restaurant": 23,
+      "cafe": 12,
+      "fast_food": 7,
+      "bar": 2
+    },
+    "fuzzy_wrong_match": {
+      "name": "美居酒店（宽窄巷子店）",
+      "pois_within_500m": 123
+    }
+  },
+  "outputs_note": {
+    "parks_before_after.png": "改图前/改图后（本地等价渲染）",
+    "parks_local_verify.png": "步骤 7 Python 降级复核图",
+    "kuanzhai_500m_poi.png": "步骤 6b 本地复核 + 高亮查看等价"
+  },
+  "checks_passed": 14,
+  "elapsed_sec": 3.17
+}

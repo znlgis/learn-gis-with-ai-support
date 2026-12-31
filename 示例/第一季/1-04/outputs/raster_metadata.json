@@ -1,0 +1,172 @@
+{
+  "stack": {
+    "file": "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+    "width": 1640,
+    "height": 1290,
+    "bands": 6,
+    "dtype": "UInt16",
+    "nodata": 0.0,
+    "pixel_size": [
+      10.0,
+      -10.0
+    ],
+    "crs": "EPSG:32648",
+    "corner_ul_wgs84": [
+      103.878673,
+      30.724989
+    ],
+    "corner_lr_wgs84": [
+      104.051083,
+      30.609966
+    ],
+    "utm_grid_km2": 211.56,
+    "band_order": [
+      "B02",
+      "B03",
+      "B04",
+      "B08",
+      "B11",
+      "B12"
+    ],
+    "reflectance_scale": 0.0001,
+    "band_stats": [
+      {
+        "index": 1,
+        "name": "B02",
+        "dtype": "UInt16",
+        "nodata": 0.0,
+        "min": 1.0,
+        "max": 16074.0,
+        "mean": 924.4877,
+        "std": 983.9067,
+        "valid_pixels": 2115599,
+        "total_pixels": 2115600,
+        "valid_percent": 100.0
+      },
+      {
+        "index": 2,
+        "name": "B03",
+        "dtype": "UInt16",
+        "nodata": 0.0,
+        "min": 79.0,
+        "max": 14443.0,
+        "mean": 1112.953,
+        "std": 866.7122,
+        "valid_pixels": 2115600,
+        "total_pixels": 2115600,
+        "valid_percent": 100.0
+      },
+      {
+        "index": 3,
+        "name": "B04",
+        "dtype": "UInt16",
+        "nodata": 0.0,
+        "min": 27.0,
+        "max": 18966.0,
+        "mean": 1040.2988,
+        "std": 874.5768,
+        "valid_pixels": 2115600,
+        "total_pixels": 2115600,
+        "valid_percent": 100.0
+      },
+      {
+        "index": 4,
+        "name": "B08",
+        "dtype": "UInt16",
+        "nodata": 0.0,
+        "min": 47.0,
+        "max": 16776.0,
+        "mean": 2551.8945,
+        "std": 1043.4712,
+        "valid_pixels": 2115600,
+        "total_pixels": 2115600,
+        "valid_percent": 100.0
+      },
+      {
+        "index": 5,
+        "name": "B11",
+        "dtype": "UInt16",
+        "nodata": 0.0,
+        "min": 160.0,
+        "max": 15169.0,
+        "mean": 2063.6791,
+        "std": 664.9828,
+        "valid_pixels": 2115600,
+        "total_pixels": 2115600,
+        "valid_percent": 100.0
+      },
+      {
+        "index": 6,
+        "name": "B12",
+        "dtype": "UInt16",
+        "nodata": 0.0,
+        "min": 116.0,
+        "max": 15084.0,
+        "mean": 1485.3099,
+        "std": 638.6815,
+        "valid_pixels": 2115600,
+        "total_pixels": 2115600,
+        "valid_percent": 100.0
+      }
+    ]
+  },
+  "scl": {
+    "file": "数据/03_遥感影像/s2_S2A_20230903_SCL.tif",
+    "width": 1640,
+    "height": 1290,
+    "dtype": "Byte",
+    "nodata": 0.0,
+    "size": [
+      1640,
+      1290
+    ],
+    "range": [
+      2,
+      9
+    ]
+  },
+  "b04": {
+    "file": "数据/03_遥感影像/s2_S2A_20230903_B04.tif",
+    "dtype": "UInt16",
+    "nodata": 0.0,
+    "min": 27.0,
+    "max": 18966.0,
+    "mean": 1040.2988,
+    "std": 874.5768,
+    "valid_pixels": 2115600,
+    "total_pixels": 2115600,
+    "valid_percent": 100.0
+  },
+  "b08": {
+    "file": "数据/03_遥感影像/s2_S2A_20230903_B08.tif",
+    "dtype": "UInt16",
+    "nodata": 0.0,
+    "min": 47.0,
+    "max": 16776.0,
+    "mean": 2551.8945,
+    "std": 1043.4712,
+    "valid_pixels": 2115600,
+    "total_pixels": 2115600,
+    "valid_percent": 100.0
+  },
+  "ndvi_2023_annual": {
+    "file": "数据/03_遥感影像/ndvi_2023_103.92.tif",
+    "dtype": "Float32",
+    "nodata": -9999.0,
+    "size": [
+      1159,
+      1008
+    ],
+    "pixel_size": [
+      10.0,
+      -10.0
+    ],
+    "min": -0.6047,
+    "max": 0.9315,
+    "mean": 0.4058,
+    "std": 0.2413,
+    "valid_pixels": 1082924,
+    "total_pixels": 1168272,
+    "valid_percent": 92.69
+  }
+}

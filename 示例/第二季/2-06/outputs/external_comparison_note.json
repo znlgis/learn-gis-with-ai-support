@@ -1,0 +1,8 @@
+{
+  "geoDa_installed": false,
+  "esda_installed": false,
+  "libpysal_installed": false,
+  "status": "未在本机安装与实跑（环境前提）",
+  "expected": "esda.Moran(y, w, permutations=999) 与 libpysal Queen/Rook 权重应与本机自写结果同量级、方向一致；权重定义、行标准化与单/双侧 p 的实现差异可能导致小数位差异。",
+  "how_to_compare": "先对齐：行标准化、999 次置换、双侧/单侧 p 口径、随机种子；不可直接比较不同口径 p 值。"
+}

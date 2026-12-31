@@ -1,0 +1,80 @@
+{
+  "stats": {
+    "total_px": 2115600,
+    "valid_px": 2115600,
+    "clear_px": 1971748,
+    "clear_pct": 93.2,
+    "all_valid_mean": 0.4186,
+    "all_valid_median": 0.4029,
+    "clear_mean": 0.4337,
+    "clear_median": 0.4224,
+    "cloud_mean": 0.0525,
+    "cloud_px": 48020,
+    "cloud_pct": 2.27,
+    "cloud_and_shadow_px": 143852,
+    "cloud_and_shadow_pct": 6.8,
+    "class_counts_sum": 2115600,
+    "classes": [
+      {
+        "code": 2,
+        "name": "暗区",
+        "pixels": 4,
+        "pct_of_scene": 0.0,
+        "ndvi_mean": 0.4482
+      },
+      {
+        "code": 3,
+        "name": "云影",
+        "pixels": 95832,
+        "pct_of_scene": 4.53,
+        "ndvi_mean": 0.2906
+      },
+      {
+        "code": 4,
+        "name": "植被",
+        "pixels": 783620,
+        "pct_of_scene": 37.04,
+        "ndvi_mean": 0.6894
+      },
+      {
+        "code": 5,
+        "name": "裸地/建成",
+        "pixels": 1183268,
+        "pct_of_scene": 55.93,
+        "ndvi_mean": 0.2657
+      },
+      {
+        "code": 6,
+        "name": "水体",
+        "pixels": 1844,
+        "pct_of_scene": 0.09,
+        "ndvi_mean": 0.0903
+      },
+      {
+        "code": 7,
+        "name": "未分类",
+        "pixels": 3012,
+        "pct_of_scene": 0.14,
+        "ndvi_mean": 0.1491
+      },
+      {
+        "code": 8,
+        "name": "中概率云",
+        "pixels": 13264,
+        "pct_of_scene": 0.63,
+        "ndvi_mean": 0.1632
+      },
+      {
+        "code": 9,
+        "name": "高概率云",
+        "pixels": 34756,
+        "pct_of_scene": 1.64,
+        "ndvi_mean": 0.0102
+      }
+    ],
+    "scl_min": 2,
+    "scl_max": 9,
+    "mean_diff_all_minus_clear": -0.0151
+  },
+  "warp_and_cloud_note": "L2A 已是地表反射率；本示例只做应用级预处理，不做大气校正前后对比。场景云量 0.87% 是整景口径，AOI 像元云占比 2.27%（8/9/10）或 6.80%（含云影 3）。"
+}

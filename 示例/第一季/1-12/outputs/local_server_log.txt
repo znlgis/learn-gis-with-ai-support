@@ -1,0 +1,13 @@
+1-12 本地静态服务自检记录（2026-12-31T04:00:47）
+启动命令（在 site/ 目录下）: python -m http.server 8000
+run.py 本次使用端口: 8000（8000 被占用时自动改用空闲端口；也可手动指定）
+HTTP 响应:
+  /index.html -> 200
+  /app.js -> 200
+  /vendor/leaflet.js -> 200
+  /data/parks.geojson -> 200
+  /data/hospitals.geojson -> 200
+  /data/roads_major.geojson -> 200
+  /data/not-exist.geojson -> 404
+
+注意: 直接双击 index.html 以 file:// 打开时，fetch 本地 GeoJSON 会被浏览器拦截；必须通过 HTTP 服务访问。

@@ -1,0 +1,40 @@
+{
+  "scl": {
+    "scl_water_clear_px": 1844,
+    "ndwi_pos_and_scl_water_px": 870,
+    "ndwi_pos_nonwater_px": 23694,
+    "ndwi_pos_nonwater_by_scl": {
+      "4": 21,
+      "5": 22751,
+      "7": 922
+    },
+    "scl_water_but_ndwi_le0_px": 974,
+    "ndwi_pos_total_px": 24564,
+    "ndbi_pos_total_px": 584212,
+    "scl_water_total_all_px": 1844
+  },
+  "worldcover": {
+    "pixels_all": {
+      "10": 540796,
+      "30": 93930,
+      "40": 236036,
+      "50": 1161647,
+      "60": 74094,
+      "80": 9097
+    },
+    "pixels_clear": {
+      "10": 515604,
+      "30": 92614,
+      "40": 231281,
+      "50": 1053023,
+      "60": 71112,
+      "80": 8114
+    },
+    "water_clear_ndwi_pos": 5102,
+    "ndwi_pos_in_built_clear": 12800
+  },
+  "notes": [
+    "所有 >0 计数均指 clear 像元内；WorldCover 全图与 clear 子集分别标注，不混用。",
+    "WorldCover 只是参考分类，不是真值。"
+  ]
+}

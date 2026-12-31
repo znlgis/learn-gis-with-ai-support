@@ -1,0 +1,19 @@
+{
+  "algorithm": "Priority-Flood + epsilon（8 邻域，eps=1e-4）",
+  "shape": [
+    1463,
+    1550
+  ],
+  "total_cells": 2267650,
+  "filled_cells_gt_0_01m": 24300,
+  "filled_pct_of_dem": 1.072,
+  "filled_any_gt_0": 24735,
+  "max_fill_depth_m": 58.17,
+  "mean_fill_depth_all_cells_m": 0.0572,
+  "mean_fill_depth_filled_cells_m": 5.34,
+  "filled_ge_dem_everywhere": true,
+  "filled_min_m": 840.343,
+  "filled_max_m": 2862.285,
+  "seconds": 7.43,
+  "note": "填洼仅抬高洼地，最大填深 58.17 m 是极端洼地被垫高的幅度，不等于真实洼地深度；填洼结果只用于汇流实验，不覆盖原始 DEM。"
+}

@@ -1,0 +1,67 @@
+{
+  "label": "筛选面积 ≥ 1 km² 的成都公园并按暖色样式展示",
+  "baseRevision": null,
+  "baseRevision_note": "需在 GeoLibre 工作台连接后读取 geolibre_status.docRevision 回填；本机未连接，不能编造修订号。",
+  "expected_after": {
+    "revision_delta": 1,
+    "visible_feature_count": 2
+  },
+  "ops": [
+    {
+      "type": "layer.setFilter",
+      "layerId": "parks",
+      "expression": [
+        ">=",
+        [
+          "get",
+          "area_m2"
+        ],
+        1000000
+      ],
+      "fallback_expression": [
+        ">=",
+        [
+          "to-number",
+          [
+            "get",
+            "area_m2"
+          ]
+        ],
+        1000000
+      ],
+      "note": "GeoJSON 中 area_m2 为字符串；若 MapLibre 不做隐式数值转换，用 to-number 版本。"
+    },
+    {
+      "type": "layer.setStyle",
+      "layerId": "parks",
+      "style": {
+        "fillColor": "#f59e0b",
+        "strokeColor": "#92400e",
+        "strokeWidth": 1.5,
+        "fillOpacity": 0.75
+      }
+    },
+    {
+      "type": "legend.set",
+      "legend": {
+        "title": "成都中心城区公园（area_m2 ≥ 1 km²）",
+        "items": [
+          {
+            "label": "面积 ≥ 1 km² 的公园",
+            "color": "#f59e0b"
+          }
+        ]
+      }
+    }
+  ],
+  "explicitly_not_included": [
+    "layer.remove",
+    "layer.setVisibility（不对未说明图层做隐藏）"
+  ],
+  "verification_plan": [
+    "apply 后 docRevision = baseRevision + 1",
+    "渲染中只出现 2 个公园：凤凰山公园、百仁城市文化公园",
+    "图例标题、颜色与填充一致",
+    "渲染图包含 © OpenStreetMap contributors (ODbL 1.0) 署名"
+  ]
+}

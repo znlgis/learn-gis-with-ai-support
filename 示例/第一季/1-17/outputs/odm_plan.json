@@ -1,0 +1,21 @@
+{
+  "executed": false,
+  "reason": "环境前提：本机未安装 Docker / OpenDroneMap，未运行重建，也不声称已生成正射/DSM",
+  "input_dir": "数据/06_点云与无人机/images/（18 张 JPG，需直接位于数据集目录 images/ 下）",
+  "docker_check": "docker --version",
+  "command": "docker run --rm -v \"<abs>/数据/06_点云与无人机:/datasets/brighton\" opendronemap/odm:latest --project-path /datasets brighton --orthophoto-resolution 5 --dsm --dtm --feature-quality medium --pc-quality medium --max-concurrency 4",
+  "expected_outputs_if_success": [
+    "odm_orthophoto/odm_orthophoto.tif",
+    "odm_dem/dsm.tif",
+    "odm_dem/dtm.tif",
+    "odm_georeferencing/odm_georeferenced_model.laz",
+    "odm_texturing/odm_textured_model_geo.obj"
+  ],
+  "caveats": [
+    "仅 18 张连续子集、无 GCP/RTK、无相机内参表",
+    "不保证空三成功；可能失败或只得到局部模型",
+    "若失败先查覆盖/重叠，再降低 pc-quality/feature-quality，不建议直接调高参数"
+  ],
+  "preview_script": "ops/odm_brighton.ps1",
+  "license_note": "Brighton Beach 仓库 BSD-2-Clause；图片未单列许可，仅课程教学使用"
+}

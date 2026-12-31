@@ -1,0 +1,12 @@
+dataset,type,features,declared_crs,evidence,usable_for_mapping,note
+chengdu_osm.gpkg:roads,vector,7685,EPSG:4326,"范围 [103.976, 30.607, 104.14, 30.755]",True,经纬度范围在成都附近，EPSG:4326 可用
+chengdu_osm.gpkg:parks,vector,352,EPSG:4326,"范围 [103.981, 30.594, 104.134, 30.748]",True,经纬度范围在成都附近，EPSG:4326 可用
+chengdu_osm.gpkg:pois,vector,6942,EPSG:4326,"范围 [103.989, 30.599, 104.131, 30.741]",True,经纬度范围在成都附近，EPSG:4326 可用
+chengdu_osm.gpkg:water,vector,160,EPSG:4326,"范围 [103.99, 30.591, 104.151, 30.763]",True,经纬度范围在成都附近，EPSG:4326 可用
+chengdu_osm.gpkg:hospitals,vector,129,EPSG:4326,"范围 [103.95, 30.58, 104.169, 30.759]",True,经纬度范围在成都附近，EPSG:4326 可用
+chengdu_osm.gpkg:universities,vector,37,EPSG:4326,"范围 [103.943, 30.581, 104.2, 30.774]",True,经纬度范围在成都附近，EPSG:4326 可用
+columbus_neighborhoods.gpkg:columbus,vector,49,EPSG:4326,范围 X 5.8749–11.2874、Y 10.7886–14.7424，非经纬度,False,局部平面坐标，不可作位置图；area_km2/cx_m/cy_m 不作真实地理量
+natural_earth_110m.gpkg,vector,407,EPSG:4326,"layers={'land': 127, 'places': 243, 'rivers': 13, 'lakes': 24}",True,全球 110m 底图，仅小比例尺示意；land 127 / places 243 / rivers 13 / lakes 24
+s2_l2a_20230903_stack.tif,raster,1640×1290 px × 6,EPSG:32648（WGS 84 / UTM zone 48N）,"size=[1640, 1290], bands=6, geoTransform=[392642.0278395305, 10.0, 0.0, 3399661.1896178434, 0.0, -10.0]",True,10 m 网格，UInt16；反射率 = DN × 0.0001，0 为 NoData（见数据说明）
+dem_chengdu_30m.tif,raster,1640×1290 px × 1,EPSG:32648,"size=[1640, 1290], bands=1, geoTransform=[392642.0278395305, 10.0, 0.0, 3399661.1896178434, 0.0, -10.0]",True,仅抽检头部元数据
+worldcover_2021_chengdu.tif,raster,1640×1290 px × 1,EPSG:32648,"size=[1640, 1290], bands=1, geoTransform=[392642.0278395305, 10.0, 0.0, 3399661.1896178434, 0.0, -10.0]",True,仅抽检头部元数据

@@ -1,0 +1,151 @@
+{
+  "check": {
+    "file": "数据/08_夜间灯光与热红外/metadata/landsat_stac_item.json",
+    "id": "LC09_L2SP_130039_20230415_02_T1",
+    "collection": "landsat-c2-l2",
+    "datetime": "2023-04-15T03:39:24.760483Z",
+    "bbox": [
+      101.75010573,
+      29.21308475,
+      104.21079764,
+      31.38195525
+    ],
+    "stac_version": "1.0.0",
+    "stac_extensions_count": 7,
+    "links_count": 5,
+    "links_rels": [
+      "collection",
+      "parent",
+      "root",
+      "self",
+      "preview"
+    ],
+    "assets_count": 25,
+    "assets": [
+      "ang",
+      "atran",
+      "blue",
+      "cdist",
+      "coastal",
+      "drad",
+      "emis",
+      "emsd",
+      "green",
+      "lwir11",
+      "mtl.json",
+      "mtl.txt",
+      "mtl.xml",
+      "nir08",
+      "qa",
+      "qa_aerosol",
+      "qa_pixel",
+      "qa_radsat",
+      "red",
+      "rendered_preview",
+      "swir16",
+      "swir22",
+      "tilejson",
+      "trad",
+      "urad"
+    ],
+    "properties_keys": [
+      "created",
+      "datetime",
+      "description",
+      "eo:cloud_cover",
+      "gsd",
+      "instruments",
+      "landsat:cloud_cover_land",
+      "landsat:collection_category",
+      "landsat:collection_number",
+      "landsat:correction",
+      "landsat:scene_id",
+      "landsat:wrs_path",
+      "landsat:wrs_row",
+      "landsat:wrs_type",
+      "platform",
+      "proj:epsg",
+      "proj:shape",
+      "proj:transform",
+      "sci:doi",
+      "view:off_nadir",
+      "view:sun_azimuth",
+      "view:sun_elevation"
+    ],
+    "required_assets_present": true,
+    "is_whole_scene_bbox": true
+  },
+  "comparison": {
+    "ours": {
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v1.1.0/schema.json"
+      ],
+      "links": [],
+      "assets": [
+        "b08_cog",
+        "stack"
+      ],
+      "proj_fields": [
+        "proj:epsg",
+        "proj:shape",
+        "proj:transform"
+      ],
+      "properties_keys": [
+        "constellation",
+        "datetime",
+        "eo:cloud_cover",
+        "gsd",
+        "instruments",
+        "license",
+        "platform",
+        "proj:epsg",
+        "proj:shape",
+        "proj:transform",
+        "title"
+      ],
+      "is_whole_scene": false
+    },
+    "landsat": {
+      "stac_version": "1.0.0",
+      "stac_extensions_count": 7,
+      "links_count": 5,
+      "assets_count": 25,
+      "proj_fields": [
+        "proj:epsg",
+        "proj:shape",
+        "proj:transform"
+      ],
+      "properties_keys": [
+        "created",
+        "datetime",
+        "description",
+        "eo:cloud_cover",
+        "gsd",
+        "instruments",
+        "landsat:cloud_cover_land",
+        "landsat:collection_category",
+        "landsat:collection_number",
+        "landsat:correction",
+        "landsat:scene_id",
+        "landsat:wrs_path",
+        "landsat:wrs_row",
+        "landsat:wrs_type",
+        "platform",
+        "proj:epsg",
+        "proj:shape",
+        "proj:transform",
+        "sci:doi",
+        "view:off_nadir",
+        "view:sun_azimuth",
+        "view:sun_elevation"
+      ],
+      "is_whole_scene": true
+    },
+    "differences": [
+      "Landsat Item 是整景范围（bbox 约 2.46°×2.17°），不是成都小 AOI；本示例 Item 由 1640×1290 堆栈实际边界反算，覆盖成都 AOI",
+      "Landsat Item 含 7 个 STAC 扩展、5 个 links、25 个资产与完整 proj:shape/proj:transform；最小 Item 只保留 projection 扩展与 2 个本地资产",
+      "Landsat 的 bbox 与 datetime 来自真实 STAC API；本示例 Item 的 href 指向本集 outputs/b08_cog.tif 与课程数据相对路径，均为本地可核验文件"
+    ]
+  }
+}

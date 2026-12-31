@@ -1,0 +1,24 @@
+{
+  "gdal_version": "GDAL 3.13.4 \"Iowa City\", released 2026/12/07",
+  "command": "ogr2ogr -f MVT 示例/第二季/2-20/site/tiles/parks.mvt 数据/02_城市OSM/parks.geojson -dsco MINZOOM=10 -dsco MAXZOOM=14 -dsco EXTENT=4096 -nln parks",
+  "source": "数据/02_城市OSM/parks.geojson",
+  "source_bytes": 195326,
+  "source_features": 352,
+  "tile_count": 92,
+  "tile_bytes": 124945,
+  "zoom_counts": {
+    "10": 3,
+    "11": 4,
+    "12": 6,
+    "13": 19,
+    "14": 60
+  },
+  "metadata_name": "parks",
+  "vector_layer_id": "parks",
+  "minzoom": 10,
+  "maxzoom": 14,
+  "center": "104.0576619,30.6709546,10",
+  "bounds": "103.9809478,30.5937064,104.1343759,30.7482028",
+  "metadata_bytes": 11732,
+  "tile_template": "tiles/parks.mvt/{z}/{x}/{y}.pbf"
+}

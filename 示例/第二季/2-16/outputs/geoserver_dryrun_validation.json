@@ -1,0 +1,101 @@
+{
+  "executed_against_live_geoserver": false,
+  "reason": "本机未安装 Docker 与 GeoServer；Java 为 OpenJDK 25，GeoServer 3.0.2 需 Java 17/21；未执行步骤 2–5 的服务端操作。",
+  "static_checks": {
+    "sld": {
+      "quakes": {
+        "file": "config/quakes.sld",
+        "valid_xml": true,
+        "rules": 3,
+        "fields_referenced": [
+          "mag"
+        ],
+        "uses_expected_field": true
+      },
+      "roads": {
+        "file": "config/roads.sld",
+        "valid_xml": true,
+        "rules": 3,
+        "fields_referenced": [
+          "highway"
+        ],
+        "uses_expected_field": true
+      }
+    },
+    "compose": {
+      "file": "config/geoserver-compose.yaml",
+      "image": "docker.osgeo.org/geoserver:3.0.2",
+      "port_binding": "127.0.0.1:8080:8080",
+      "no_default_password": true,
+      "skip_demo_data": true
+    },
+    "rest_bodies": [
+      "bind_quakes.json",
+      "bind_roads.json",
+      "gwc_seed_roads.json",
+      "gwc_truncate_roads.json",
+      "style_quakes.json",
+      "style_roads.json",
+      "workspace.json",
+      "workspace_gis2.json"
+    ],
+    "scripts": [
+      "scripts/publish_geoserver.ps1",
+      "scripts/verify_permissions.ps1"
+    ],
+    "roles": {
+      "anonymous": {
+        "read": true,
+        "wfs_t_write": false,
+        "rest_admin": false,
+        "gwc_seed": false
+      },
+      "viewer": {
+        "read": true,
+        "wfs_t_write": false,
+        "rest_admin": false,
+        "gwc_seed": false
+      },
+      "admin": {
+        "read": true,
+        "wfs_t_write": true,
+        "rest_admin": true,
+        "gwc_seed": true
+      }
+    },
+    "secret_scan": {
+      "files_scanned": 14,
+      "findings": []
+    },
+    "syntax_checks": {
+      "xml_parse": true,
+      "json_parse": true,
+      "ps1_ast_parse_errors": {
+        "publish_geoserver.ps1": 0,
+        "verify_permissions.ps1": 0
+      }
+    }
+  },
+  "expected_but_unverified": {
+    "version_json": "GeoServer 3.0.2 / GeoTools 35.2 / GeoWebCache 2.0.2（文案预演预期，本机未验证）",
+    "rest_workspace_post": "201（或已存在 409）",
+    "shapefile_zip_put": "201",
+    "sld_put": "200/201",
+    "wfs_anonymous_read": "200",
+    "wfst_anonymous_write": "401/403（取决于安全配置）",
+    "gwc_seed": "200/202 接受请求",
+    "wmts_mvt_gettile": "200, Content-Type application/vnd.mapbox-vector-tile"
+  },
+  "local_evidence": {
+    "earthquakes": 66453,
+    "roads": 7685,
+    "mvt_files": 83,
+    "mvt_zoom_range": [
+      10,
+      14
+    ],
+    "roads_length_km": 1872.5,
+    "roads_zip_bytes": 741957,
+    "sld_parse": true
+  }
+}

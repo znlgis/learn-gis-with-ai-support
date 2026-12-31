@@ -1,0 +1,18 @@
+{
+  "threshold_m2": 1000000,
+  "count": 2,
+  "features": [
+    {
+      "name": "凤凰山公园",
+      "area_m2": 1503010.4,
+      "area_ha": 150.3,
+      "leisure": "park"
+    },
+    {
+      "name": "百仁城市文化公园",
+      "area_m2": 1125510.8,
+      "area_ha": 112.6,
+      "leisure": "park"
+    }
+  ]
+}

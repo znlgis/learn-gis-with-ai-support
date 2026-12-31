@@ -1,0 +1,7 @@
+﻿park_id,injected_defect_answer_key,is_valid_answer_key,is_valid_measured,match_answer_key
+P01,self_intersection_bowtie,False,False,True
+P02,hole_outside_shell,False,False,True
+P03,duplicate_vertex_spike,False,False,True
+P04,missing_name,True,True,True
+P05,negative_area,True,True,True
+P22,duplicate_osm_id,True,True,True

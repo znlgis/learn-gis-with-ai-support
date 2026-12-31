@@ -1,0 +1,19 @@
+{
+  "rio_cli": false,
+  "uvicorn_cli": false,
+  "docker_cli": false,
+  "python_modules": {
+    "rio_cogeo": false,
+    "titiler": false,
+    "pystac": false,
+    "pystac_client": false,
+    "rasterio": false,
+    "uvicorn": false
+  },
+  "external_status": "环境前提，未在本机实跑：rio-cogeo / TiTiler / uvicorn / Docker 均不可用",
+  "preview_artifacts": [
+    "ops/rio_cogeo_and_titiler.ps1",
+    "config/titiler_compose.yml"
+  ],
+  "local_equivalent": "COG 由 GDAL COG driver 生成并用 gdal.Info 校验；按范围取数由本地 HTTP Range 服务 + GDAL /vsicurl/ 实测（见 cog_stats.json.range_demo）"
+}

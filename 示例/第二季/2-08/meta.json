@@ -1,0 +1,57 @@
+{
+  "episode": "2-08",
+  "season": "第二季",
+  "title": "地统计：变异函数与克里金——90 个平缓样点能告诉我们什么",
+  "summary": "用 90 个同源 DEM 样点实算经验半变异函数、指数模型拟合、普通克里金 LOOCV、IDW/均值/趋势面对比，输出 100 m 降采样克里金预测面与方差、去趋势与 15 km 范围敏感性及对比图表。",
+  "kind": [
+    "geostatistics",
+    "raster",
+    "map",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-08/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/empirical_variogram.csv",
+    "outputs/loocv_comparison.csv",
+    "outputs/kriging_pred.tif",
+    "outputs/kriging_var.tif",
+    "outputs/variogram_fit.png",
+    "outputs/interpolation_comparison.png",
+    "outputs/samples_and_dem.png",
+    "outputs/kriging_surface.png"
+  ],
+  "data_used": [
+    "数据/04_DEM与地形/dem_sample_points.csv",
+    "数据/04_DEM与地形/dem_chengdu_30m.tif",
+    "数据/04_DEM与地形/dem_dujiangyan_30m.tif",
+    "数据/许可/Mapzen_SRTM_license.txt",
+    "数据/04_DEM与地形/README.md"
+  ],
+  "license": [
+    "Mapzen Terrain Tiles / SRTMGL1（CC BY 4.0；底层 NASA/USGS SRTM 公有领域）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "numpy",
+    "pandas",
+    "scipy",
+    "GDAL 3.13+ (osgeo)",
+    "matplotlib",
+    "中文字体"
+  ],
+  "unverified_external": [
+    "gstat / R 参考实现（未安装，指数拟合与普通克里金由 numpy/scipy 自写实现替代，gstat 调用未实跑）"
+  ],
+  "steps_covered": [
+    "步骤 1：读取样点与 DEM，确认同源",
+    "步骤 2：经验半变异函数",
+    "步骤 3：拟合指数模型",
+    "步骤 4：普通克里金 LOOCV",
+    "步骤 5：IDW 与趋势面对比",
+    "步骤 6：插值表面与不确定性（需预演网格计算）",
+    "步骤 7（选做）：去趋势与参数敏感性"
+  ],
+  "verified": true
+}

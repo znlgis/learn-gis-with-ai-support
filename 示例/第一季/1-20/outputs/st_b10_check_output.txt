@@ -1,0 +1,4 @@
+dn range 43982.0 52794.0
+K range 299.43 329.29 mean 309.58
+max abs diff 4.109 mean abs diff 0.1485
+K mean in Celsius: 36.43 C (brightness temperature, not LST)

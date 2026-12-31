@@ -1,0 +1,11 @@
+method,params,rmse,mae,cv
+"Kriging (ordinary, exponential)","nugget=0, psill=400, range=30km",2.26,1.773,LOOCV
+IDW,"k=4, p=1",2.225,,LOOCV
+IDW,"k=4, p=2",2.344,,LOOCV
+IDW,"k=4, p=3",2.491,,LOOCV
+IDW,"k=8, p=1",2.484,,LOOCV
+IDW,"k=8, p=2",2.429,,LOOCV
+IDW,"k=8, p=3",2.516,,LOOCV
+Mean baseline,global mean,9.485,,LOOCV
+Trend surface (2nd-order poly),"x,y,x2,xy,y2",2.223,,random 5-fold (seed 20261227)
+Trend surface (2nd-order poly),"x,y,x2,xy,y2",2.369,,spatial 20 blocks

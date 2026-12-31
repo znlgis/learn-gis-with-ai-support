@@ -1,0 +1,13 @@
+# 1-11 预演环境：GeoServer 3.0.2（本机无 Docker，未实跑）
+# 口令与管理员账号按实际镜像/环境设置；不要把明文口令写进仓库、截图或聊天。
+services:
+  geoserver:
+    image: docker.osgeo.org/geoserver:3.0.2
+    container_name: geoserver
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - geoserver_data:/opt/geoserver_data
+    restart: unless-stopped
+volumes:
+  geoserver_data:

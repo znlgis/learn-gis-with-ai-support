@@ -1,0 +1,62 @@
+{
+  "episode": "2-17",
+  "season": "第二季",
+  "title": "部署 WebGIS 与运维：Docker Compose、Nginx、HTTPS、监控",
+  "summary": "构建纯离线静态站点并本机实测 HTTP 200/195,326 字节、/healthz、缺失 404、备份—删除—恢复哈希一致与 Edge 截图；提供 compose、nginx、Caddy 与运维 runbook，Docker/Nginx/HTTPS 为环境前提未实跑。",
+  "kind": [
+    "webgis",
+    "ops",
+    "data-audit",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-17/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/http_probe.json",
+    "outputs/backup_restore_drill.json",
+    "outputs/config_review.json",
+    "outputs/local_server_log.txt",
+    "outputs/runbook.md",
+    "outputs/report.md",
+    "outputs/ai_audit.md",
+    "outputs/site_screenshot.png",
+    "site/index.html",
+    "site/app.js",
+    "site/style.css",
+    "ops/compose.yaml",
+    "ops/nginx.conf",
+    "ops/Caddyfile",
+    "ops/https_checklist.md",
+    "ops/local_server.py",
+    "ops/backup.ps1",
+    "ops/deploy_check.ps1"
+  ],
+  "data_used": [
+    "数据/02_城市OSM/parks.geojson",
+    "数据/02_城市OSM/hospitals.geojson",
+    "数据/02_城市OSM/roads_major.geojson",
+    "数据/许可/OSM_ODbL_notice.txt"
+  ],
+  "license": [
+    "© OpenStreetMap contributors（ODbL 1.0，数据取于 2026-12-27）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "Microsoft Edge（无头截图，可选）",
+    "PowerShell 5.1+（备份/自检脚本）"
+  ],
+  "unverified_external": [
+    "Docker Compose 运行（本机无 Docker）",
+    "Nginx 1.27 服务（本机未安装）",
+    "HTTPS 证书与 Caddy/Let's Encrypt（需公网域名与云服务器）"
+  ],
+  "steps_covered": [
+    "步骤 1：准备最小静态站并启动本机服务（本机实测）",
+    "步骤 2：校验内容与哈希，做备份—删除—恢复演练（本机实测）",
+    "步骤 3：Compose 与 Nginx 配置审查（需预演/环境前提）",
+    "步骤 4：HTTPS 与告警审查（需预演/环境前提）",
+    "步骤 5（环境前提）：没有 Docker / 云服务器的替代路径"
+  ],
+  "verified": true
+}

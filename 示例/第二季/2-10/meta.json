@@ -1,0 +1,63 @@
+{
+  "episode": "2-10",
+  "season": "第二季",
+  "title": "空间建模：CA/Markov 推演与医院选址",
+  "summary": "基于 2019–2023 五年 NDVI 堆栈与 OSM 医院/公园/道路数据，计算五年全有效掩膜、首尾与逐年 Markov 转移矩阵、逐像元趋势、固定种子 CA 5 步情景与不稳定度，并完成 1/2/3 km 医院直线覆盖基线与 3 个贪心候选点增益比较。",
+  "kind": [
+    "spatial-modeling",
+    "raster",
+    "map",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-10/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/ndvi_yearly_summary.csv",
+    "outputs/state_shares.csv",
+    "outputs/markov_transition.csv",
+    "outputs/ca_steps.csv",
+    "outputs/ndvi_trend.tif",
+    "outputs/ca_2028_state.tif",
+    "outputs/ca_instability.tif",
+    "outputs/hospital_coverage.csv",
+    "outputs/candidate_sites.csv",
+    "outputs/ndvi_markov_ca.png",
+    "outputs/hospital_coverage_sites.png"
+  ],
+  "data_used": [
+    "数据/03_遥感影像/ndvi_2019_2023_stack.tif",
+    "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+    "数据/02_城市OSM/chengdu_osm.gpkg",
+    "数据/03_遥感影像/README.md",
+    "数据/许可/Copernicus_Sentinel_license.txt",
+    "数据/许可/ESA_WorldCover_license.txt",
+    "数据/许可/OSM_ODbL_notice.txt"
+  ],
+  "license": [
+    "Copernicus Sentinel-2 L2A（免费开放，需署名）",
+    "ESA WorldCover 2021 v200（CC BY 4.0）",
+    "© OpenStreetMap contributors（ODbL 1.0）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "numpy",
+    "pandas",
+    "scipy",
+    "GDAL 3.13+ (osgeo)",
+    "geopandas",
+    "matplotlib",
+    "中文字体"
+  ],
+  "unverified_external": [
+    "OSMnx 真实路网与 p-median 求解（未安装，未实跑；本示例以 10 m 栅格欧氏距离覆盖与贪心最大覆盖近似替代）"
+  ],
+  "steps_covered": [
+    "步骤 0：核对文件与坐标系",
+    "步骤 1：五年有效性与状态汇总",
+    "步骤 2：2019→2023 Markov 转移矩阵",
+    "步骤 3：逐像元趋势与 CA 推演",
+    "步骤 4：医院覆盖与选址近似"
+  ],
+  "verified": true
+}

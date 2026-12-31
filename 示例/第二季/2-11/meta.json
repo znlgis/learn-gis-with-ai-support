@@ -1,0 +1,58 @@
+{
+  "episode": "2-11",
+  "season": "第二季",
+  "title": "机器学习与空间交叉验证：99% 的精度，可能只是“自己考自己”",
+  "summary": "用 Sentinel-2 6 波段与 WorldCover 2021 构造 9 维特征、固定种子抽 30,000 样本，比较 kNN 与随机森林在随机 5 折与 1 km 空间块 5 折下的 OA/宏召回/宏 F1/宏 IoU 与混淆矩阵，并做块尺度、200 m 缓冲带与新增特征敏感性实验。",
+  "kind": [
+    "machine-learning",
+    "spatial-cv",
+    "map",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-11/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/metrics.csv",
+    "outputs/per_class_metrics.csv",
+    "outputs/confusion_matrix_rf_spatial.csv",
+    "outputs/confusion_matrix_rf_random.csv",
+    "outputs/feature_importance.csv",
+    "outputs/block_scale_sensitivity.csv",
+    "outputs/buffer_sensitivity.csv",
+    "outputs/scl_distribution.csv",
+    "outputs/cv_model_comparison.png",
+    "outputs/confusion_and_scale.png",
+    "outputs/samples_and_blocks.png"
+  ],
+  "data_used": [
+    "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+    "数据/03_遥感影像/s2_S2A_20230903_SCL.tif",
+    "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+    "数据/03_遥感影像/README.md",
+    "数据/许可/Copernicus_Sentinel_license.txt",
+    "数据/许可/ESA_WorldCover_license.txt"
+  ],
+  "license": [
+    "Copernicus Sentinel-2 L2A（免费开放，需署名）",
+    "ESA WorldCover 2021 v200（CC BY 4.0）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn 1.10+",
+    "GDAL 3.13+ (osgeo)",
+    "matplotlib",
+    "中文字体"
+  ],
+  "unverified_external": [],
+  "steps_covered": [
+    "步骤 0：数据核对",
+    "步骤 1：特征工程与采样",
+    "步骤 2：kNN 基线：随机 CV 与 1 公里空间块 CV",
+    "步骤 3：随机森林主模型（本机 sklearn 1.10.0 实测）"
+  ],
+  "verified": true
+}

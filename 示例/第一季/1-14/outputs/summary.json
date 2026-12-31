@@ -1,0 +1,187 @@
+{
+  "episode": "1-14",
+  "title": "DuckDB Spatial：不装 PostGIS 也能做空间 SQL",
+  "duckdb_version": "2.0.1",
+  "spatial_extension": {
+    "name": "spatial",
+    "loaded": true,
+    "installed": true
+  },
+  "geometry_always_xy": true,
+  "reference_point": {
+    "name": "宽窄巷子",
+    "lon": 104.051,
+    "lat": 30.666,
+    "projected_crs": "EPSG:32648"
+  },
+  "osm_layers": {
+    "parks": 352,
+    "hospitals": 129,
+    "roads": 7685,
+    "pois": 6942,
+    "water": 160,
+    "universities": 37
+  },
+  "earthquakes": {
+    "total": 66453,
+    "by_year": {
+      "2015": 7121,
+      "2016": 7423,
+      "2017": 6356,
+      "2018": 7484,
+      "2019": 7188,
+      "2020": 6493,
+      "2021": 8936,
+      "2022": 7765,
+      "2023": 7546,
+      "2024": 141
+    },
+    "time_min_utc": "2015-01-01T05:01:10Z",
+    "time_max_utc": "2024-01-08T20:48:42Z",
+    "mag_min": 4.5,
+    "mag_max": 8.3,
+    "ge6": 1237,
+    "shallow_lt70km": 52398,
+    "sichuan_rectangle": {
+      "bbox": [
+        102.5,
+        29.5,
+        105.5,
+        32.0
+      ],
+      "count": 31,
+      "top3": [
+        {
+          "place": "48 km W of Linqiong, China",
+          "mag": 5.8,
+          "year": 2022,
+          "depth_km": 12.0
+        },
+        {
+          "place": "Western Sichuan, China",
+          "mag": 5.3,
+          "year": 2022,
+          "depth_km": 10.0
+        },
+        {
+          "place": "49 km WNW of Jiangyou, China",
+          "mag": 5.3,
+          "year": 2020,
+          "depth_km": 10.0
+        }
+      ]
+    },
+    "global_max": {
+      "place": "48 km W of Illapel, Chile",
+      "mag": 8.3,
+      "depth_km": 22.44,
+      "year": 2015,
+      "time_utc": "2015-09-16T22:54:32Z"
+    },
+    "caveat": "2024 年仅 141 条，为镜像抓取时点导致，不能解读为全年或趋势"
+  },
+  "parks": {
+    "count": 352,
+    "named": 135,
+    "area_km2": 13.445,
+    "top3": [
+      {
+        "name": "凤凰山公园",
+        "ha": 150.3
+      },
+      {
+        "name": "百仁城市文化公园",
+        "ha": 112.6
+      },
+      {
+        "name": "成都露天音乐公园",
+        "ha": 38.5
+      }
+    ],
+    "ge_1km2": [
+      {
+        "name": "凤凰山公园",
+        "km2": 1.503
+      },
+      {
+        "name": "百仁城市文化公园",
+        "km2": 1.126
+      }
+    ]
+  },
+  "distance_utm48n": {
+    "nearest_hospitals": [
+      {
+        "name": "成都市妇女儿童中心医院实业街院区",
+        "m": 362.0
+      },
+      {
+        "name": "成都军区联勤部机关医院",
+        "m": 580.6
+      },
+      {
+        "name": "新世纪妇儿医院",
+        "m": 646.9
+      }
+    ],
+    "nearest_parks": [
+      {
+        "name": "人民公园",
+        "m": 582.5
+      },
+      {
+        "name": "(未命名)",
+        "m": 690.5
+      },
+      {
+        "name": "(未命名)",
+        "m": 690.5
+      }
+    ],
+    "parks_within_1km": 7,
+    "tianfu_crosscheck": {
+      "parks_within_1km": 12,
+      "nearest_hospital": {
+        "name": "中山骨科医院",
+        "m": 797.0
+      }
+    }
+  },
+  "exports": {
+    "gpkg": {
+      "file": "outputs/parks_big.gpkg",
+      "readback_count": 2,
+      "names": "凤凰山公园, 百仁城市文化公园"
+    },
+    "geoparquet": {
+      "generated": true,
+      "tool": "ogr2ogr -f Parquet -lco GEOMETRY_ENCODING=WKB",
+      "bytes": 95773,
+      "read_parquet_count": 352
+    },
+    "plain_parquet_st_read_error": "IO Error: Could not open GDAL dataset"
+  },
+  "postgis_demo": {
+    "executed": false,
+    "reason": "本机未安装 Docker 与 PostgreSQL/PostGIS 服务端；仅生成对照 SQL 与 Compose 配置，未实跑",
+    "sql_file": "sql/postgis_equivalent.sql",
+    "compose_file": "config/postgis_compose.yml",
+    "sql_exists": true,
+    "compose_exists": true,
+    "docker_available": false
+  },
+  "figures": [
+    "outputs/parks_analysis.png",
+    "outputs/earthquakes_analysis.png"
+  ],
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/results.md",
+    "outputs/parks_analysis.png",
+    "outputs/earthquakes_analysis.png",
+    "outputs/parks_big.gpkg",
+    "outputs/parks.geoparquet"
+  ],
+  "checks_passed": true,
+  "elapsed_sec": 3.44
+}

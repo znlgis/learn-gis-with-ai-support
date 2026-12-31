@@ -1,0 +1,2 @@
+[python -m http.server :63655] HEAD /data/parks.geojson -> 200, Content-Length=195326, Content-Type=application/octet-stream
+[local_server :63659] /healthz -> 200 b'ok\n'; HEAD /data/parks.geojson -> 200 len=195326 cache=public, max-age=300; missing -> 404; / -> 200

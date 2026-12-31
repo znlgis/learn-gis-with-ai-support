@@ -1,0 +1,263 @@
+{
+  "episode": "2-05",
+  "generated_at": "2026-12-31T04:01:25",
+  "data_facts": {
+    "earthquakes": {
+      "n": 66453,
+      "crs": "EPSG:4326",
+      "mag_min": 4.5,
+      "mag_max": 8.3,
+      "mag_mean": 4.804,
+      "m_ge_6": 1237,
+      "m_ge_7": 128,
+      "depth_min_km": -0.57,
+      "depth_max_km": 683.36,
+      "depth_mean_km": 62.95,
+      "depth_median_km": 14.29,
+      "year_counts": {
+        "2015": 7121,
+        "2016": 7423,
+        "2017": 6356,
+        "2018": 7484,
+        "2019": 7188,
+        "2020": 6493,
+        "2021": 8936,
+        "2022": 7765,
+        "2023": 7546,
+        "2024": 141
+      }
+    },
+    "roads": {
+      "n": 7685,
+      "crs": "EPSG:4326"
+    },
+    "hospitals": {
+      "n": 129,
+      "crs": "EPSG:4326"
+    },
+    "distance_checks": {
+      "ref": [
+        104.0,
+        30.67
+      ],
+      "method": "haversine R=6,371,008.8 m",
+      "within_300km_all": 172,
+      "within_300km_m_ge_6": 2,
+      "within_100km_all": 7,
+      "max_mag_within_300km": 6.6
+    },
+    "data_notes": [
+      "2024 年仅 141 条，为镜像抓取时点截断，不代表完整年份，年度比较须剔除或说明",
+      "USGS 全球地震目录不等于成都本地地震风险"
+    ]
+  },
+  "wrong_query_3deg": {
+    "query": "WHERE ST_Distance(geom, ST_SetSRID(ST_MakePoint(104,30.67),4326)) < 3",
+    "literal_unit": "度（EPSG:4326 平面度数）",
+    "circle_radius_deg": 3.0,
+    "half_width_lon_km": 287.2,
+    "half_height_lat_km": 331.7,
+    "approx_ellipse_km": "574×663",
+    "earthquakes_in_3deg_circle": 181,
+    "earthquakes_in_3deg_box": 187,
+    "earthquakes_within_333km_haversine": 181,
+    "correct_300km_haversine": 172,
+    "note": "ST_Distance 在 EPSG:4326 上是平面度数距离，<3 是半径为 3 度的圆（在成都纬度约经向半宽 287 km、纬向半宽 332 km）；既语义错误（不是 3 km）又无法走 GiST 索引。正确做法是 ST_DWithin(geom::geography, ref::geography, 300000)。"
+  },
+  "local_benchmark": {
+    "environment": {
+      "python": "3.12.16",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "platform": "Windows 本机",
+      "cpu_note": "单线程 Python 微基准，绝对耗时不代表 PostGIS",
+      "duckdb": "2.0.1"
+    },
+    "range_300km_m6": {
+      "brute_ms": 3.292,
+      "indexed_ms": 0.068,
+      "speedup": 48.6,
+      "repeats": 200,
+      "rows": 2
+    },
+    "knn_m6_top10": {
+      "brute_ms": 2.402,
+      "indexed_ms": 0.139,
+      "speedup": 17.3,
+      "repeats": 50,
+      "rows": 10
+    },
+    "hospital_1km_join": {
+      "brute_ms": 295.629,
+      "indexed_ms": 0.966,
+      "speedup": 306.0,
+      "repeats": 25,
+      "rows": 0
+    },
+    "warnings": [
+      "Python 微基准受缓存、进程负载与数据全在内存影响，耗时为数量级示意；不得把本地毫秒数写成 PostGIS 耗时",
+      "PostGIS 的 GiST 使用几何边界框 + 精确重检；本机以 3D 球面 KDTree 近似边界框 + haversine 精过滤作等价演示",
+      "绝对加速比不承诺；预演环境必须用 EXPLAIN (ANALYZE, BUFFERS) 在真实 PostGIS 上重测并记录"
+    ]
+  },
+  "duckdb_checks": {
+    "version": "2.0.1",
+    "earthquakes_count": 66453,
+    "roads_count": 7685,
+    "range_rows": 2,
+    "wrong_3deg_rows": 181,
+    "explain_has_sequential_scan": true,
+    "mv_eq_year_rows": 10
+  },
+  "local_knn_top10": [
+    {
+      "rank": 1,
+      "event_id": "us7000i59t",
+      "time_utc": "2022-09-05T04:52:19Z",
+      "mag": 6.6,
+      "depth_km": 12.0,
+      "place": "44 km SE of Kangding, China",
+      "dist_km_haversine": 202.25,
+      "dist_deg_4326_planar": 2.0235
+    },
+    {
+      "rank": 2,
+      "event_id": "us2000a5x1",
+      "time_utc": "2017-08-08T13:19:49Z",
+      "mag": 6.5,
+      "depth_km": 9.0,
+      "place": "168 km SW of Mawu, China",
+      "dist_km_haversine": 280.83,
+      "dist_deg_4326_planar": 2.5268
+    },
+    {
+      "rank": 3,
+      "event_id": "us7000e532",
+      "time_utc": "2021-05-21T13:48:37Z",
+      "mag": 6.1,
+      "depth_km": 9.0,
+      "place": "25 km NW of Dali, China",
+      "dist_km_haversine": 674.45,
+      "dist_deg_4326_planar": 6.3532
+    },
+    {
+      "rank": 4,
+      "event_id": "us7000e54r",
+      "time_utc": "2021-05-21T18:04:13Z",
+      "mag": 7.3,
+      "depth_km": 10.0,
+      "place": "Southern Qinghai, China",
+      "dist_km_haversine": 693.01,
+      "dist_deg_4326_planar": 6.9627
+    },
+    {
+      "rank": 5,
+      "event_id": "us7000g9zq",
+      "time_utc": "2022-01-07T17:45:30Z",
+      "mag": 6.6,
+      "depth_km": 13.0,
+      "place": "northern Qinghai, China",
+      "dist_km_haversine": 833.91,
+      "dist_deg_4326_planar": 7.6541
+    },
+    {
+      "rank": 6,
+      "event_id": "us2000bqsn",
+      "time_utc": "2017-11-17T22:34:19Z",
+      "mag": 6.4,
+      "depth_km": 8.0,
+      "place": "156 km NNE of Shi Yomi, India",
+      "dist_km_haversine": 870.77,
+      "dist_deg_4326_planar": 9.0549
+    },
+    {
+      "rank": 7,
+      "event_id": "us7000dy3b",
+      "time_utc": "2021-04-28T02:21:26Z",
+      "mag": 6.0,
+      "depth_km": 34.0,
+      "place": "8 km NNW of Dhekiajuli, India",
+      "dist_km_haversine": 1205.01,
+      "dist_deg_4326_planar": 12.1809
+    },
+    {
+      "rank": 8,
+      "event_id": "us10004b2n",
+      "time_utc": "2016-01-03T23:05:22Z",
+      "mag": 6.7,
+      "depth_km": 55.0,
+      "place": "29 km W of Imph?l, India",
+      "dist_km_haversine": 1208.61,
+      "dist_deg_4326_planar": 11.8965
+    },
+    {
+      "rank": 9,
+      "event_id": "us20005hqz",
+      "time_utc": "2016-04-13T13:55:17Z",
+      "mag": 6.9,
+      "depth_km": 136.0,
+      "place": "76 km SE of Mawlaik, Myanmar",
+      "dist_km_haversine": 1236.07,
+      "dist_deg_4326_planar": 11.8672
+    },
+    {
+      "rank": 10,
+      "event_id": "us70006ara",
+      "time_utc": "2019-11-20T23:50:43Z",
+      "mag": 6.2,
+      "depth_km": 10.0,
+      "place": "43 km WNW of Sainyabuli, Laos",
+      "dist_km_haversine": 1275.21,
+      "dist_deg_4326_planar": 11.5242
+    }
+  ],
+  "postgis_target_sql": [
+    "sql/01_setup.sql",
+    "sql/02_import.sh",
+    "sql/03_queries.sql",
+    "sql/04_verify.sql"
+  ],
+  "postgis_rehearsal": [
+    "ops/docker-compose.yml",
+    "ops/preflight.ps1",
+    "ops/README.md"
+  ],
+  "unverified_external": [
+    "Docker（环境前提，未在本机实跑）",
+    "PostgreSQL/PostGIS 服务端（环境前提，未在本机实跑）",
+    "ogr2ogr → PostgreSQL 导入与 EXPLAIN (ANALYZE, BUFFERS)（环境前提，未实跑）"
+  ],
+  "data_notes": [
+    "2024 年仅 141 条，不代表完整年份",
+    "USGS 全球地震目录不等于成都本地风险",
+    "本地实测为 Python/DuckDB 等价实现，不是 PostGIS 结果"
+  ],
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/data_facts.json",
+    "outputs/year_counts.csv",
+    "outputs/nearby_300km.csv",
+    "outputs/knn_top10.csv",
+    "outputs/hospital_join.csv",
+    "outputs/mv_eq_year.csv",
+    "outputs/benchmark.csv",
+    "outputs/benchmark.json",
+    "outputs/queries_local.sql",
+    "outputs/explain_duckdb.txt",
+    "outputs/postgis_plan_preview.md",
+    "outputs/report.md",
+    "outputs/earthquake_map.png",
+    "outputs/benchmark_chart.png",
+    "outputs/wrong_unit_query.png",
+    "outputs/pytest_output.txt"
+  ],
+  "elapsed_s": 11.84,
+  "checks": {
+    "all_passed": true
+  },
+  "tests": {
+    "command": "python -m pytest 示例/第二季/2-05/tests -q",
+    "result": "passed",
+    "output": "outputs/pytest_output.txt"
+  }
+}

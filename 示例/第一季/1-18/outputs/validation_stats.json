@@ -1,0 +1,82 @@
+{
+  "docker_available": false,
+  "dem_chengdu_30m": {
+    "size": [
+      1640,
+      1290
+    ],
+    "pixel_size": [
+      10.0,
+      10.0
+    ],
+    "dtype": "float32",
+    "nodata": -9999.0,
+    "min": 483.36,
+    "max": 544.96,
+    "mean": 508.86,
+    "valid_pixels": 2115600,
+    "total_pixels": 2115600,
+    "valid_fraction_pct": 100.0,
+    "epsg": 32648,
+    "bytes": 5736628
+  },
+  "dem_dujiangyan_30m": {
+    "size": [
+      1550,
+      1463
+    ],
+    "pixel_size": [
+      10.0,
+      10.0
+    ],
+    "dtype": "float32",
+    "nodata": -9999.0,
+    "min": 839.51,
+    "max": 2862.28,
+    "mean": 1539.31,
+    "valid_pixels": 2267650,
+    "total_pixels": 2267650,
+    "valid_fraction_pct": 100.0,
+    "epsg": 32648,
+    "bytes": 6933905
+  },
+  "lidar_plot_laz": {
+    "available": true,
+    "count": 782682,
+    "bounds": {
+      "maxx": -8674919.3,
+      "maxy": 4810193.7,
+      "maxz": 294.72,
+      "minx": -8675299.26,
+      "miny": 4809803.7,
+      "minz": 104.16
+    },
+    "crs": "EPSG:3857",
+    "dataformat_id": 7,
+    "compressed": true,
+    "pdal_version": "2.10.0 (git-version: eb9126)",
+    "is_odm_output": false,
+    "note": "USGS 3DEP 马里兰小样区（MD_PotomacP2_TB_2021），非本次 18 张照片的重建成果，非成都"
+  },
+  "lidar_dem": {
+    "size": [
+      191,
+      196
+    ],
+    "pixel_size": [
+      2.0,
+      2.0
+    ],
+    "dtype": "float64",
+    "nodata": -9999.0,
+    "min": 108.85,
+    "max": 118.78,
+    "mean": 114.04,
+    "valid_pixels": 20053,
+    "total_pixels": 37436,
+    "valid_fraction_pct": 53.57,
+    "epsg": 3857,
+    "bytes": 146024
+  },
+  "disclaimer": "以上 DEM/LiDAR 仅用于练习查看范围、像元、值域与 NoData，不是本次 18 张照片的正射或 DSM 成果"
+}

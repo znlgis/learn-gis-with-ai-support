@@ -1,0 +1,23 @@
+{
+  "gdal_version": "GDAL 3.13.4 \"Iowa City\", released 2026/12/07",
+  "command": "ogr2ogr -f MBTiles 示例/第二季/2-20/outputs/pois.mbtiles 数据/02_城市OSM/pois.geojson -dsco MINZOOM=10 -dsco MAXZOOM=14 -nln pois",
+  "source": "数据/02_城市OSM/pois.geojson",
+  "source_bytes": 1749990,
+  "source_features": 6942,
+  "tile_count": 99,
+  "tile_data_bytes": 986062,
+  "min_zoom": 10,
+  "max_zoom": 14,
+  "file_bytes": 1060864,
+  "metadata": {
+    "name": "pois",
+    "format": "pbf",
+    "minzoom": "10",
+    "maxzoom": "14",
+    "bounds": "103.9894301,30.5993292,104.1308064,30.7407825",
+    "center": "104.0601183,30.6700559,10",
+    "type": "overlay",
+    "version": "2"
+  },
+  "note": "MapLibre 不能直接读 SQLite/MBTiles，需要服务端路由或转换；本页用 MVT 目录直接加载。"
+}

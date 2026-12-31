@@ -1,0 +1,111 @@
+{
+  "episode": "2-19",
+  "title": "API、测试与 Docker：把空间算法包成别人敢调用的接口",
+  "runtime_sec": 28.32,
+  "data_scale": {
+    "parks": 352,
+    "parks_named": 135,
+    "hospitals": 129,
+    "hospitals_emergency_yes": 16,
+    "quake_count": 66453,
+    "quake_cells": 5432,
+    "exists_parks_geojson": true,
+    "exists_hospitals_geojson": true,
+    "exists_pois_geojson": true,
+    "exists_roads_geojson": true
+  },
+  "acceptance_numbers": {
+    "parks": 352,
+    "hospitals": 129,
+    "quake_cells": 5432,
+    "quake_count": 66453,
+    "earthquakes_default_bbox": 14,
+    "earthquakes_maincity_bbox": 0,
+    "parks_q_fenghuangshan": 1,
+    "near_count": 10,
+    "nearest_dist_m": 496.4,
+    "nearest_osm_id": 993208574,
+    "nearest_name": null,
+    "nearest_area_m2": 11682.7,
+    "note_dist": "等距近似质心距离 496.4 m；视频文案 496.3 m（原始距离 496.3907 m，差异来自取整/实现口径）"
+  },
+  "pytest": {
+    "command": "python -m pytest tests/test_api.py -q",
+    "exit_code": 0,
+    "passed": true,
+    "output_tail": "6 passed in 12.62s"
+  },
+  "bug_injection": {
+    "baseline": {
+      "passed": 6,
+      "failed": 0,
+      "failed_tests": []
+    },
+    "default_bbox_zero": {
+      "passed": 5,
+      "failed": 1,
+      "failed_tests": [
+        "test_earthquakes_default_bbox"
+      ]
+    },
+    "limit_cap_removed": {
+      "passed": 5,
+      "failed": 1,
+      "failed_tests": [
+        "test_invalid_bbox_and_limits"
+      ]
+    },
+    "min_mag_filter_removed": {
+      "passed": 5,
+      "failed": 1,
+      "failed_tests": [
+        "test_earthquakes_default_bbox"
+      ]
+    },
+    "all_three_bugs": {
+      "passed": 4,
+      "failed": 2,
+      "failed_tests": [
+        "test_earthquakes_default_bbox",
+        "test_invalid_bbox_and_limits"
+      ]
+    }
+  },
+  "checks": {
+    "healthz_exact": true,
+    "parks_limit2_renmin": true,
+    "q_fenghuangshan": true,
+    "near_count10": true,
+    "earthquake_default_14": true,
+    "earthquake_first_mag5_8": true,
+    "min_mag_filter_4": true,
+    "invalid_bbox_422": true,
+    "limit_0_422": true,
+    "limit_101_422": true,
+    "radius_too_large_422": true,
+    "park_404": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "fastapi": "0.170.6",
+    "httpx": "0.29.0",
+    "pytest": "9.2.0",
+    "gdal": "3130400",
+    "font": "Microsoft YaHei"
+  },
+  "unverified_external": [
+    "uvicorn + curl 对外服务（本机未安装 uvicorn，未实跑，仅命令预演）",
+    "Docker / docker compose 构建与启动（本机未安装 Docker，未实跑）"
+  ],
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/pytest_output.txt",
+    "outputs/bug_injection.json",
+    "outputs/endpoints_demo.json",
+    "outputs/openapi.json",
+    "outputs/api_contract.md",
+    "outputs/parks_near_map.png",
+    "outputs/earthquakes_bbox_map.png",
+    "outputs/curl_preview.txt"
+  ]
+}

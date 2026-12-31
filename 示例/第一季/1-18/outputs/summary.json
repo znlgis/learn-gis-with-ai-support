@@ -1,0 +1,157 @@
+{
+  "episode": "1-18",
+  "title": "无人机航测：从照片到正射与点云",
+  "inventory_qc": {
+    "inventory_rows": 18,
+    "directory_jpg_count": 18,
+    "inventory_matches_dir": true,
+    "gps_ok_width_height_groups": [
+      {
+        "gps_ok": "yes",
+        "width": 1600,
+        "height": 900,
+        "count": 18
+      }
+    ],
+    "gps_ok_all_yes": true,
+    "bytes_sum": 10263338,
+    "width_unique": [
+      1600
+    ],
+    "height_unique": [
+      900
+    ]
+  },
+  "hash_check": {
+    "all_match": true,
+    "mismatch_count": 0,
+    "DJI_0018_sha256": "3E17EAEDF2B561A802FB9FC85163C2B5A5F60F4A2D645E3013FFA558B4E5D99C"
+  },
+  "flight_geometry": {
+    "alt_min_m": 198.31,
+    "alt_max_m": 198.71,
+    "alt_range_m": 0.4,
+    "spacing_mean_m": 15.03,
+    "spacing_min_m": 13.43,
+    "spacing_max_m": 25.86,
+    "spacing_range_m": 12.43,
+    "spacing_total_m": 255.6,
+    "two_largest_gaps_m": [
+      25.86,
+      25.42,
+      14.09,
+      14.08
+    ],
+    "alt_mean_m": 198.55,
+    "method": "球面近似 R=6371 km；alt 为 EXIF 相机高度读数，不是相对航高"
+  },
+  "exif_alt_crosscheck": {
+    "exif_alt_m": 198.309,
+    "inventory_alt_m": 198.31
+  },
+  "boundary": {
+    "odm_outputs_in_data_dir": 0,
+    "gcp_files": 0,
+    "camera_intrinsics_fields": [],
+    "has_odm_outputs": false,
+    "warning": "18 张为连续教学子集、无 GCP/RTK、无相机内参；不能承诺重建成功或绝对精度"
+  },
+  "odm": {
+    "executed": false,
+    "docker_available": false,
+    "reason": "环境前提：本机未安装 Docker / OpenDroneMap，未运行重建，不声称已生成正射或 DSM",
+    "command": "docker run --rm -v \"<abs>/数据/06_点云与无人机:/datasets/brighton\" opendronemap/odm:latest --project-path /datasets brighton --orthophoto-resolution 5 --dsm --dtm --feature-quality medium --pc-quality medium --max-concurrency 4",
+    "project_path": "/datasets",
+    "dataset_name": "brighton",
+    "images_count": 18,
+    "expected_outputs_if_success": [
+      "odm_orthophoto/odm_orthophoto.tif",
+      "odm_dem/dsm.tif",
+      "odm_dem/dtm.tif",
+      "odm_georeferencing/odm_georeferenced_model.laz",
+      "odm_texturing/odm_textured_model_geo.obj"
+    ],
+    "caveats": [
+      "不保证成功：18 张连续子集覆盖范围小、无 GCP",
+      "可能空三失败或只得到局部模型",
+      "--orthophoto-resolution 5 只是输出像元大小参数，不是 5 cm 精度承诺"
+    ]
+  },
+  "validation": {
+    "dem_chengdu_30m": {
+      "size": [
+        1640,
+        1290
+      ],
+      "pixel_size": [
+        10.0,
+        10.0
+      ],
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "min": 483.36,
+      "max": 544.96,
+      "mean": 508.86,
+      "valid_pixels": 2115600,
+      "total_pixels": 2115600,
+      "valid_fraction_pct": 100.0,
+      "epsg": 32648,
+      "bytes": 5736628
+    },
+    "lidar_plot_laz": {
+      "available": true,
+      "count": 782682,
+      "bounds": {
+        "maxx": -8674919.3,
+        "maxy": 4810193.7,
+        "maxz": 294.72,
+        "minx": -8675299.26,
+        "miny": 4809803.7,
+        "minz": 104.16
+      },
+      "crs": "EPSG:3857",
+      "dataformat_id": 7,
+      "compressed": true,
+      "pdal_version": "2.10.0 (git-version: eb9126)",
+      "is_odm_output": false,
+      "note": "USGS 3DEP 马里兰小样区（MD_PotomacP2_TB_2021），非本次 18 张照片的重建成果，非成都"
+    },
+    "lidar_dem": {
+      "size": [
+        191,
+        196
+      ],
+      "pixel_size": [
+        2.0,
+        2.0
+      ],
+      "dtype": "float64",
+      "nodata": -9999.0,
+      "min": 108.85,
+      "max": 118.78,
+      "mean": 114.04,
+      "valid_pixels": 20053,
+      "total_pixels": 37436,
+      "valid_fraction_pct": 53.57,
+      "epsg": 3857,
+      "bytes": 146024
+    },
+    "disclaimer": "均非本次 18 张照片的无人机成果"
+  },
+  "figures": [
+    "outputs/flight_geometry.png",
+    "outputs/dem_lidar_validation.png"
+  ],
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/qc_report.md",
+    "outputs/qc_report.json",
+    "outputs/odm_plan.md",
+    "outputs/odm_readiness.json",
+    "outputs/validation_stats.json",
+    "outputs/flight_geometry.png",
+    "outputs/dem_lidar_validation.png"
+  ],
+  "checks_passed": true,
+  "elapsed_sec": 1.67
+}

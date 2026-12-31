@@ -1,0 +1,25 @@
+# 2-19 compose.yaml 草案（环境前提：本机未安装 Docker，未执行 docker compose up）
+# 数据目录通过只读卷挂载；端口只绑定 127.0.0.1，避免暴露到所有网卡。
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gis-2-19-api:local
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATA_DIR: /app/data
+    volumes:
+      - ../../../数据:/app/data:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    read_only: true
+    tmpfs:
+      - /tmp

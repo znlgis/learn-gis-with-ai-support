@@ -1,0 +1,50 @@
+{
+  "earthquakes": {
+    "n": 66453,
+    "crs": "EPSG:4326",
+    "mag_min": 4.5,
+    "mag_max": 8.3,
+    "mag_mean": 4.804,
+    "m_ge_6": 1237,
+    "m_ge_7": 128,
+    "depth_min_km": -0.57,
+    "depth_max_km": 683.36,
+    "depth_mean_km": 62.95,
+    "depth_median_km": 14.29,
+    "year_counts": {
+      "2015": 7121,
+      "2016": 7423,
+      "2017": 6356,
+      "2018": 7484,
+      "2019": 7188,
+      "2020": 6493,
+      "2021": 8936,
+      "2022": 7765,
+      "2023": 7546,
+      "2024": 141
+    }
+  },
+  "roads": {
+    "n": 7685,
+    "crs": "EPSG:4326"
+  },
+  "hospitals": {
+    "n": 129,
+    "crs": "EPSG:4326"
+  },
+  "distance_checks": {
+    "ref": [
+      104.0,
+      30.67
+    ],
+    "method": "haversine R=6,371,008.8 m",
+    "within_300km_all": 172,
+    "within_300km_m_ge_6": 2,
+    "within_100km_all": 7,
+    "max_mag_within_300km": 6.6
+  },
+  "data_notes": [
+    "2024 年仅 141 条，为镜像抓取时点截断，不代表完整年份，年度比较须剔除或说明",
+    "USGS 全球地震目录不等于成都本地地震风险"
+  ]
+}

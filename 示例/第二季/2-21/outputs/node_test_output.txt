@@ -1,0 +1,17 @@
+✔ 数据规模：parks 352 / pois 6942 / hospitals 129 (0.4473ms)
+✔ 公园三档过滤表达式在真实数据上命中 352 / 26 / 135 (0.3354ms)
+✔ POI 类型过滤在真实数据上命中 restaurant 996 / cafe 385 / hotel 219 / museum 14 (4.7474ms)
+✔ POI 空值统计：amenity 空 2546、shop 空 4789 (0.4693ms)
+✔ esc 转义脚本与引号，空名称回退占位 (0.2612ms)
+✔ haversine 1 km 内 POI：天府广场 341、春熙路 414 (1.2231ms)
+✔ bboxFromCorners 两次点击顺序无关，返回 west/east/south/north (0.3962ms)
+✔ 拖拽账本：180 次 move 只发 1 次请求；5 段快速拖拽 abort 旧请求，最终采用最后一次响应 (0.3511ms)
+✔ 成都主城 bbox 从真实地震点过滤为 0（Node 侧对拍） (0.0698ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 75.3033

@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; font-family: "Microsoft YaHei", "Segoe UI", "PingFang SC", sans-serif; color: #0f172a; background: #f8fafc; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 22px; background: #0f172a; color: #f8fafc; }
+header h1 { margin: 0; font-size: 20px; letter-spacing: 0.3px; }
+header .sub { margin: 4px 0 0; font-size: 12px; color: #cbd5e1; }
+header .stats { font-size: 13px; color: #e2e8f0; text-align: right; line-height: 1.6; white-space: nowrap; }
+main { display: flex; min-height: 0; }
+aside.panel { width: 270px; flex: 0 0 270px; padding: 16px 18px; background: #ffffff; border-right: 1px solid #e2e8f0; }
+aside.panel h2 { font-size: 14px; margin: 10px 0 8px; color: #334155; }
+aside.panel label { display: block; margin: 8px 0; font-size: 13px; cursor: pointer; }
+aside.panel label span { color: #64748b; font-size: 12px; }
+aside.panel hr { border: 0; border-top: 1px solid #e2e8f0; margin: 14px 0; }
+button { background: #0f766e; color: #fff; border: 0; border-radius: 6px; padding: 7px 12px; font-size: 12px; cursor: pointer; margin: 0 6px 6px 0; }
+button:hover { background: #115e59; }
+.hint { font-size: 12px; color: #64748b; line-height: 1.6; }
+.notes { font-size: 12px; color: #475569; padding-left: 18px; line-height: 1.7; margin: 6px 0; }
+.popup { margin-top: 10px; padding: 10px 12px; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; font-size: 12px; line-height: 1.7; }
+.popup strong { color: #0f766e; }
+.map-wrap { position: relative; flex: 1; padding: 14px; }
+canvas#map { width: 100%; max-height: calc(100vh - 190px); object-fit: contain; height: auto; display: block; background: #eef2f7; border: 1px solid #cbd5e1; border-radius: 8px; cursor: grab; }
+canvas#map:active { cursor: grabbing; }
+.legend { position: absolute; left: 28px; bottom: 28px; background: rgba(255, 255, 255, 0.94); border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; font-size: 12px; display: flex; gap: 14px; align-items: center; }
+.legend .sw { display: inline-block; width: 18px; height: 4px; margin-right: 5px; vertical-align: middle; border-radius: 2px; }
+.legend .sw.roads { background: #f97316; }
+.legend .sw.parks { background: #16a34a; height: 10px; width: 10px; border-radius: 50%; }
+.legend .sw.hospitals { background: #dc2626; height: 10px; width: 10px; border-radius: 2px; transform: rotate(45deg); }
+footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 9px 22px; background: #e2e8f0; color: #334155; font-size: 12px; }

@@ -1,0 +1,60 @@
+{
+  "episode": "1-09",
+  "season": "第一季",
+  "title": "数据会骗人：空间统计与不确定性：同一份数据，为什么结论会变",
+  "summary": "用 Columbus 49 街区与 90 个 DEM 样点，从零实现描述统计、相关、Moran's I 与 999 次置换、MAUP 和取像元规则对照，自动生成审计报告与 5 张图。",
+  "kind": [
+    "data-audit",
+    "statistics",
+    "map",
+    "report"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第一季/1-09/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/audit_report.md",
+    "outputs/descriptive_stats.csv",
+    "outputs/correlation_pearson.csv",
+    "outputs/correlation_spearman.csv",
+    "outputs/morans_i.csv",
+    "outputs/quadrant_maup.csv",
+    "outputs/dem_pixel_rules.csv",
+    "outputs/ai_claims_audit.csv",
+    "outputs/moran_scatter.png",
+    "outputs/moran_permutation_null.png",
+    "outputs/maup_quadrants.png",
+    "outputs/dem_pixel_rules.png",
+    "outputs/dem_sample_residuals.png"
+  ],
+  "data_used": [
+    "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+    "数据/09_社会经济统计/columbus_neighborhoods.csv",
+    "数据/04_DEM与地形/dem_chengdu_30m.tif",
+    "数据/04_DEM与地形/dem_sample_points.csv",
+    "数据/许可/GeoDa_Columbus_notice.txt",
+    "数据/许可/Mapzen_SRTM_license.txt"
+  ],
+  "license": [
+    "GeoDa Columbus（教学研究使用，引用 Anselin 1988；局部坐标，不作位置图）",
+    "Mapzen Terrain Tiles / SRTMGL1（CC BY 4.0）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "geopandas 1.2+",
+    "numpy",
+    "scipy",
+    "GDAL/osgeo 3.13+",
+    "matplotlib"
+  ],
+  "unverified_external": [],
+  "steps_covered": [
+    "步骤 1：确认数据可读与坐标范围",
+    "步骤 2：描述统计与相关矩阵",
+    "步骤 3：从零实现 Moran's I 与 999 次置换",
+    "步骤 4：MAUP 四象限聚合",
+    "步骤 5：误差传播——样点对 DEM 与取像元规则对照",
+    "步骤 6：AI 结论审计"
+  ],
+  "verified": true
+}

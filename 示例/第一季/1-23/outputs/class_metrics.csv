@@ -1,0 +1,7 @@
+code,class,class_zh,holdout_precision,holdout_recall,holdout_f1,allmap_pixels_mask,allmap_agreement_pct
+10,Tree,树木,0.5636,0.495,0.527,540796,49.71
+30,Grass,草地,0.4465,0.4239,0.435,93930,43.37
+40,Crop,农田,0.4766,0.4633,0.47,236036,46.3
+50,Built,建成区,0.4732,0.4906,0.482,1161647,49.68
+60,Bare,裸地,0.4786,0.5222,0.499,74094,54.98
+80,Water,水体,0.856,0.9178,0.886,9097,95.64

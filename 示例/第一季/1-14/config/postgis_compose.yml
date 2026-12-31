@@ -1,0 +1,21 @@
+# 1-14 PostGIS 对照预演配置（环境前提：本机未安装 Docker / PostgreSQL，未在本机实跑）
+# 目标环境预演：docker compose -f 示例/第一季/1-14/config/postgis_compose.yml up -d
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    container_name: gis-course-postgis
+    environment:
+      POSTGRES_DB: gis
+      POSTGRES_USER: gis
+      POSTGRES_PASSWORD: gis
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgis_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gis -d gis"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  postgis_data:

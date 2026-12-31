@@ -1,0 +1,103 @@
+{
+  "endpoint": "https://earth-search.aws.element84.com/v1/search",
+  "method": "POST",
+  "request": {
+    "collections": [
+      "sentinel-2-l2a"
+    ],
+    "bbox": [
+      103.88,
+      30.61,
+      104.05,
+      30.725
+    ],
+    "datetime": "2023-09-01T00:00:00Z/2023-09-05T00:00:00Z",
+    "limit": 3
+  },
+  "source": "live",
+  "note": "HTTP 200，实时检索成功",
+  "numberMatched": 8,
+  "numberReturned": 3,
+  "features": [
+    {
+      "id": "S2A_48RUU_20230903_1_L2A",
+      "datetime": "2023-09-03T03:49:52.616000Z",
+      "eo:cloud_cover": 0.87074,
+      "platform": "sentinel-2a",
+      "grid:code": "MGRS-48RUU",
+      "bbox": [
+        103.55456310731739,
+        30.36678735106932,
+        104.06131708680557,
+        30.72964115316273
+      ],
+      "assets_count": 35,
+      "asset_names_sample": [
+        "aot",
+        "blue",
+        "coastal",
+        "granule_metadata",
+        "green",
+        "nir",
+        "nir08",
+        "nir09",
+        "red",
+        "rededge1"
+      ]
+    },
+    {
+      "id": "S2A_48RVU_20230903_1_L2A",
+      "datetime": "2023-09-03T03:49:51.326000Z",
+      "eo:cloud_cover": 27.336818,
+      "platform": "sentinel-2a",
+      "grid:code": "MGRS-48RVU",
+      "bbox": [
+        103.95507166144824,
+        30.168707349478716,
+        105.10194188171681,
+        30.733020973424
+      ],
+      "assets_count": 35,
+      "asset_names_sample": [
+        "aot",
+        "blue",
+        "coastal",
+        "granule_metadata",
+        "green",
+        "nir",
+        "nir08",
+        "nir09",
+        "red",
+        "rededge1"
+      ]
+    },
+    {
+      "id": "S2A_48RUV_20230903_0_L2A",
+      "datetime": "2023-09-03T03:49:44.840000Z",
+      "eo:cloud_cover": 5.943634,
+      "platform": "sentinel-2a",
+      "grid:code": "MGRS-48RUV",
+      "bbox": [
+        103.60340266099786,
+        30.637325921643544,
+        104.05867558354932,
+        31.631995105161806
+      ],
+      "assets_count": 35,
+      "asset_names_sample": [
+        "aot",
+        "blue",
+        "coastal",
+        "granule_metadata",
+        "green",
+        "nir",
+        "nir08",
+        "nir09",
+        "red",
+        "rededge1"
+      ]
+    }
+  ],
+  "raw_response": "outputs/es_search.json",
+  "fallback_snapshot": "config/es_search_snapshot.json"
+}

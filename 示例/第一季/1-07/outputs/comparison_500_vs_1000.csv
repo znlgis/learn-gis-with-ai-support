@@ -1,0 +1,3 @@
+﻿radius_m,sum_buffer_km2,union_km2,overlap_km2,study_bbox_km2,coverage_pct_of_bbox,hospitals_total,hospitals_inside,hospitals_pct,pois_total,pois_inside,pois_pct,universities_total,universities_inside,universities_pct,hosp_dist_le_radius,hosp_dist_median_m,hosp_dist_min_m,hosp_dist_max_m
+500,424.53,175.4,249.13,251.8,69.7,129,84,65.1,6942,5434,78.3,37,21,56.8,84,397.5,0.0,5096.6
+1000,1385.07,246.51,1138.56,251.8,97.9,129,107,82.9,6942,6921,99.7,37,28,75.7,107,397.5,0.0,5096.6

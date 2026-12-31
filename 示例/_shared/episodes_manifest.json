@@ -1,0 +1,1436 @@
+{
+  "description": "《跟着AI学GIS》两季 50 集示例清单（由视频文案自动抽取，供示例编写与总索引使用）",
+  "episode_count": 50,
+  "episodes": [
+    {
+      "episode": "1-01",
+      "season": "第一季",
+      "title": "GIS 到底学什么？用 AI 把 GIS 学习地图串成一条线",
+      "script": "视频文案/第一季/1-01_GIS到底学什么.md",
+      "demo_steps": [
+        "步骤 1：确认环境",
+        "步骤 2：列出 Natural Earth 图层与要素数",
+        "步骤 3：读取成都 OSM 并核对 6 个图层",
+        "步骤 4：用 Python 核对“352 不等于成都公园总数”",
+        "步骤 5（环境前提，需预演）：GeoLibre 实时地图"
+      ],
+      "demo_step_count": 5,
+      "homework_task": "① 完成 8 题开篇自测；② 写一张 8 周学习计划，每周写清“学什么 + 做出什么可验收产物 + 预计投入时间”；③ 运行本集步骤 3、4 的命令，截取 `parks` 的要素数与有名字数量。",
+      "data_paths": [
+        "数据/01_全球底图/natural_earth_110m.gpkg",
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/_staging/tts_duration_report.json",
+        "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+        "数据/07_测量控制点/control_points.gpkg"
+      ]
+    },
+    {
+      "episode": "1-02",
+      "season": "第一季",
+      "title": "为什么你的地图会歪？10 分钟讲透坐标系和投影",
+      "script": "视频文案/第一季/1-02_坐标系与投影.md",
+      "demo_steps": [
+        "步骤 1：读取四份数据的 CRS 与坐标范围",
+        "步骤 2：核对 NGS 控制点的属性与基准",
+        "步骤 3：用 pyproj 复现 NGS 的 easting/northing",
+        "步骤 4：成都中心点转换与“错误示范”",
+        "步骤 5：量一量 0.01 度到底多大",
+        "步骤 6（选做）：在 QGIS 里叠一遍，看“歪”在哪里"
+      ],
+      "demo_step_count": 6,
+      "homework_task": "① 完成“坐标体检表”：至少 3 份数据，列文件名、图层、CRS、坐标范围、单位、是否可做米制缓冲；② 完成 3 道投影选择题（UTM 带号、EPSG:4326 与 EPSG:3857 的区别、NAD83 与 CGCS2000 的关系）；③ 运行步骤 3、4 的转换代码并提交输出。",
+      "data_paths": [
+        "数据/01_全球底图/natural_earth_110m.gpkg",
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/07_测量控制点/control_points.gpkg",
+        "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+        "数据/_staging/tts_duration_report.json",
+        "数据/07_测量控制点/README.md",
+        "数据/09_社会经济统计/columbus_neighborhoods.csv",
+        "数据/02_城市OSM/pois.geojson",
+        "数据/02_城市OSM/qc_exercise/parks_dirty.geojson",
+        "数据/07_测量控制点/LICENSE_NGS_CC0.txt",
+        "数据/许可/NOAA_NGS_license.txt",
+        "数据/许可/OSM_ODbL_notice.txt",
+        "数据/02_城市OSM/hospitals.geojson"
+      ]
+    },
+    {
+      "episode": "1-03",
+      "season": "第一季",
+      "title": "Shapefile 又坏了？矢量数据质检 5 步法",
+      "script": "视频文案/第一季/1-03_矢量数据质检.md",
+      "demo_steps": [
+        "步骤 1：查看脏数据与干净数据的结构",
+        "步骤 2：几何有效性与问题清单（核心脚本）",
+        "步骤 3：修复、重算与复验",
+        "步骤 4：一步自检与交付前终检",
+        "步骤 5（选做，环境前提）：在 QGIS 里目视复核"
+      ],
+      "demo_step_count": 5,
+      "homework_task": "使用 `parks_dirty.geojson` 完成质检报告：5 步法逐项检查、6 个问题定位、3 个坏几何修复前后面积对比与处置、复验统计；另附自查用的 `answer_key.csv` 对照记录（不提交给他人抄答案）。",
+      "data_paths": [
+        "数据/02_城市OSM/qc_exercise/parks_dirty.geojson",
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/_staging/tts_duration_report.json",
+        "数据/02_城市OSM/qc_exercise/answer_key.csv",
+        "数据/02_城市OSM/qc_exercise/parks_clean.geojson",
+        "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+        "数据/许可/OSM_ODbL_notice.txt"
+      ]
+    },
+    {
+      "episode": "1-04",
+      "season": "第一季",
+      "title": "遥感影像一打开全是黑？栅格与 NDVI 入门",
+      "script": "视频文案/第一季/1-04_栅格与NDVI.md",
+      "demo_steps": [
+        "步骤 1：读取堆栈、SCL 与年度 NDVI 元数据",
+        "步骤 2：生成真彩色预览（可选，QGIS/GDAL 均可）",
+        "步骤 3：计算 NDVI（实测命令）",
+        "步骤 4：SCL 统计与去云对比",
+        "步骤 5（可选验证）：重投影后的像元变化"
+      ],
+      "demo_step_count": 5,
+      "homework_task": "① 用本集命令生成自己的 NDVI 图（放在 `work/1-04/`，不要覆盖课程数据）；② 写 150 字解释高值与低值区可能是什么；③ 记录一个“黑屏/NoData/缩放”问题及解决过程；④ 回答“为什么 NDVI 用 DN 直接算和用反射率算一样，但报告中仍要写反射率”。",
+      "data_paths": [
+        "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+        "数据/许可/Copernicus_Sentinel_license.txt",
+        "数据/_staging/tts_duration_report.json",
+        "数据/03_遥感影像/README.md",
+        "数据/03_遥感影像/ndvi_2023_103.92.tif",
+        "数据/03_遥感影像/s2_S2A_20230903_SCL.tif",
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/03_遥感影像/s2_S2A_20230903_TCI.tif",
+        "数据/03_遥感影像/s2_S2A_20230903_B04.tif",
+        "数据/03_遥感影像/ndvi_2019_2023_median.tif"
+      ]
+    },
+    {
+      "episode": "1-05",
+      "season": "第一季",
+      "title": "地图不是越花越好：专题制图与误导地图",
+      "script": "视频文案/第一季/1-05_专题制图与误导地图.md",
+      "demo_steps": [
+        "步骤 1：核对公园图层与命名口径",
+        "步骤 2：投影到 EPSG:32648 并重算面积",
+        "步骤 3：三种分级数量核对",
+        "步骤 4：出图与图面要素",
+        "步骤 5（可选，需环境）：GeoLibre 或 QGIS 交互出图"
+      ],
+      "demo_step_count": 5,
+      "homework_task": "① 用 135 个命名公园做一张专题图，分级方法自选；② 写 5 条自我批评，至少覆盖分级、色带、口径、坐标/面积、读者误读中的 3 类；③ 附一张修改前后对比，说明改了什么、为什么。",
+      "data_paths": [
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/02_城市OSM/parks.geojson",
+        "数据/02_城市OSM/roads_major.geojson",
+        "数据/02_城市OSM/pois.geojson",
+        "数据/01_全球底图/natural_earth_110m.gpkg",
+        "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+        "数据/_staging/tts_duration_report.json",
+        "数据/09_社会经济统计/README.md",
+        "数据/README.md",
+        "数据/许可/GeoDa_Columbus_notice.txt",
+        "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg"
+      ]
+    },
+    {
+      "episode": "1-06",
+      "season": "第一季",
+      "title": "PostGIS 第一次跑通：10 条 SQL 解决空间问题",
+      "script": "视频文案/第一季/1-06_PostGIS与空间SQL.md",
+      "demo_steps": [
+        "步骤 1（需预演）：启动 PostGIS 容器",
+        "步骤 2（需预演）：导入 GeoPackage",
+        "步骤 3（需预演）：最快跑通一条 SQL",
+        "步骤 4（本机独立验证）：核心行数核对",
+        "步骤 5（本机独立验证）：华西医院 500 米内 POI 与 1 公里缓冲",
+        "步骤 6（需预演）：10 条 SQL 清单",
+        "步骤 7（需预演）：索引前后对比"
+      ],
+      "demo_step_count": 7,
+      "homework_task": "完成 10 条空间 SQL（见步骤 6），并记录每条结果；至少 3 条附 `EXPLAIN` 输出与建索引前后对比。无 Docker 环境者提交等价 geopandas 脚本，并注明“未在 PostGIS 实跑”。",
+      "data_paths": [
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg",
+        "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+        "数据/_staging/tts_duration_report.json",
+        "数据/11_地震事件/README.md",
+        "数据/01_全球底图/natural_earth_110m.gpkg",
+        "数据/README.md",
+        "数据/02_城市OSM/roads_major.geojson"
+      ]
+    },
+    {
+      "episode": "1-07",
+      "season": "第一季",
+      "title": "缓冲区不是随便画：矢量空间分析",
+      "script": "视频文案/第一季/1-07_缓冲与矢量空间分析.md",
+      "demo_steps": [
+        "步骤 1：确认数据与 CRS",
+        "步骤 2：验证 4326 缓冲陷阱与 0.01 度真实距离",
+        "步骤 3：正确的 1 公里缓冲并集与覆盖统计",
+        "步骤 4：单公园缓冲与体积感检查",
+        "步骤 5：裁剪/范围筛选（S2 范围）",
+        "步骤 6（环境前提）：网络分析与交互出图"
+      ],
+      "demo_step_count": 6,
+      "homework_task": "提交《公园 1 公里可达性分析》：① 地图一张（公园、缓冲并集、医院、POI 至少 4 类要素，含图例、比例尺、来源署名）；② 指标表（并集面积、医院/POI/高校覆盖数与比例、医院到最近公园距离中位数）；③ 口径说明（研究区、投影、对象代表点、并集/求和、直线近似）；④ 对比实验至少 2 个：比如 4326 上 `buffer(1000)` 的错误结果，或 `buffer(0.01)` 的东西/南北米数，或 500 米 vs 1000 米阈值。",
+      "data_paths": [
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/02_城市OSM/parks.geojson",
+        "数据/02_城市OSM/hospitals.geojson",
+        "数据/02_城市OSM/pois.geojson",
+        "数据/02_城市OSM/universities.geojson",
+        "数据/02_城市OSM/roads_major.geojson",
+        "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+        "数据/_staging/tts_duration_report.json",
+        "数据/README.md",
+        "数据/04_DEM与地形/"
+      ]
+    },
+    {
+      "episode": "1-08",
+      "season": "第一季",
+      "title": "DEM 能做什么？从坡度到流域：把每一格高程算成地形结论",
+      "script": "视频文案/第一季/1-08_DEM从坡度到流域.md",
+      "demo_steps": [
+        "步骤 1：读取两份 DEM 与坡度、山影元数据",
+        "步骤 2：查看抽样点",
+        "步骤 3：用 gdaldem 复现坡度与山体阴影",
+        "步骤 4（本机实测参考）：填洼前后对比",
+        "步骤 5（本机实测参考）：D8 汇流与边界出口流域",
+        "步骤 6（需预演 / 环境前提）：WhiteboxTools 流域提取"
+      ],
+      "demo_step_count": 6,
+      "homework_task": "① 提交两份 DEM 的高程统计与坡度统计；② 提交一张都江堰坡度或山体阴影分级图；③ 做填洼前后差值统计（改变像元数、最大填深）并评价可接受性；④ 给出一个汇流/流域结果，写清出口点、算法、阈值与限制。",
+      "data_paths": [
+        "数据/04_DEM与地形/dem_dujiangyan_30m.tif",
+        "数据/许可/Mapzen_SRTM_license.txt",
+        "数据/_staging/tts_duration_report.json",
+        "数据/04_DEM与地形/hillshade_chengdu.tif",
+        "数据/04_DEM与地形/slope_dujiangyan.tif",
+        "数据/04_DEM与地形/dem_chengdu_30m.tif",
+        "数据/04_DEM与地形/README.md",
+        "数据/04_DEM与地形/dem_sample_points.csv",
+        "数据/04_DEM与地形/",
+        "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+        "数据/04_DEM与地形/slope_chengdu.tif",
+        "数据/README.md",
+        "数据/_staging/core_dem_meta.json"
+      ]
+    },
+    {
+      "episode": "1-09",
+      "season": "第一季",
+      "title": "数据会骗人：空间统计与不确定性：同一份数据，为什么结论会变",
+      "script": "视频文案/第一季/1-09_数据会骗人.md",
+      "demo_steps": [
+        "步骤 1：确认数据可读与坐标范围",
+        "步骤 2：描述统计与相关矩阵",
+        "步骤 3：从零实现 Moran's I 与 999 次置换",
+        "步骤 4：MAUP 四象限聚合",
+        "步骤 5：误差传播——样点对 DEM 与取像元规则对照",
+        "步骤 6：AI 结论审计"
+      ],
+      "demo_step_count": 6,
+      "homework_task": "基于 Columbus 49 个街区，完成一份两页以内的《空间统计审计报告》（PDF 或 Markdown 均可）。",
+      "data_paths": [
+        "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+        "数据/04_DEM与地形/dem_sample_points.csv",
+        "数据/_staging/tts_duration_report.json",
+        "数据/09_社会经济统计/columbus_neighborhoods.geojson",
+        "数据/09_社会经济统计/README.md",
+        "数据/09_社会经济统计/columbus_neighborhoods.csv",
+        "数据/04_DEM与地形/dem_chengdu_30m.tif",
+        "数据/04_DEM与地形/README.md",
+        "数据/许可/GeoDa_Columbus_notice.txt",
+        "数据/许可/Mapzen_SRTM_license.txt"
+      ]
+    },
+    {
+      "episode": "1-10",
+      "season": "第一季",
+      "title": "AI 直接改地图？GeoLibre 实时工作台：让每一次修改都可预览、可回滚、可审计",
+      "script": "视频文案/第一季/1-10_AI直接改地图.md",
+      "demo_steps": [
+        "步骤 1：核对 OSM 数据与阈值",
+        "步骤 2：本地核对“过滤后到底剩几个”",
+        "步骤 3：GeoLibre 实时工作台：读状态与写前确认（需预演）",
+        "步骤 4：准备合规的样式与过滤表达式",
+        "步骤 5：propose → 人确认 → apply → render（需预演）",
+        "步骤 6：视图与高亮（不改文档，需预演）",
+        "步骤 6b：本地复核宽窄巷子 500 m 内的 POI（本机实测）",
+        "步骤 7：降级方案（无工作台也能上课）"
+      ],
+      "demo_step_count": 8,
+      "homework_task": "完成一份《GeoLibre 改图审计单》（一页）并附三张图：改图前、apply 后渲染、本地 QGIS 或 Python 复核图（无工作台时用预录截图 + QGIS 复核图，并如实注明环境）。",
+      "data_paths": [
+        "数据/01_全球底图/natural_earth_110m.gpkg",
+        "数据/02_城市OSM/parks.geojson",
+        "数据/_staging/tts_duration_report.json",
+        "数据/02_城市OSM/pois.geojson",
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/02_城市OSM/water.geojson",
+        "数据/02_城市OSM/roads_major.geojson"
+      ]
+    },
+    {
+      "episode": "1-11",
+      "season": "第一季",
+      "title": "从图层到服务：GeoServer 发布 WMS/WFS，让一个 URL 替你出图给数",
+      "script": "视频文案/第一季/1-11_从图层到服务.md",
+      "demo_steps": [
+        "步骤 1：核对源数据（已实测）",
+        "步骤 2：导出 Shapefile 与精简字段（已实测）",
+        "步骤 3：准备 SLD 样式（本机可校验 XML）",
+        "步骤 4：启动 GeoServer（预演环境，Docker 依赖）",
+        "步骤 5：按四层发布 parks 与 roads_major（预演环境）",
+        "步骤 6：WMS GetMap 验证（预演环境）",
+        "步骤 7：WFS 与 Capabilities 验证（预演环境）"
+      ],
+      "demo_step_count": 7,
+      "homework_task": "提交《GeoServer 服务发布清单》（Markdown 或 PDF）与配套文件（SLD、导出 ZIP 或 GeoJSON、验证命令与输出摘要）。",
+      "data_paths": [
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/02_城市OSM/parks.geojson",
+        "数据/02_城市OSM/roads_major.geojson",
+        "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+        "数据/_staging/tts_duration_report.json",
+        "数据/02_城市OSM/hospitals.geojson"
+      ]
+    },
+    {
+      "episode": "1-12",
+      "season": "第一季",
+      "title": "不会前端也能做 WebGIS？用 100 行 HTML 做出能点、能开关的最小地图",
+      "script": "视频文案/第一季/1-12_不会前端也能做WebGIS.md",
+      "demo_steps": [
+        "步骤 1：核对数据与字段（已实测）",
+        "步骤 2：搭建目录与本地服务（已实测）",
+        "步骤 3：最小页面 `webgis/index.html`（录制前请在浏览器实测）",
+        "步骤 4：接入 GeoServer WMS/WFS（预演环境，依赖 1-11 服务）",
+        "步骤 5：排错检查清单（已实测可复现）"
+      ],
+      "demo_step_count": 5,
+      "homework_task": "提交一个最小可运行 WebGIS 页面（目录或 ZIP：`index.html` + `data/*.geojson`）与一页说明（截图、录屏链接与排错记录）。",
+      "data_paths": [
+        "数据/02_城市OSM/parks.geojson",
+        "数据/02_城市OSM/hospitals.geojson",
+        "数据/02_城市OSM/roads_major.geojson",
+        "数据/01_全球底图/natural_earth_110m.gpkg",
+        "数据/_staging/tts_duration_report.json",
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/MANIFEST.csv"
+      ]
+    },
+    {
+      "episode": "1-13",
+      "season": "第一季",
+      "title": "GIS 数据一多就乱？先搭一个能交付的数据工程",
+      "script": "视频文案/第一季/1-13_数据工程.md",
+      "demo_steps": [
+        "步骤 1：清点目录与 MANIFEST（已实测）",
+        "步骤 2：审计脚本 `audit_data.py`（已实测逻辑）",
+        "步骤 3：抽检 CRS、字段、要素数（已实测）",
+        "步骤 4：导出 GeoParquet（已实测）",
+        "步骤 5：AI 数据字典审计"
+      ],
+      "demo_step_count": 5,
+      "homework_task": "提交《数据交付包》——可选课程数据中 10 个文件或自己的项目数据；包含目录、`MANIFEST.csv`、数据字典、CRS 登记、许可与署名、一页审计报告。",
+      "data_paths": [
+        "数据/README.md",
+        "数据/MANIFEST.csv",
+        "数据/按集索引.csv",
+        "数据/数据字典.md",
+        "数据/许可/",
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/01_全球底图/natural_earth_110m.gpkg",
+        "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+        "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+        "数据/_staging/tts_duration_report.csv",
+        "数据/_staging/tts_duration_report.json",
+        "数据/_unused/",
+        "数据/_staging/",
+        "数据/_unused/README.txt",
+        "数据/_unused/io_lulc_2018_chengdu_UNUSED.tif",
+        "数据/_unused/io_lulc_2023_chengdu_UNUSED.tif",
+        "数据/02_城市OSM/parks.geojson",
+        "数据/许可/OSM_ODbL_notice.txt",
+        "数据/许可/Copernicus_Sentinel_license.txt",
+        "数据/许可/Brighton_Beach_drone_notice.txt",
+        "数据/05_土地覆盖/README.md"
+      ]
+    },
+    {
+      "episode": "1-14",
+      "season": "第一季",
+      "title": "DuckDB Spatial：不装 PostGIS 也能做空间 SQL",
+      "script": "视频文案/第一季/1-14_DuckDB_Spatial.md",
+      "demo_steps": [
+        "步骤 1：安装并加载 spatial 扩展（已实测）",
+        "步骤 2：读 GPKG 图层与地震数据（已实测）",
+        "步骤 3：SQL 1–2：公园统计与面积 Top3（已实测）",
+        "步骤 4：SQL 3–4：距离与 DWithin（已实测，注意轴序与投影）",
+        "步骤 5：SQL 5：全球与四川范围地震（已实测）",
+        "步骤 6：导出 GeoPackage 与 GeoParquet 的边界（已实测）",
+        "步骤 7：PostGIS 对照（本机未装，仅讲解/预演）"
+      ],
+      "demo_step_count": 7,
+      "homework_task": "提交 `duckdb_homework.sql`（或 Python 脚本）+ 结果文本/截图 + 一页《DuckDB vs PostGIS 选型对比》。",
+      "data_paths": [
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg",
+        "数据/_staging/tts_duration_report.json",
+        "数据/MANIFEST.csv",
+        "数据/11_地震事件/README.md",
+        "数据/02_城市OSM/parks.geojson",
+        "数据/03_遥感影像/s2_l2a_20230903_stack.tif"
+      ]
+    },
+    {
+      "episode": "1-15",
+      "season": "第一季",
+      "title": "COG + STAC：遥感影像的云原生打开方式",
+      "script": "视频文案/第一季/1-15_COG与STAC.md",
+      "demo_steps": [
+        "步骤 1：验证课程堆栈已是 COG（已实测）",
+        "步骤 2：从单波段生成 COG（已实测）",
+        "步骤 3：只读窗口，验证“按范围取数”（已实测）",
+        "步骤 4：STAC 检索（已实测，Earth Search HTTP 200）",
+        "步骤 5：写一个最小 STAC Item（已实测可校验）",
+        "步骤 6：rio cogeo 与 TiTiler（本机未安装，需安装/预演）",
+        "步骤 7：用 STAC 元数据核对 Landsat 样例（已实测）"
+      ],
+      "demo_step_count": 7,
+      "homework_task": "提交 ①你生成的 COG（或可直接复现的生成命令与 `gdalinfo` 验证输出）；②一个最小 STAC Item JSON；③一次真实 STAC 检索结果摘要（`out/es_search.json` 或字段表）；④一段 200 字以内的“云原生读取链路”说明（COG → STAC → 服务）。",
+      "data_paths": [
+        "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+        "数据/03_遥感影像/s2_S2A_20230903_B08.tif",
+        "数据/_staging/core_imagery_meta.json",
+        "数据/08_夜间灯光与热红外/metadata/landsat_stac_item.json",
+        "数据/03_遥感影像/",
+        "数据/_staging/tts_duration_report.json",
+        "数据/03_遥感影像/README.md",
+        "数据/许可/Copernicus_Sentinel_license.txt",
+        "数据/许可/USGS_Landsat_license.txt",
+        "数据/07_测量控制点/control_points.gpkg"
+      ]
+    },
+    {
+      "episode": "1-16",
+      "season": "第一季",
+      "title": "GIS 里的坐标从哪来？测量学与 GNSS 入门",
+      "script": "视频文案/第一季/1-16_测量学与GNSS.md",
+      "demo_steps": [
+        "步骤 1：核对控制点结构与范围（已实测）",
+        "步骤 2：基准、高程与等级统计（已实测）",
+        "步骤 3：坐标正反算（已实测到毫米级）",
+        "步骤 4：故意用错 CRS，观察落点（已实测）",
+        "步骤 5：高程基准关系（已实测）",
+        "步骤 6：RTK → CSV → GPKG → 落图（教学模拟，已实测流程）",
+        "步骤 7：AI 审计（流程）"
+      ],
+      "demo_step_count": 7,
+      "homework_task": "提交《一个点从 RTK 到 GIS 图层》说明（Markdown/PDF，2–3 页）+ 代码或命令截图 + AI 审计记录。",
+      "data_paths": [
+        "数据/07_测量控制点/control_points.gpkg",
+        "数据/07_测量控制点/control_points.csv",
+        "数据/07_测量控制点/README.md",
+        "数据/07_测量控制点/_source/",
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/_staging/tts_duration_report.json",
+        "数据/01_全球底图/natural_earth_110m.gpkg",
+        "数据/_staging",
+        "数据/07_测量控制点/_source/ngs_datasheets_dc_downtown.geojson",
+        "数据/06_点云与无人机/",
+        "数据/07_测量控制点/LICENSE_NGS_CC0.txt",
+        "数据/06_点云与无人机/README.md"
+      ]
+    },
+    {
+      "episode": "1-17",
+      "season": "第一季",
+      "title": "一张照片怎么变成地图？摄影测量基础",
+      "script": "视频文案/第一季/1-17_一张照片怎么变成地图：摄影测量基础.md",
+      "demo_steps": [
+        "步骤 1：查看清单，数清 18 张照片",
+        "步骤 2：哈希校验与 EXIF 读取",
+        "步骤 3：计算相邻间距与重叠估算",
+        "步骤 4：查看照片、核对边界与 LiDAR 对照",
+        "步骤 5（环境前提，需预演）：ODM 重建与空三软件"
+      ],
+      "demo_step_count": 5,
+      "homework_task": "做一页“从照片到正射/DSM”的图解 + 本组 18 张照片的间距与重叠估算 + 100 字风险说明。",
+      "data_paths": [
+        "数据/06_点云与无人机/images/DJI_0018.JPG",
+        "数据/06_点云与无人机/image_inventory.csv",
+        "数据/06_点云与无人机/LICENSE_brighton_beach_BSD-2-Clause.txt",
+        "数据/06_点云与无人机/lidar_plot.laz",
+        "数据/_staging/tts_duration_report.json",
+        "数据/06_点云与无人机/images/DJI_0019.JPG",
+        "数据/06_点云与无人机/README.md",
+        "数据/06_点云与无人机/images/",
+        "数据/04_DEM与地形/dem_chengdu_30m.tif",
+        "数据/06_点云与无人机/lidar_dem.tif",
+        "数据/04_DEM与地形/README.md",
+        "数据/许可/Brighton_Beach_drone_notice.txt",
+        "数据/_staging/edge_drone_lidar_3d_meta.json"
+      ]
+    },
+    {
+      "episode": "1-18",
+      "season": "第一季",
+      "title": "无人机航测：从照片到正射与点云",
+      "script": "视频文案/第一季/1-18_无人机航测：从照片到正射与点云.md",
+      "demo_steps": [
+        "步骤 1：清单质检（本机实测）",
+        "步骤 2：哈希校验（本机实测）",
+        "步骤 3：飞行几何波动检查（本机实测）",
+        "步骤 4：ODM 最小命令（环境前提，需预演，未在本机实测）",
+        "步骤 5：不依赖 ODM 的替代验证（本机实测）",
+        "步骤 6：失败判断与降级路径（需预演）"
+      ],
+      "demo_step_count": 6,
+      "homework_task": "写一份 1 页《Brighton Beach 18 张样例航测任务书与复现计划》。",
+      "data_paths": [
+        "数据/06_点云与无人机/images/DJI_0018.JPG",
+        "数据/06_点云与无人机/image_inventory.csv",
+        "数据/06_点云与无人机/LICENSE_brighton_beach_BSD-2-Clause.txt",
+        "数据/06_点云与无人机/lidar_plot.laz",
+        "数据/06_点云与无人机/lidar_dem.tif",
+        "数据/04_DEM与地形/dem_chengdu_30m.tif",
+        "数据/_staging/tts_duration_report.json",
+        "数据/06_点云与无人机/images/",
+        "数据/06_点云与无人机/README.md",
+        "数据/06_点云与无人机/",
+        "数据/10_三维/3d_tiles_sample/",
+        "数据/许可/Brighton_Beach_drone_notice.txt",
+        "数据/_staging/edge_drone_lidar_3d_meta.json",
+        "数据/06_点云与无人机/lidar_plot_raw.laz",
+        "数据/06_点云与无人机/lidar_dem_smrf.tif"
+      ]
+    },
+    {
+      "episode": "1-19",
+      "season": "第一季",
+      "title": "LiDAR 点云：从点云到 DEM",
+      "script": "视频文案/第一季/1-19_LiDAR点云：从点云到DEM.md",
+      "demo_steps": [
+        "步骤 1：查看两版点云头信息（本机实测）",
+        "步骤 2：导出 CSV 并统计分类直方图（本机实测）",
+        "步骤 3：查看两版 DEM 并计算有效像元（本机实测）",
+        "步骤 4：重投影验证 3857 陷阱（本机实测）",
+        "步骤 5：SMRF 分类与 DEM 生成（环境前提，需预演，未在本机完整实测）",
+        "步骤 6：环境前提与替代方案"
+      ],
+      "demo_step_count": 6,
+      "homework_task": "完成“USGS 3DEP 马里兰小样区点云质检与 DEM 对比报告”。",
+      "data_paths": [
+        "数据/06_点云与无人机/lidar_plot.laz",
+        "数据/06_点云与无人机/lidar_plot_raw.laz",
+        "数据/06_点云与无人机/lidar_dem.tif",
+        "数据/06_点云与无人机/lidar_dem_smrf.tif",
+        "数据/04_DEM与地形/dem_chengdu_30m.tif",
+        "数据/_staging/tts_duration_report.json",
+        "数据/06_点云与无人机/README.md",
+        "数据/04_DEM与地形/dem_dujiangyan_30m.tif",
+        "数据/04_DEM与地形/README.md"
+      ]
+    },
+    {
+      "episode": "1-20",
+      "season": "第一季",
+      "title": "遥感物理：波段、分辨率与辐射定标",
+      "script": "视频文案/第一季/1-20_遥感物理：波段、分辨率与辐射定标.md",
+      "demo_steps": [
+        "步骤 1：确认环境",
+        "步骤 2：看波段与原生分辨率",
+        "步骤 3：看 DN 范围（不是反射率）",
+        "步骤 4：DN→反射率（保存为 `refl_stats.py`）",
+        "步骤 5：看 TCI 与堆栈的区别",
+        "步骤 6：Landsat ST_B10 的 DN→K（保存为 `st_b10_check.py`）",
+        "步骤 7：看波段组合（真彩色与标准假彩色）",
+        "步骤 8（环境前提，需预演）：QGIS / GeoLibre 波段合成"
+      ],
+      "demo_step_count": 8,
+      "homework_task": "完成“Sentinel-2 六波段物理量对照表 + Landsat ST_B10 定标校验”小报告。",
+      "data_paths": [
+        "数据/03_遥感影像/",
+        "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+        "数据/08_夜间灯光与热红外/chengdu_landsat_st_b10.tif",
+        "数据/08_夜间灯光与热红外/chengdu_landsat_st_b10_dn.tif",
+        "数据/04_DEM与地形/dem_chengdu_30m.tif",
+        "数据/_staging/tts_duration_report.json",
+        "数据/03_遥感影像/s2_S2A_20230903_TCI.tif",
+        "数据/03_遥感影像/s2_S2A_20230903_B08.tif",
+        "数据/03_遥感影像/s2_S2A_20230903_B11.tif",
+        "数据/03_遥感影像/README.md",
+        "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+        "数据/08_夜间灯光与热红外/README.md",
+        "数据/08_夜间灯光与热红外/chengdu_viirs_nightlight.tif",
+        "数据/05_土地覆盖/README.md",
+        "数据/03_遥感影像/s2_S2A_20230903_B02.tif",
+        "数据/03_遥感影像/s2_S2A_20230903_SCL.tif",
+        "数据/许可/Copernicus_Sentinel_license.txt",
+        "数据/许可/ESA_WorldCover_license.txt",
+        "数据/许可/USGS_Landsat_license.txt",
+        "数据/许可/Mapzen_SRTM_license.txt",
+        "数据/许可/VIIRS_VNL_V2_license.txt"
+      ]
+    },
+    {
+      "episode": "1-21",
+      "season": "第一季",
+      "title": "遥感预处理：辐射、大气与几何校正",
+      "script": "视频文案/第一季/1-21_遥感预处理：辐射、大气与几何校正.md",
+      "demo_steps": [
+        "步骤 1：确认环境",
+        "步骤 2：查看堆栈与 SCL 元数据",
+        "步骤 3：跑预处理脚本（保存为 `preprocess_ndvi.py`）",
+        "步骤 4：检查云与阴影占比",
+        "步骤 5：DEM 与重采样实验（可选验证）",
+        "步骤 6：裁剪与对齐",
+        "步骤 7（环境前提，需预演）：Sen2Cor、L1C 与界面叠图"
+      ],
+      "demo_step_count": 7,
+      "homework_task": "独立完成一次 Sentinel-2 L2A 预处理，并写 300 字解释“为什么未掩膜与去云 NDVI 均值不同”。",
+      "data_paths": [
+        "数据/03_遥感影像/",
+        "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+        "数据/04_DEM与地形/dem_chengdu_30m.tif",
+        "数据/04_DEM与地形/slope_chengdu.tif",
+        "数据/_staging/tts_duration_report.json",
+        "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+        "数据/03_遥感影像/s2_S2A_20230903_SCL.tif",
+        "数据/03_遥感影像/README.md",
+        "数据/按集索引.md",
+        "数据/08_夜间灯光与热红外/README.md",
+        "数据/04_DEM与地形/README.md",
+        "数据/03_遥感影像/s2_S2A_20230903_B04.tif",
+        "数据/03_遥感影像/s2_S2A_20230903_B08.tif",
+        "数据/03_遥感影像/s2_S2A_20230903_TCI.tif",
+        "数据/许可/Copernicus_Sentinel_license.txt",
+        "数据/许可/ESA_WorldCover_license.txt",
+        "数据/许可/Mapzen_SRTM_license.txt"
+      ]
+    },
+    {
+      "episode": "1-22",
+      "season": "第一季",
+      "title": "NDVI、NDWI、NDBI：遥感指数为什么算错",
+      "script": "视频文案/第一季/1-22_NDVI_NDWI_NDBI：遥感指数为什么算错.md",
+      "demo_steps": [
+        "步骤 1：确认环境",
+        "步骤 2：核对网格并重采样 B11",
+        "步骤 3：核对单波段与堆栈波段顺序",
+        "步骤 4：跑三指数脚本（保存为 `indices.py`）",
+        "步骤 5：错误实验（至少做三种）",
+        "步骤 6：SCL 与 WorldCover 交叉检查",
+        "步骤 7（环境前提，需预演）：QGIS / GeoLibre 出图"
+      ],
+      "demo_step_count": 7,
+      "homework_task": "完成“成都一景三指数 + 排错表”。",
+      "data_paths": [
+        "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+        "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+        "数据/03_遥感影像/ndvi_2023_103.92.tif",
+        "数据/_staging/tts_duration_report.json",
+        "数据/03_遥感影像/s2_S2A_20230903_SCL.tif",
+        "数据/03_遥感影像/README.md",
+        "数据/03_遥感影像/s2_S2A_20230903_B11.tif",
+        "数据/03_遥感影像/s2_S2A_20230903_B08.tif",
+        "数据/03_遥感影像/s2_S2A_20230903_B03.tif",
+        "数据/03_遥感影像/s2_S2A_20230903_B04.tif",
+        "数据/03_遥感影像/s2_S2A_20230903_B12.tif",
+        "数据/许可/Copernicus_Sentinel_license.txt",
+        "数据/许可/ESA_WorldCover_license.txt"
+      ]
+    },
+    {
+      "episode": "1-23",
+      "season": "第一季",
+      "title": "遥感分类：99% 精度是真的吗",
+      "script": "视频文案/第一季/1-23_遥感分类：99%精度是真的吗.md",
+      "demo_steps": [
+        "步骤 1：确认环境与数据元信息",
+        "步骤 2：跑分类脚本 `rf_accuracy.py`（平衡抽样 + 随机/空间两种验证）",
+        "步骤 3：不平衡抽样与多数类基线对照",
+        "步骤 4：特征重要性与全图一致率",
+        "步骤 5（环境前提，需预演）：QGIS / GeoLibre 分类结果展示"
+      ],
+      "demo_step_count": 5,
+      "homework_task": "完成“成都 WorldCover 监督分类精度报告”。",
+      "data_paths": [
+        "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+        "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+        "数据/03_遥感影像/s2_S2A_20230903_SCL.tif",
+        "数据/_staging/tts_duration_report.json"
+      ]
+    },
+    {
+      "episode": "1-24",
+      "season": "第一季",
+      "title": "变化检测与时序遥感",
+      "script": "视频文案/第一季/1-24_变化检测与时序遥感.md",
+      "demo_steps": [
+        "步骤 1（环境前提）：确认堆栈元数据",
+        "步骤 2：逐年统计 + 两两差值 + OLS 趋势（保存为 `ndvi_ts.py`）",
+        "步骤 3：中值对照",
+        "步骤 4：WorldCover 分层对齐与统计",
+        "步骤 5（环境前提，需预演）：QGIS 时间管理器 / GeoLibre 时序图层"
+      ],
+      "demo_step_count": 5,
+      "homework_task": "完成“成都 2019–2023 年度 NDVI 时序分析”。",
+      "data_paths": [
+        "数据/03_遥感影像/ndvi_2019_2023_stack.tif",
+        "数据/03_遥感影像/ndvi_2019_103.92.tif",
+        "数据/03_遥感影像/ndvi_2019_2023_median.tif",
+        "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+        "数据/_staging/tts_duration_report.json",
+        "数据/03_遥感影像/ndvi_2023_103.92.tif",
+        "数据/03_遥感影像/README.md",
+        "数据/_staging/core_imagery_meta.json",
+        "数据/03_遥感影像/ndvi_2022_103.92.tif",
+        "数据/03_遥感影像/s2_S2A_20230903_SCL.tif"
+      ]
+    },
+    {
+      "episode": "1-25",
+      "season": "第一季",
+      "title": "多源遥感与年度项目评审（第一季收官）",
+      "script": "视频文案/第一季/1-25_多源遥感与年度项目评审.md",
+      "demo_steps": [
+        "步骤 1：核对四份热红外/夜光文件的元数据",
+        "步骤 2：三条 gdalwarp 重采样到公共网格",
+        "步骤 3：DN→K 校验与多源相关（保存为 `multi_source_check.py`）",
+        "步骤 4（环境前提，PDAL 可选）：LiDAR 与三维数据核对（不作为成都案例）"
+      ],
+      "demo_step_count": 4,
+      "homework_task": "完成第一季年度项目评审与第二季开营准备。",
+      "data_paths": [
+        "数据/08_夜间灯光与热红外/chengdu_viirs_nightlight.tif",
+        "数据/06_点云与无人机/lidar_plot.laz",
+        "数据/03_遥感影像/",
+        "数据/10_三维/",
+        "数据/04_DEM与地形/dem_chengdu_30m.tif",
+        "数据/_staging/tts_duration_report.json",
+        "数据/08_夜间灯光与热红外/chengdu_landsat_st_b10.tif",
+        "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+        "数据/08_夜间灯光与热红外/",
+        "数据/04_DEM与地形/",
+        "数据/许可/",
+        "数据/10_三维/campus_buildings.geojson",
+        "数据/08_夜间灯光与热红外/chengdu_landsat_st_b10_dn.tif",
+        "数据/08_夜间灯光与热红外/chengdu_landsat_qa_pixel.tif",
+        "数据/03_遥感影像/s2_S2A_20230903_B04.tif",
+        "数据/03_遥感影像/s2_S2A_20230903_B08.tif",
+        "数据/08_夜间灯光与热红外/README.md",
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/03_遥感影像/ndvi_2019_2023_stack.tif",
+        "数据/MANIFEST.csv",
+        "数据/10_三维/gltf/Box.glb",
+        "数据/10_三维/3d_tiles_sample/tileset.json",
+        "数据/06_点云与无人机/lidar_dem.tif",
+        "数据/10_三维/3d_tiles_sample/",
+        "数据/10_三维/gltf/"
+      ]
+    },
+    {
+      "episode": "2-01",
+      "season": "第二季",
+      "title": "把批处理做成流水线：GDAL + Python + 测试，让“重跑”不心虚",
+      "script": "视频文案/第二季/2-01_把批处理做成流水线.md",
+      "demo_steps": [
+        "步骤 1：输入核对",
+        "步骤 2：单条命令跑通裁剪（先不写代码）",
+        "步骤 3：单条命令跑通 DEM 重投影",
+        "步骤 4：写 `pipeline/config.json`",
+        "步骤 5：写 `pipeline/run.py` 并首次运行",
+        "步骤 6：幂等与自愈演示",
+        "步骤 7：写并运行测试"
+      ],
+      "demo_step_count": 7,
+      "homework_task": "完成一版可重跑 pipeline：至少包含 S2 堆栈裁剪（800×600、可重采样到 20 m）与 DEM 重投影到 EPSG:4326 并输出统计两个步骤；加一个自选加分项（多窗口批量、SCL 云掩膜统计、输出 COG 任选其一）。",
+      "data_paths": [
+        "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+        "数据/03_遥感影像/s2_S2A_20230903_SCL.tif",
+        "数据/04_DEM与地形/dem_chengdu_30m.tif",
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/_staging/tts_duration_report.json"
+      ]
+    },
+    {
+      "episode": "2-02",
+      "season": "第二季",
+      "title": "网络分析：从缓冲区到真实路网，1 公里到底能走到哪",
+      "script": "视频文案/第二季/2-02_网络分析从缓冲区到真实路网.md",
+      "demo_steps": [
+        "步骤 1：看数据与字段",
+        "步骤 2：投影与节点化建图",
+        "步骤 3：连通性与吸附检查",
+        "步骤 4：1 km 直线缓冲对照与路网服务区",
+        "步骤 5：（可选对照，需环境前提）OSMnx"
+      ],
+      "demo_step_count": 5,
+      "homework_task": "完成一份《医院—公园可达性对比小报告》：直线缓冲 vs 路网服务区（阈值 1 km，可加 15 分钟步行版本）。",
+      "data_paths": [
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/02_城市OSM/roads_major.geojson",
+        "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+        "数据/04_DEM与地形/dem_chengdu_30m.tif",
+        "数据/_staging/tts_duration_report.json"
+      ]
+    },
+    {
+      "episode": "2-03",
+      "season": "第二季",
+      "title": "栅格建模：适宜性评价与多准则决策，权重一变结论还稳吗",
+      "script": "视频文案/第二季/2-03_栅格建模适宜性评价.md",
+      "demo_steps": [
+        "步骤 1：输入核对与模板确认",
+        "步骤 2：WorldCover 类别统计复核",
+        "步骤 3：坡度分布检查（决定分档阈值）",
+        "步骤 4：距离层栅格化（道路、水体）",
+        "步骤 5：标准化、打分与加权叠置",
+        "步骤 6：敏感性分析"
+      ],
+      "demo_step_count": 6,
+      "homework_task": "完成一版成都（或自选区域）适宜性评价：≥4 个准则层，统一 10 m 网格，输出基准适宜性图与分级图，并做 ≥2 套替代权重的敏感性对比。",
+      "data_paths": [
+        "数据/04_DEM与地形/slope_chengdu.tif",
+        "数据/04_DEM与地形/dem_chengdu_30m.tif",
+        "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+        "数据/04_DEM与地形/dem_dujiangyan_30m.tif",
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+        "数据/_unused/",
+        "数据/_staging/tts_duration_report.json",
+        "数据/04_DEM与地形/slope_dujiangyan.tif"
+      ]
+    },
+    {
+      "episode": "2-04",
+      "season": "第二季",
+      "title": "分析报告与不确定性：从结果到结论",
+      "script": "视频文案/第二季/2-04_分析报告与不确定性.md",
+      "demo_steps": [
+        "步骤 1：读取与核对 Columbus 数据（已实测）",
+        "步骤 2：描述统计与 OLS（已实测）",
+        "步骤 3：随机 5 折交叉验证（已实测）",
+        "步骤 4：空间分块交叉验证（已实测）",
+        "步骤 5：LISA 与分组对比（探索性，已实测口径）",
+        "步骤 6：写出结论并审计（流程）"
+      ],
+      "demo_step_count": 6,
+      "homework_task": "完成一页纸《分析报告》（可基于 Columbus、2-02 可达性或 2-03 适宜性），必须包含空间交叉验证或敏感性证据与边界声明。",
+      "data_paths": [
+        "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+        "数据/04_DEM与地形/dem_sample_points.csv",
+        "数据/03_遥感影像/ndvi_2019_2023_stack.tif",
+        "数据/_staging/tts_duration_report.json",
+        "数据/09_社会经济统计/README.md",
+        "数据/许可/GeoDa_Columbus_notice.txt",
+        "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg",
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/许可/Mapzen_SRTM_license.txt"
+      ]
+    },
+    {
+      "episode": "2-05",
+      "season": "第二季",
+      "title": "PostGIS 性能调优：索引、执行计划、慢查询",
+      "script": "视频文案/第二季/2-05_PostGIS性能调优.md",
+      "demo_steps": [
+        "步骤 1：环境准备（预演环境，需预演）",
+        "步骤 2：导入地震与道路（预演环境，需预演）",
+        "步骤 3：优化前：`EXPLAIN (ANALYZE, BUFFERS)`（预演环境）",
+        "步骤 4：建 GiST 索引并对比（预演环境）",
+        "步骤 5：KNN 最近邻（预演环境）",
+        "步骤 6：空间连接与物化视图（预演环境）",
+        "步骤 7：本机可做的独立核对（Python/DuckDB，已实测数据事实）",
+        "步骤 8：慢查询排查清单（流程，供报告书写）"
+      ],
+      "demo_step_count": 8,
+      "homework_task": "完成 3 条查询的前后对比（范围、空间连接、KNN），并加 1 个物化视图示例。若本机无 PostGIS，可用 DuckDB Spatial 替代，须在报告中写明环境与差异。",
+      "data_paths": [
+        "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg",
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+        "数据/_staging/tts_duration_report.json",
+        "数据/11_地震事件/README.md",
+        "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+        "数据/许可/USGS_earthquake_notice.txt"
+      ]
+    },
+    {
+      "episode": "2-06",
+      "season": "第二季",
+      "title": "Moran's I：空间自相关到底在说什么",
+      "script": "视频文案/第二季/2-06_Morans_I空间自相关.md",
+      "demo_steps": [
+        "步骤 1：读取数据与坐标检查（已实测）",
+        "步骤 2：构造 queen / rook 邻接矩阵（已实测）",
+        "步骤 3：手算全局 Moran's I（已实测）",
+        "步骤 4：999 次置换检验（已实测）",
+        "步骤 5：Moran 散点与空间打乱反例（已实测口径）",
+        "步骤 6：（可选，环境前提）GeoDa / esda 对照"
+      ],
+      "demo_step_count": 6,
+      "homework_task": "写《空间自相关核查报告》，至少 2 个变量 × 2 套权重（queen、rook），可选距离权重/kNN（须说明坐标为局部平面、距离单位不是公里）。",
+      "data_paths": [
+        "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+        "数据/_staging/tts_duration_report.json",
+        "数据/09_社会经济统计/README.md",
+        "数据/许可/GeoDa_Columbus_notice.txt"
+      ]
+    },
+    {
+      "episode": "2-07",
+      "season": "第二季",
+      "title": "LISA 与热点：哪里真的“高-高”？",
+      "script": "视频文案/第二季/2-07_LISA与热点.md",
+      "demo_steps": [
+        "步骤 1：读取数据并构造 queen 权重",
+        "步骤 2：计算 LISA、999 次置换与四象限",
+        "步骤 3：多重比较校正",
+        "步骤 4：分组描述与边界",
+        "步骤 5：Getis-Ord Gi*（实现/对照，需预演）",
+        "步骤 6（选做）：换 rook 权重与随机置换小实验"
+      ],
+      "demo_step_count": 6,
+      "homework_task": "完成《热点分析报告》：LISA 四象限与名单、Bonferroni/FDR 校正前后对比、Gi* 对照（可选/需环境）、边界声明。",
+      "data_paths": [
+        "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+        "数据/_staging/tts_duration_report.json",
+        "数据/09_社会经济统计/README.md",
+        "数据/04_DEM与地形/dem_sample_points.csv",
+        "数据/许可/GeoDa_Columbus_notice.txt"
+      ]
+    },
+    {
+      "episode": "2-08",
+      "season": "第二季",
+      "title": "地统计：变异函数与克里金——90 个平缓样点能告诉我们什么",
+      "script": "视频文案/第二季/2-08_地统计变异函数与克里金.md",
+      "demo_steps": [
+        "步骤 1：读取样点与 DEM，确认同源",
+        "步骤 2：经验半变异函数",
+        "步骤 3：拟合指数模型",
+        "步骤 4：普通克里金 LOOCV",
+        "步骤 5：IDW 与趋势面对比",
+        "步骤 6：插值表面与不确定性（需预演网格计算）",
+        "步骤 7（选做）：去趋势与参数敏感性"
+      ],
+      "demo_step_count": 7,
+      "homework_task": "完成《插值对比小报告》：经验变异函数 + 指数拟合 + 普通克里金 LOOCV + IDW/均值/趋势面对比 + 预测表面 + 不确定性说明与限制声明。",
+      "data_paths": [
+        "数据/04_DEM与地形/dem_sample_points.csv",
+        "数据/04_DEM与地形/dem_chengdu_30m.tif",
+        "数据/_staging/tts_duration_report.json",
+        "数据/04_DEM与地形/README.md",
+        "数据/04_DEM与地形/slope_chengdu.tif",
+        "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+        "数据/许可/Mapzen_SRTM_license.txt",
+        "数据/04_DEM与地形/dem_dujiangyan_30m.tif"
+      ]
+    },
+    {
+      "episode": "2-09",
+      "season": "第二季",
+      "title": "多准则决策：AHP 与适宜性评价——权重一变，结论变不变",
+      "script": "视频文案/第二季/2-09_多准则决策与AHP适宜性评价.md",
+      "demo_steps": [
+        "步骤 0：环境与输入核对",
+        "步骤 1：AHP 权重与一致性检验",
+        "步骤 2：统一网格与 OSM 栅格化",
+        "步骤 3：打分与加权叠置",
+        "步骤 4：敏感性分析",
+        "步骤 5（选做）：QGIS 目视检查与一票否决讨论"
+      ],
+      "demo_step_count": 6,
+      "homework_task": "① 用课程数据复现 2-09 的基线：输出 `suitability_ahp.tif`、AHP 判断矩阵、权重、λmax、CI、CR（CR 必须由你本机脚本算出）；② 至少做 2 组权重扰动（如道路权重 ×0.5、坡度权重 ×1.5）和 1 组情景对比（生态/开发/等权任选其一），计算 Top 10% 重叠率与 Jaccard，并出一张对比图；③ 用 150–250 字写“结论限定”：说明权重是谁的假设、Top 10% 是否稳定、核心稳定区在哪里、该结果不能用于什么决策。",
+      "data_paths": [
+        "数据/04_DEM与地形/dem_chengdu_30m.tif",
+        "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/_staging/tts_duration_report.json",
+        "数据/04_DEM与地形/slope_chengdu.tif",
+        "数据/05_土地覆盖/README.md",
+        "数据/04_DEM与地形/",
+        "数据/05_土地覆盖/",
+        "数据/03_遥感影像/ndvi_2019_2023_stack.tif",
+        "数据/许可/ESA_WorldCover_license.txt",
+        "数据/许可/OSM_ODbL_notice.txt",
+        "数据/许可/"
+      ]
+    },
+    {
+      "episode": "2-10",
+      "season": "第二季",
+      "title": "空间建模：CA/Markov 推演与医院选址",
+      "script": "视频文案/第二季/2-10_空间建模CA-Markov与网络选址.md",
+      "demo_steps": [
+        "步骤 0：核对文件与坐标系",
+        "步骤 1：五年有效性与状态汇总",
+        "步骤 2：2019→2023 Markov 转移矩阵",
+        "步骤 3：逐像元趋势与 CA 推演",
+        "步骤 4：医院覆盖与选址近似"
+      ],
+      "demo_step_count": 5,
+      "homework_task": "① 计算 2019→2023 首尾 Markov 转移矩阵（3×3 计数与行归一化），并另算逐年转移合并口径，比较两者差异；② 输出逐像元 NDVI 趋势图与低/中/高状态面积占比表；③ 实现 CA 推演（自定 1–3 条规则，固定随机种子，至少 3 步），输出 2028 情景状态图与“不稳定度”图；④ 完成医院覆盖基线（1/2/3 km 覆盖 AOI 百分比）与至少 3 个候选点的增益比较，说明目标是效率还是公平；⑤ 写 200 字说明：为什么本数据不能直接证明“城市扩张”，需要哪些补充证据。",
+      "data_paths": [
+        "数据/03_遥感影像/ndvi_2019_2023_stack.tif",
+        "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/_staging/tts_duration_report.json",
+        "数据/03_遥感影像/README.md",
+        "数据/03_遥感影像/ndvi_2019_103.92.tif",
+        "数据/许可/Copernicus_Sentinel_license.txt",
+        "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+        "数据/03_遥感影像/ndvi_2019_2023_median.tif"
+      ]
+    },
+    {
+      "episode": "2-11",
+      "season": "第二季",
+      "title": "机器学习与空间交叉验证：99% 的精度，可能只是“自己考自己”",
+      "script": "视频文案/第二季/2-11_机器学习与空间交叉验证.md",
+      "demo_steps": [
+        "步骤 0：数据核对",
+        "步骤 1：特征工程与采样",
+        "步骤 2：kNN 基线：随机 CV 与 1 公里空间块 CV",
+        "步骤 3：随机森林主模型（本机 sklearn 1.10.0 实测）"
+      ],
+      "demo_step_count": 4,
+      "homework_task": "① 复现 kNN 基线：9 维特征、30,000 样本、k=5，输出随机 5 折与 1 公里空间块 5 折的 OA、宏召回、宏 F1、宏 IoU 与混淆矩阵；② 增加至少 2 个特征（如坡度、B11/B12 比值、3×3 纹理），比较小类召回是否改善；③ 有 sklearn 的同学用随机森林重跑同一划分，附 `sklearn.__version__`；④ 做分块尺度敏感性（0.5/1/2 km）与 200 米缓冲带 block CV 至少各 1 组；⑤ 完成 200 字泄漏审计与 `AI_AUDIT.md`。",
+      "data_paths": [
+        "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+        "数据/03_遥感影像/s2_S2A_20230903_SCL.tif",
+        "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+        "数据/_staging/tts_duration_report.json",
+        "数据/03_遥感影像/README.md",
+        "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+        "数据/许可/Copernicus_Sentinel_license.txt"
+      ]
+    },
+    {
+      "episode": "2-12",
+      "season": "第二季",
+      "title": "空间回归与 GWR：相关不是因果",
+      "script": "视频文案/第二季/2-12_空间回归与GWR相关不是因果.md",
+      "demo_steps": [
+        "步骤 0：数据核对与坐标红线",
+        "步骤 1：OLS 与 HC1 稳健标准误",
+        "步骤 2：Moran’s I 与置换检验（含残差）",
+        "步骤 3：GWR（自适应 bisquare 权重）"
+      ],
+      "demo_step_count": 4,
+      "homework_task": "① 复现 OLS（CRIME ~ INC + HOVAL + PLUMB + DISCBD），输出系数、经典 SE、HC1 SE、R²、调整 R²、RSS/AICc；② 计算 CRIME 与 OLS 残差的 Moran’s I（k=8 行标准化，999 次置换），并比较 k=6/8/12 的敏感性；③ 实现 GWR（k=8/12/20/30），输出 R²、AICc、系数范围、显著街区数与系数分面图（局部坐标示意，不是位置图）；④ 写 200 字因果边界说明，包含至少一个显著性翻转实例与一个不能下因果结论的理由；⑤ 填 `AI_AUDIT.md`。",
+      "data_paths": [
+        "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+        "数据/许可/GeoDa_Columbus_notice.txt",
+        "数据/_staging/tts_duration_report.json",
+        "数据/09_社会经济统计/README.md",
+        "数据/01_全球底图/natural_earth_110m.gpkg",
+        "数据/03_遥感影像/ndvi_2019_2023_stack.tif",
+        "数据/09_社会经济统计/columbus_neighborhoods.geojson"
+      ]
+    },
+    {
+      "episode": "2-13",
+      "season": "第二季",
+      "title": "时空分析：时序、时空立方体与新兴热点：五年 NDVI 里，哪些在变绿，哪些在退坡",
+      "script": "视频文案/第二季/2-13_时空分析时序时空立方体与新兴热点.md",
+      "demo_steps": [
+        "步骤 0：数据核对",
+        "步骤 1：五年有效掩膜、均值与置信区间",
+        "步骤 2：逐像元趋势",
+        "步骤 3：简化新兴热点分类（透明规则，非 Esri 工具）",
+        "步骤 4：地图核查与 AI 审计"
+      ],
+      "demo_step_count": 5,
+      "homework_task": "① 复现五年全有效掩膜（89.13%）、趋势图与均值表；② 复现 8 类新兴热点分类与占比表，分母写清；③ 阈值 0.45/0.55 各跑一次，记录 new_hot、persistent_hot 变化；④ 选 new_hot、diminishing、persistent_hot 各 1 处，用真彩色影像或授权高分辨率底图核查并截图说明；⑤ 写 200 字局限说明（物候、残余云、5 时点、阈值、分母）+ `AI_AUDIT.md`。",
+      "data_paths": [
+        "数据/03_遥感影像/ndvi_2019_2023_stack.tif",
+        "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+        "数据/许可/Copernicus_Sentinel_license.txt",
+        "数据/_staging/tts_duration_report.json",
+        "数据/03_遥感影像/ndvi_2019_103.92.tif",
+        "数据/README.md",
+        "数据/03_遥感影像/README.md",
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/许可/ESA_WorldCover_license.txt",
+        "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+        "数据/04_DEM与地形/dem_sample_points.csv",
+        "数据/03_遥感影像/ndvi_2019_2023_median.tif"
+      ]
+    },
+    {
+      "episode": "2-14",
+      "season": "第二季",
+      "title": "不确定性：MAUP、Monte Carlo 与误差传播：同一份数据，结论能有多稳",
+      "script": "视频文案/第二季/2-14_不确定性MAUP-MonteCarlo与误差传播.md",
+      "demo_steps": [
+        "步骤 0：数据核对",
+        "步骤 1：MAUP 尺度实验与随机分区",
+        "步骤 2：DEM bootstrap 与 NDVI 均值区间",
+        "步骤 3：Monte Carlo 权重扰动（AHP，沿用 2-09 实测）",
+        "步骤 4：NDVI 均值区间对照（沿用 2-13 实测）"
+      ],
+      "demo_step_count": 5,
+      "homework_task": "① 复现 MAUP 尺度实验（2×2/3×3/4×4）与随机 10 组 500 次分区实验，提交 r 表、箱线图与 5%–95% 区间；② 用 DEM 90 样点做 bootstrap（≥2000 次），报告均值、95%CI、sd，并核对 90 个样点是否全部落在 DEM 栅格内、`elev_m` 是否取自像元值；③ 做 1 组 Monte Carlo 误差传播（AHP 1000 次权重扰动，或 DEM ±10 m 误差传播），提交核心稳定区图/输出分布；④ 计算 NDVI 五年均值 95%CI 半宽并解释为什么它不代表总误差；⑤ 写 250 字不确定性说明 + `AI_AUDIT.md`。",
+      "data_paths": [
+        "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+        "数据/04_DEM与地形/dem_sample_points.csv",
+        "数据/03_遥感影像/ndvi_2019_2023_stack.tif",
+        "数据/04_DEM与地形/dem_chengdu_30m.tif",
+        "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+        "数据/_staging/tts_duration_report.json",
+        "数据/09_社会经济统计/README.md",
+        "数据/04_DEM与地形/README.md",
+        "数据/许可/GeoDa_Columbus_notice.txt",
+        "数据/许可/Mapzen_SRTM_license.txt",
+        "数据/许可/Copernicus_Sentinel_license.txt",
+        "数据/许可/ESA_WorldCover_license.txt"
+      ]
+    },
+    {
+      "episode": "2-15",
+      "season": "第二季",
+      "title": "分析建模报告评审：用六维度与三把尺子，把“我做完了”变成“别人能验收”",
+      "script": "视频文案/第二季/2-15_分析建模报告评审.md",
+      "demo_steps": [
+        "步骤 0：评审准备（读 MANIFEST 与数据核对）",
+        "步骤 1：报告 A 关键数字复算（AHP）",
+        "步骤 2：报告 C 复算（OLS 经典/HC1 与残差 Moran's I）",
+        "步骤 3：报告 B/C 其余数字复算要点（沿用 2-10/2-11/2-12 实测）",
+        "步骤 4：AI 审计与交付清单检查"
+      ],
+      "demo_step_count": 5,
+      "homework_task": "① 提交 2-15 终稿分析建模报告：至少使用 2 个第二季方法（如 AHP+敏感性、随机森林+空间 CV、OLS+GWR、时空热点+不确定性、CA/Markov+选址），数据必须来自课程包；② 附一页评审记录表：6 维度×5 分制自评/互评 + 至少 3 条修改记录；③ 提交可运行脚本、随机种子、库版本、`AI_AUDIT.md`、数据许可与署名；④ 选 1 条结论做“因果/外推边界”审查，写明不能下的结论与所需补充数据。",
+      "data_paths": [
+        "数据/04_DEM与地形/dem_chengdu_30m.tif",
+        "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+        "数据/03_遥感影像/s2_l2a_20230903_stack.tif",
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+        "数据/MANIFEST.csv",
+        "数据/_staging/tts_duration_report.json",
+        "数据/README.md",
+        "数据/03_遥感影像/ndvi_2019_2023_stack.tif",
+        "数据/04_DEM与地形/dem_sample_points.csv",
+        "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg",
+        "数据/许可/GeoDa_Columbus_notice.txt",
+        "数据/许可/Mapzen_SRTM_license.txt",
+        "数据/许可/Copernicus_Sentinel_license.txt",
+        "数据/许可/ESA_WorldCover_license.txt"
+      ]
+    },
+    {
+      "episode": "2-16",
+      "season": "第二季",
+      "title": "GeoServer 进阶与矢量瓦片：权限、SLD、缓存、MVT",
+      "script": "视频文案/第二季/2-16_GeoServer进阶与矢量瓦片权限SLD缓存MVT.md",
+      "demo_steps": [
+        "步骤 0：环境与数据核对（本机可实测）",
+        "步骤 1：本机 MVT 导出实测（不依赖 GeoServer）",
+        "步骤 2：GeoServer 3.0.2 启动与 REST 发布（需预演/依赖 Docker 或 Java 17/21）",
+        "步骤 3：发布 Shapefile 图层（需预演）",
+        "步骤 4：SLD 样式与上传绑定（需预演）",
+        "步骤 5：权限、GWC 与 MVT（需预演）",
+        "步骤 6（环境前提）：没有 Docker 或 Java 17/21 的替代路径"
+      ],
+      "demo_step_count": 7,
+      "homework_task": "① 数据核对：用 `ogrinfo`/Python 报告 `earthquakes` 66,453 条、`roads` 7,685 条的关键字段、CRS、年份分布、震级范围与道路投影长度；② 本机 MVT 导出：用 `ogr2ogr -f MVT` 对 roads（可加 earthquakes 子集）导出瓦片，提交文件数、metadata.json 与验证日志；③ GeoServer 预演（环境可用才做）：启动 3.0.2、REST 建 workspace、发布两图层、绑 SLD、开启 MVT 与 GWC 缓存、配 viewer/admin 权限，提交回读与 200/403 证据；环境不可用则提交“预演方案 + 无法执行的准确原因 + 本机替代证据”；④ 写发布/安全清单：URL 列表、图层名、字段、CRS、角色矩阵、缓存策略、常见错误；⑤ 填 `AI_AUDIT.md`。",
+      "data_paths": [
+        "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg",
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/_staging/tts_duration_report.json",
+        "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.csv",
+        "数据/许可/USGS_earthquake_notice.txt",
+        "数据/许可/OSM_ODbL_notice.txt"
+      ]
+    },
+    {
+      "episode": "2-17",
+      "season": "第二季",
+      "title": "部署 WebGIS 与运维：Docker Compose、Nginx、HTTPS、监控",
+      "script": "视频文案/第二季/2-17_部署WebGIS与运维.md",
+      "demo_steps": [
+        "步骤 1：准备最小静态站并启动本机服务（本机实测）",
+        "步骤 2：校验内容与哈希，做备份—删除—恢复演练（本机实测）",
+        "步骤 3：Compose 与 Nginx 配置审查（需预演/环境前提）",
+        "步骤 4：HTTPS 与告警审查（需预演/环境前提）",
+        "步骤 5（环境前提）：没有 Docker / 云服务器的替代路径"
+      ],
+      "demo_step_count": 5,
+      "homework_task": "完成《WebGIS 上线与运维包》：`site/`（页面 + 三个 GeoJSON + 许可声明）、`backup.ps1`（带时间戳压缩 + SHA-256）、一次删除后恢复演练记录、`compose.yaml`、`nginx.conf`、健康检查与端口审查记录、`AI_AUDIT.md`。",
+      "data_paths": [
+        "数据/02_城市OSM/",
+        "数据/_staging/tts_duration_report.json",
+        "数据/02_城市OSM/parks.geojson",
+        "数据/02_城市OSM/hospitals.geojson",
+        "数据/02_城市OSM/roads_major.geojson",
+        "数据/02_城市OSM/pois.geojson",
+        "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg",
+        "数据/许可/OSM_ODbL_notice.txt",
+        "数据/许可/USGS_earthquake_notice.txt",
+        "数据/08_夜间灯光与热红外/chengdu_viirs_nightlight.tif",
+        "数据/许可/VIIRS_VNL_V2_license.txt"
+      ]
+    },
+    {
+      "episode": "2-18",
+      "season": "第二季",
+      "title": "开发最小栈与空间算法：Python/JS/Git、索引、拓扑、最短路",
+      "script": "视频文案/第二季/2-18_开发最小栈与空间算法.md",
+      "demo_steps": [
+        "步骤 1：确认环境与数据",
+        "步骤 2：网格索引与暴力对拍（保存为 `grid_check.py`）",
+        "步骤 3：packed R-tree（保存为 `rtree_check.py`）",
+        "步骤 4：项目骨架、Git 与对拍测试",
+        "步骤 5：并查集统计路网连通性（保存为 `graph_check.py`）",
+        "步骤 6：Dijkstra 最短路与直线对比",
+        "步骤 7：MBR 假阳性复核（shapely 对照）"
+      ],
+      "demo_step_count": 7,
+      "homework_task": "完成 `gis-algo-lab` 仓库：网格索引 + packed R-tree 对拍测试；成都路网并查集连通性统计；Dijkstra 至少 3 对地点路网/直线距离对比；可选 POI 最近公园。",
+      "data_paths": [
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg",
+        "数据/_staging/tts_duration_report.json",
+        "数据/02_城市OSM/parks.geojson",
+        "数据/许可/OSM_ODbL_notice.txt",
+        "数据/许可/USGS_earthquake_notice.txt",
+        "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.csv"
+      ]
+    },
+    {
+      "episode": "2-19",
+      "season": "第二季",
+      "title": "API、测试与 Docker：把空间算法包成别人敢调用的接口",
+      "script": "视频文案/第二季/2-19_API测试与Docker.md",
+      "demo_steps": [
+        "步骤 1：输入与数据规模核对",
+        "步骤 2：环境准备（本机实测口径）",
+        "步骤 3：应用与端点（`app/main.py` 核心结构，本机实测）",
+        "步骤 4：测试（`tests/test_api.py` 六个用例）",
+        "步骤 5：uvicorn + curl 与注入 bug 验证（预演）",
+        "步骤 6：Docker（需预演/环境前提，本机未安装）"
+      ],
+      "demo_step_count": 6,
+      "homework_task": "完成《空间 API 文档 + 测试 + Docker 草案》：`app/main.py`、`tests/test_api.py`（≥6 用例）、`requirements.txt`、`.env.example`、`Dockerfile`、`compose.yaml`、`README.md`、`AI_AUDIT.md`。",
+      "data_paths": [
+        "数据/02_城市OSM/parks.geojson",
+        "数据/02_城市OSM/hospitals.geojson",
+        "数据/02_城市OSM/pois.geojson",
+        "数据/02_城市OSM/roads_major.geojson",
+        "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg",
+        "数据/_staging/tts_duration_report.json"
+      ]
+    },
+    {
+      "episode": "2-20",
+      "season": "第二季",
+      "title": "MapLibre 与矢量瓦片样式：把地图做快，让样式会说话",
+      "script": "视频文案/第二季/2-20_MapLibre与矢量瓦片样式.md",
+      "demo_steps": [
+        "步骤 1：输入核对",
+        "步骤 2：把 parks 切成 MVT 目录（已实测）",
+        "步骤 3：把 pois 打成 MBTiles（已实测）",
+        "步骤 4：MapLibre 最小页面与加载瓦片（需预演）",
+        "步骤 5：10 万级要素的取舍与验证（方法）"
+      ],
+      "demo_step_count": 5,
+      "homework_task": "完成最小矢量地图页：MapLibre 加载 `parks`（GeoJSON 或 MVT），至少 3 条数据驱动样式；提交 `make_tiles.ps1`、MBTiles 统计、`PERF.md`、`AI_AUDIT.md`、数据署名。",
+      "data_paths": [
+        "数据/02_城市OSM/parks.geojson",
+        "数据/02_城市OSM/roads_major.geojson",
+        "数据/02_城市OSM/pois.geojson",
+        "数据/02_城市OSM/hospitals.geojson",
+        "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg",
+        "数据/01_全球底图/natural_earth_110m.gpkg",
+        "数据/_staging/tts_duration_report.json",
+        "数据/02_城市OSM/chengdu_osm.gpkg"
+      ]
+    },
+    {
+      "episode": "2-21",
+      "season": "第二季",
+      "title": "前端交互与性能：弹窗、过滤、画框、懒加载，让地图能查又不卡",
+      "script": "视频文案/第二季/2-21_前端交互与性能.md",
+      "demo_steps": [
+        "步骤 1：数据规模与统计复核（已实测）",
+        "步骤 2：API 联动口径（与 2-19 一致，已实测）",
+        "步骤 3：页面五个交互动作（代码结构，浏览器需预演）",
+        "步骤 4：Node 逻辑测试（建议，可本机执行）"
+      ],
+      "demo_step_count": 4,
+      "homework_task": "完成可交互成都地图页：弹窗（空值 + 转义）、3 种公园过滤、2 类 POI 切换、画框查询（含 0 条提示）、拖拽懒加载（防抖 + AbortController）；附 `INTERACTION.md` 与 `AI_AUDIT.md`。",
+      "data_paths": [
+        "数据/02_城市OSM/parks.geojson",
+        "数据/02_城市OSM/hospitals.geojson",
+        "数据/02_城市OSM/pois.geojson",
+        "数据/02_城市OSM/roads_major.geojson",
+        "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg",
+        "数据/_staging/tts_duration_report.json"
+      ]
+    },
+    {
+      "episode": "2-22",
+      "season": "第二季",
+      "title": "FastAPI/Node + PostGIS：空间 API 与安全",
+      "script": "视频文案/第二季/2-22_API与PostGIS安全.md",
+      "demo_steps": [
+        "步骤 1：注入对照（本机实测，sqlite 内存库模拟）",
+        "步骤 2：鉴权与 CORS（本机实测中间件逻辑，TestClient）",
+        "步骤 3：PostGIS 建表、导入与端点（需环境前提/预演）",
+        "步骤 4：Node/Express 对照与限流（要点，需环境前提）"
+      ],
+      "demo_step_count": 4,
+      "homework_task": "完成《PostGIS 空间 API 与安全清单》：① 端点表（至少 `/parks/near`、`/earthquakes`、`/hospitals/near` 三个），写清参数范围、认证要求、响应字段与错误码；② 参数化 SQL 文件与对应的 Python/Node 调用代码；③ 鉴权与 CORS 配置，附 401/403/200/预检的实测记录（无 PostGIS 时可先用内存数据跑 FastAPI 逻辑，但必须如实标注）；④ 注入测试记录：至少 3 个恶意输入（`' OR '1'='1`、`'; DROP TABLE parks; --`、超长字符串/非法 UTF-8），说明各自结果；⑤ PostGIS 预演步骤（Docker compose、导入命令、`EXPLAIN ANALYZE` 预期出现 GiST 索引、5432 不公网暴露的检查）；⑥ `AI_AUDIT.md`。",
+      "data_paths": [
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg",
+        "数据/README.md",
+        "数据/许可/",
+        "数据/_staging/tts_duration_report.json",
+        "数据/许可/OSM_ODbL_notice.txt",
+        "数据/许可/USGS_earthquake_notice.txt",
+        "数据/10_三维/3d_tiles_sample/tileset.json",
+        "数据/10_三维/campus_buildings.geojson",
+        "数据/06_点云与无人机/lidar_plot.laz",
+        "数据/06_点云与无人机/lidar_dem.tif"
+      ]
+    },
+    {
+      "episode": "2-23",
+      "season": "第二季",
+      "title": "Cesium/3D Tiles/点云/BIM+GIS：浏览器里的三维 GIS",
+      "script": "视频文案/第二季/2-23_Cesium三维与点云BIM.md",
+      "demo_steps": [
+        "步骤 1：读取 tileset.json 与 b3dm 头（已实测）",
+        "步骤 2：核对校园建筑字段（已实测）",
+        "步骤 3：核对两个 DEM 与 LiDAR 点云（DEM 已实测，点云摘要需 PDAL）",
+        "步骤 4：Cesium 页面（需预演/环境前提）",
+        "步骤 5：点云上浏览器与点云→DEM 的边界（预演/环境前提）"
+      ],
+      "demo_step_count": 5,
+      "homework_task": "完成《三维校园与点云演示包》：Cesium 页面或录屏 + 数据核对记录 + 许可署名表 + “三种三维”边界说明 + `AI_AUDIT.md`。",
+      "data_paths": [
+        "数据/10_三维/campus_buildings.geojson",
+        "数据/06_点云与无人机/lidar_plot.laz",
+        "数据/06_点云与无人机/lidar_dem.tif",
+        "数据/10_三维/3d_tiles_sample/tileset.json",
+        "数据/_staging/tts_duration_report.json",
+        "数据/10_三维/gltf/Box.glb",
+        "数据/06_点云与无人机/images/",
+        "数据/10_三维/README.md",
+        "数据/10_三维/3d_tiles_sample/README.md",
+        "数据/10_三维/3d_tiles_sample/dragon_low.b3dm",
+        "数据/许可/Cesium_3D_Tiles_Samples_license.txt",
+        "数据/许可/Khronos_glTF_notice.txt",
+        "数据/06_点云与无人机/README.md",
+        "数据/06_点云与无人机/images/DJI_0018.JPG",
+        "数据/06_点云与无人机/LICENSE_brighton_beach_BSD-2-Clause.txt",
+        "数据/10_三维/gltf/Box_LICENSE.md",
+        "数据/10_三维/gltf/Duck.glb",
+        "数据/许可/",
+        "数据/10_三维/OSM_copyright.txt",
+        "数据/10_三维/ODbL-1.0.txt",
+        "数据/许可/USGS_earthquake_notice.txt",
+        "数据/06_点云与无人机/lidar_dem_smrf.tif"
+      ]
+    },
+    {
+      "episode": "2-24",
+      "season": "第二季",
+      "title": "行业应用与移动 GIS：国土/规划/交通/环境/农业/灾害/文旅",
+      "script": "视频文案/第二季/2-24_行业应用与移动GIS.md",
+      "demo_steps": [
+        "步骤 1：国土/规划——WorldCover 占比与地形本底（已实测）",
+        "步骤 2：交通——路网连通性与最短路（本机口径实测，脚本沿用 2-18/2-02）",
+        "步骤 3：环境——夜光与 ST_B10（已实测）",
+        "步骤 4：农业——NDVI 五年序列与有效像元（已实测）",
+        "步骤 5：灾害——地震目录空间框（已实测）",
+        "步骤 6：文旅——POI、公园、大学（已实测）",
+        "步骤 7：移动 GIS——控制点与坐标基准（已实测）"
+      ],
+      "demo_step_count": 7,
+      "homework_task": "选一个行业（国土/规划/交通/环境/农业/灾害/文旅/移动 GIS），提交一页《行业小案例报告》+ 一图一表（可选）+ `AI_AUDIT.md`，并在课程群互评一份其他行业报告。",
+      "data_paths": [
+        "数据/_staging/tts_duration_report.json",
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+        "数据/04_DEM与地形/dem_chengdu_30m.tif",
+        "数据/03_遥感影像/ndvi_2019_2023_stack.tif",
+        "数据/08_夜间灯光与热红外/chengdu_viirs_nightlight.tif",
+        "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg",
+        "数据/07_测量控制点/control_points.gpkg",
+        "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+        "数据/05_土地覆盖/README.md",
+        "数据/04_DEM与地形/README.md",
+        "数据/08_夜间灯光与热红外/README.md",
+        "数据/03_遥感影像/ndvi_2019_103.92.tif",
+        "数据/03_遥感影像/README.md",
+        "数据/04_DEM与地形/dem_dujiangyan_30m.tif",
+        "数据/11_地震事件/README.md",
+        "数据/07_测量控制点/README.md",
+        "数据/08_夜间灯光与热红外/chengdu_landsat_st_b10.tif",
+        "数据/README.md",
+        "数据/09_社会经济统计/README.md",
+        "数据/03_遥感影像/ndvi_2023_103.92.tif",
+        "数据/许可/ESA_WorldCover_license.txt",
+        "数据/许可/Mapzen_SRTM_license.txt",
+        "数据/许可/OSM_ODbL_notice.txt",
+        "数据/许可/VIIRS_VNL_V2_license.txt",
+        "数据/许可/USGS_Landsat_license.txt",
+        "数据/许可/USGS_earthquake_notice.txt",
+        "数据/许可/NOAA_NGS_license.txt",
+        "数据/许可/GeoDa_Columbus_notice.txt"
+      ]
+    },
+    {
+      "episode": "2-25",
+      "season": "第二季",
+      "title": "结营作品集与路演（第二季结营）",
+      "script": "视频文案/第二季/2-25_结营作品集与路演.md",
+      "demo_steps": [
+        "步骤 1：确认环境与工作目录",
+        "步骤 2：逐项核对作品集里会引用的核心数字",
+        "步骤 3：扫描作品集里的敏感措辞与百分比",
+        "步骤 4：写作品矩阵与证据卡（演示步骤，可照做）",
+        "步骤 5：计时演练 5 分钟路演",
+        "步骤 6（环境前提，需预演）：WebGIS / API / Cesium 演示录屏",
+        "步骤 7：提交前自检（文件、隐私与 AI 审计）"
+      ],
+      "demo_step_count": 7,
+      "homework_task": "完成结营作品集——3–5 个案例页（每个含问题、数据与许可、方法、结果数字、限制、个人贡献、复现方式）、一页简历、5 分钟路演视频或逐字稿、数据与许可清单、`AI_AUDIT.md`，并按 5 分钟路演模板做一次计时演练。",
+      "data_paths": [
+        "数据/02_城市OSM/parks.geojson",
+        "数据/08_夜间灯光与热红外/chengdu_landsat_st_b10.tif",
+        "数据/05_土地覆盖/worldcover_2021_chengdu.tif",
+        "数据/README.md",
+        "数据/MANIFEST.csv",
+        "数据/_staging/tts_duration_report.json",
+        "数据/02_城市OSM/chengdu_osm.gpkg",
+        "数据/02_城市OSM/hospitals.geojson",
+        "数据/08_夜间灯光与热红外/chengdu_viirs_nightlight.tif",
+        "数据/03_遥感影像/s2_S2A_20230903_TCI.tif",
+        "数据/许可/",
+        "数据/02_城市OSM/",
+        "数据/03_遥感影像/",
+        "数据/04_DEM与地形/",
+        "数据/06_点云与无人机/",
+        "数据/07_测量控制点/control_points.gpkg",
+        "数据/08_夜间灯光与热红外/",
+        "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+        "数据/10_三维/",
+        "数据/10_三维/README.md",
+        "数据/11_地震事件/usgs_earthquakes_2015_2024_m45.gpkg",
+        "数据/01_全球底图/natural_earth_110m.gpkg"
+      ]
+    }
+  ]
+}

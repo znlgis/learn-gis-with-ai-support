@@ -1,0 +1,8 @@
+asset,source,license,note
+3D Tiles 样例 tileset.json + dragon_low/medium/high.b3dm,CesiumGS/3d-tiles-samples (1.0/TilesetWithDiscreteLOD),CC0 1.0,Stanford Dragon 样例，非校园模型
+gltf/Box.glb,Khronos glTF Sample Assets,CC BY 4.0,仅作 glTF 加载教学，非 BIM 成果
+gltf/Duck.glb,Khronos glTF Sample Assets,SCEA Shared Source License 1.0,仅作加载教学，不用于商业再分发
+campus_buildings.geojson,© OpenStreetMap contributors（2026-12-27）,ODbL 1.0,"川大望江校区及周边 1,097 栋，无 height 字段"
+lidar_plot.laz / lidar_plot_raw.laz,USGS 3DEP MD_PotomacP2_TB_2021（马里兰 Poolesville 附近）,公有领域,"非成都；782,682 点；raw 版点格式 1、分类清零"
+lidar_dem.tif / lidar_dem_smrf.tif,由 USGS 3DEP 公有领域点云派生,公有领域（派生）,lidar_dem 主 DEM（class 2 地面点）；smrf 仅作对照
+images/DJI_0018–0035.JPG（18 张）,pierotofy/drone_dataset_brighton_beach（明尼苏达 Duluth 附近）,原仓库 BSD-2-Clause；图片本身未单列许可,无 GCP/RTK；未生成正射/DSM；商业再分发需联系原作者

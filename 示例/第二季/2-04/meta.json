@@ -1,0 +1,65 @@
+{
+  "episode": "2-04",
+  "season": "第二季",
+  "title": "分析报告与不确定性：从结果到结论",
+  "summary": "以 Columbus 49 街区（1980）为例复现 OLS（R²=0.552）、随机 5 折 CV（RMSE 12.79/R² 0.403，200 种子 0.21–0.53）、空间块 3×3 CV（RMSE 12.60，R² 0.421/0.117）、探索性 LISA 与 NDVI 时序不确定性，生成可审计的一页纸报告、自检脚本与 4 张图，并解释 LISA 实现差异。",
+  "kind": [
+    "report",
+    "statistics",
+    "spatial-cv",
+    "tests"
+  ],
+  "entry": "run.py",
+  "run_command": "python 示例/第二季/2-04/run.py",
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/ols_results.json",
+    "outputs/descriptive_stats.csv",
+    "outputs/cv_results.json",
+    "outputs/cv_block_details.csv",
+    "outputs/lisa_results.csv",
+    "outputs/lisa_results.json",
+    "outputs/global_moran_crime.json",
+    "outputs/ndvi_stats.json",
+    "outputs/report.md",
+    "outputs/report_check_output.txt",
+    "outputs/diagnostics.png",
+    "outputs/spatial_blocks_lisa.png",
+    "outputs/cv_comparison.png",
+    "outputs/ndvi_uncertainty.png",
+    "outputs/pytest_output.txt"
+  ],
+  "data_used": [
+    "数据/09_社会经济统计/columbus_neighborhoods.gpkg",
+    "数据/03_遥感影像/ndvi_2019_2023_stack.tif"
+  ],
+  "license": [
+    "GeoDa Data & Lab Columbus（教学研究免费使用，引用 Anselin 1988；见 数据/许可/GeoDa_Columbus_notice.txt）",
+    "Copernicus Sentinel-2 L2A（免费开放，需署名）"
+  ],
+  "prerequisites": [
+    "Python 3.12",
+    "numpy",
+    "pandas",
+    "geopandas",
+    "scipy",
+    "scikit-learn",
+    "matplotlib",
+    "GDAL 3.13+",
+    "pytest"
+  ],
+  "unverified_external": [
+    "GeoDa（可选对照，环境前提，未在本机实跑）",
+    "esda/libpysal（可选对照，环境前提，未在本机实跑）"
+  ],
+  "steps_covered": [
+    "步骤 1：读取与核对 Columbus 数据",
+    "步骤 2：描述统计与 OLS",
+    "步骤 3：随机 5 折交叉验证",
+    "步骤 4：空间分块交叉验证",
+    "步骤 5：LISA 与分组对比（探索性）",
+    "步骤 6：写出结论并审计（流程）",
+    "可选环境前提：GeoDa / esda 对照（未实跑）"
+  ],
+  "verified": true
+}

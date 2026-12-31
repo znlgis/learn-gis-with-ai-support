@@ -1,0 +1,4 @@
+method,n_sig,HH,LL,HL,LH
+未校正 p<0.05,11,7,3,0,1
+Bonferroni p<0.00102,0,0,0,0,0
+BH-FDR q<=0.05,4,3,0,0,1
